@@ -1,0 +1,10 @@
+- insert:
+    - id: im-telegram
+      name: '@im-more/dsh-telegram'
+      disabled: true
+      inject: [im]
+      isolate:
+        http: im
+      config:
+        token: !!js process.env.DSH_TELEGRAM_BOT_TOKEN
+        transport: polling
