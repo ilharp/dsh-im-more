@@ -1,0 +1,20 @@
+{
+  "name": "dsh-im-more",
+  "version": "0.1.0",
+  "description": "Wrong package: this one does nothing, install the platform package you need such as @im-more/dsh-telegram",
+  "homepage": "https://github.com/ilharp/dsh-im-more",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ilharp/dsh-im-more.git",
+    "directory": "packages/im-more"
+  },
+  "author": {
+    "name": "Il Harper",
+    "email": "hi@ilharper.com",
+    "url": "https://ilharper.com"
+  },
+  "license": "MIT",
+  "files": [
+    "README.md"
+  ]
+}
