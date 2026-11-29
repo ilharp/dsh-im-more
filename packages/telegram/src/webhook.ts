@@ -3,7 +3,7 @@ import type { TelegramBot } from './bot.ts'
 import { decodeUpdate } from './decode.ts'
 import { ALLOWED_UPDATES } from './polling.ts'
 import { deriveWebhookSecret, matchesWebhookSecret } from './secret.ts'
-import type { Update } from './types.ts'
+import type { Update } from './types/index.ts'
 
 /** The part of `ctx.webServer` this adapter uses. */
 interface WebServerLike {
@@ -63,19 +63,19 @@ export class TelegramWebhook {
   async start(): Promise<void> {
     const webServer = this.bot.ctx.get('webServer') as WebServerLike | undefined
     if (webServer === undefined) {
-      throw new Error(
+      throw this.failStart(
         'telegram: the webhook transport needs a profile-provided webServer; use transport "polling" instead',
       )
     }
     const publicUrl = this.bot.config.webhook.publicUrl
     if (publicUrl === undefined || publicUrl === null || publicUrl === '') {
-      throw new Error(
+      throw this.failStart(
         'telegram: webhook.publicUrl is required for the webhook transport',
       )
     }
     const url = new URL(publicUrl)
     if (url.protocol !== 'https:') {
-      throw new Error(
+      throw this.failStart(
         'telegram: webhook.publicUrl must be an https URL (Telegram refuses plain HTTP webhooks)',
       )
     }
@@ -87,7 +87,7 @@ export class TelegramWebhook {
       handler: (request, response) => this.handle(request, response),
     })
     try {
-      await this.bot.api.setWebhook({
+      await this.bot.internal.setWebhook({
         url: `${publicUrl.replace(/\/+$/, '')}${path}`,
         secret_token: deriveWebhookSecret(this.bot.config.token),
         drop_pending_updates: this.bot.config.dropPendingUpdates,
@@ -96,6 +96,10 @@ export class TelegramWebhook {
     } catch (error) {
       this.dispose()
       this.dispose = undefined
+      this.bot.ctx.logger.error(
+        'telegram: setWebhook failed: %s',
+        error instanceof Error ? error.message : String(error),
+      )
       throw error
     }
     this.bot.online()
@@ -105,6 +109,18 @@ export class TelegramWebhook {
   async stop(): Promise<void> {
     this.dispose?.()
     this.dispose = undefined
+  }
+
+  /**
+   * Log a fatal start failure before the caller throws it, because `Bot.start`
+   * only stores a connect failure on `bot.error`.
+   *
+   * @param message - error text that also names the corrective action.
+   * @returns the error for the caller to throw.
+   */
+  private failStart(message: string): Error {
+    this.bot.ctx.logger.error(message)
+    return new Error(message)
   }
 
   private async handle(
