@@ -1,0 +1,1257 @@
+[
+  {
+    "name": "text",
+    "title": "plain text with CJK and emoji",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "Hello world, 你好，世界 🚀 — plain text stays plain."
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "inline-marks",
+    "title": "bold, italic, underline, strikethrough and inline code",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "plain <b>bold</b> <i>italic</i> <u>underline</u> <s>strike</s> <code>const x = 1</code>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "spoiler",
+    "title": "spoiler around hidden text (T2)",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "before <tg-spoiler>hidden text</tg-spoiler> after"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "link",
+    "title": "a link with a readable label",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "see <a href=\"https://example.com/docs\">the documentation</a> for details"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-user",
+    "title": "mention of a user",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "<a href=\"tg://user?id=u-alice\">Alice</a> please take a look"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-all",
+    "title": "mention of everyone",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "@all build is green again"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-here",
+    "title": "mention of everyone online",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "@here standup in five minutes"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-role",
+    "title": "mention of a role",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "@Admins please review"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "channel",
+    "title": "channel reference (T2)",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "moved the discussion to general"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "emoji",
+    "title": "custom emoji (T2)",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "nice work party!"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "span-color",
+    "title": "colored span (T2, variant color)",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "status: failed"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "span",
+          "via": "text",
+          "path": "message/p[0]/span[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "line-break",
+    "title": "hard line break inside a paragraph",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "first line\nsecond line"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "headings",
+    "title": "all six heading levels",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "<b>Heading one</b>\n\n<b>Heading two</b>\n\n<b>Heading three</b>\n\n<b>Heading four</b>\n\n<b>Heading five</b>\n\n<b>Heading six</b>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-unordered",
+    "title": "unordered list",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "• first item\n\n\n• second item\n\n\n• third item"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-ordered",
+    "title": "ordered list with a start offset",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "• third item\n\n\n• fourth item"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-checked",
+    "title": "task list (variant li.checked)",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "• ☑ done task\n\n\n• ☐ open task"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "li",
+          "variant": "checked",
+          "via": "strip",
+          "path": "message/ul[0]/li[0]"
+        },
+        {
+          "tag": "li",
+          "variant": "checked",
+          "via": "strip",
+          "path": "message/ul[0]/li[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-nested",
+    "title": "nested list (variant li.nested)",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "• parent item\n\n  ◦ child item\n\n  ◦ second child"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "li",
+          "variant": "nested",
+          "via": "strip",
+          "path": "message/ul[0]/li[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "blockquote",
+    "title": "quote block with a nested quote",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "<blockquote>quoted line\nsecond quoted line\n\n<blockquote>deeper quote\n\n</blockquote></blockquote>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "code-block",
+    "title": "fenced code block with a language (variant pre.lang)",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "<pre>const answer = 42\nconsole.log(answer)</pre>"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "pre",
+          "variant": "lang",
+          "via": "strip",
+          "path": "message/pre[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "code-block-plain",
+    "title": "code block without a language",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "<pre>no language here\nsecond line</pre>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "divider",
+    "title": "horizontal rule between paragraphs",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "above the line\n\n\n—\nbelow the line"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "table",
+    "title": "table with a right-aligned column (variant table.align)",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "Name: apple\nQty: 3\n\nName: banana\nQty: 7\nsecond paragraph"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "table-cells",
+    "title": "table cells holding blocks (variant td.block)",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "Section: first\nDetails: paragraph one\nparagraph two"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "details",
+    "title": "collapsible details with a summary",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "<b>▸ More information</b>\n\nhidden body text"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "details",
+          "via": "p",
+          "path": "message/details[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "small",
+    "title": "small print",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "fine print note"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "image",
+    "title": "block image with alt text",
+    "payloads": [
+      {
+        "kind": "media",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "media": [
+          {
+            "kind": "photo",
+            "key": "telegram-media:image:https://example.com/media/block.png",
+            "name": ""
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "image-inline",
+    "title": "image inside a paragraph (variant img.inline)",
+    "payloads": [
+      {
+        "kind": "media",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "caption": "text before",
+        "media": [
+          {
+            "kind": "photo",
+            "key": "telegram-media:image:https://example.com/media/inline.png",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "text after"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [
+        {
+          "tag": "img",
+          "reason": "telegram-media-split",
+          "path": "message/p[0]/img[1]"
+        }
+      ],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "media",
+    "title": "audio, video and file attachments",
+    "payloads": [
+      {
+        "kind": "media",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "media": [
+          {
+            "kind": "audio",
+            "key": "telegram-media:audio:https://example.com/media/voice.opus",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "kind": "media",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "media": [
+          {
+            "kind": "video",
+            "key": "telegram-media:video:https://example.com/media/clip.mp4",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "kind": "media",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "media": [
+          {
+            "kind": "document",
+            "key": "telegram-media:file:https://example.com/media/report.pdf",
+            "name": "report.pdf"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "buttons",
+    "title": "button group with action, link and input buttons",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "Compact <code>/compact</code>",
+        "buttons": [
+          [
+            {
+              "text": "Stop",
+              "callback_data": "btn-stop"
+            },
+            {
+              "text": "Open",
+              "url": "https://example.com/open"
+            }
+          ]
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button-group",
+          "via": "button",
+          "path": "message/button-group[0]"
+        },
+        {
+          "tag": "button",
+          "variant": "input",
+          "via": "p",
+          "path": "message/button-group[0]>/button[2]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "button-theme",
+    "title": "standalone action button with a theme (variant button.theme)",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "⁠",
+        "buttons": [
+          [
+            {
+              "text": "Delete everything",
+              "callback_data": "btn-danger"
+            }
+          ]
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button",
+          "variant": "theme",
+          "via": "strip",
+          "path": "message/button[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "button-inline",
+    "title": "button inside a paragraph (variant button.inline)",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "run Status <code>/status</code> to check"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button",
+          "variant": "input",
+          "via": "text+code",
+          "path": "message/p[0]/button[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "form",
+    "title": "form with a text field, a checkbox, a select and a submit button",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "[Title]\n\n☑ I agree\n\n[Size: Small / Large]\n\n[选择: Alpha / Beta]",
+        "buttons": [
+          [
+            {
+              "text": "Send",
+              "callback_data": "btn-submit"
+            }
+          ]
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "form",
+          "via": "input+select+button",
+          "path": "message/form[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[0]>/input[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[0]>/input[1]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[0]>/select[2]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[0]>/select[3]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "input:title",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:agree",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:sel-size",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:tags",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "title",
+    "title": "message title with a subtitle",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "<b>Release notes</b>\n\nsubtitle textbody of the titled message"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "quote",
+    "title": "quote reply",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "answer that quotes another message"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "fallback",
+    "title": "ordered alternatives: the first one the platform renders natively",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "<b>headline as a heading</b>\n\nbody below the alternative"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "title-and-quote",
+    "title": "title and quote in one message",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "<b>Weekly digest</b>\n\nsubtitle textboth envelope elements at once"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "markdown-input",
+    "title": "markdown element rendered by its contribution",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "**bold** text\n\n- item one\n- item two\n\n```ts\nconst x = 1\n```"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "markdown",
+          "via": "p",
+          "path": "message/markdown[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "forward",
+    "title": "merged-forward placeholder (inbound only)",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "[合并转发]\n\nmessage after the forward"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "forward",
+          "via": "p",
+          "path": "message/forward[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "raw",
+    "title": "raw platform payload with fallback text (inbound only)",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "raw fallback text"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "raw",
+          "via": "p",
+          "path": "message/raw[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "long-cjk",
+    "title": "long CJK text with punctuation and emoji",
+    "payloads": [
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "这是一段很长的中文内容，用来验证换行、标点符号（包括全角括号）以及 emoji 😀🎉 在处理过程中不会丢失。第二句话继续说明：表格、列表、代码块等元素在平台不支持时应当降级为文本，而不是被丢弃。"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "everything",
+    "title": "every element of the vocabulary in one message",
+    "payloads": [
+      {
+        "kind": "media",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "caption": "<b>Everything at once</b>\n\nsubtitle textplain <b>bold</b><i>italic</i><u>under</u><s>strike</s><tg-spoiler>secret</tg-spoiler><code>inline-code</code><a href=\"https://example.com/everything\">link-text</a><a href=\"tg://user?id=u-alice\">Alice</a>@all@here@Adminsgeneralpartygreen-text\nafter the break",
+        "media": [
+          {
+            "kind": "photo",
+            "key": "telegram-media:image:https://example.com/media/inline.png",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "kind": "media",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "caption": "<b>Heading one</b>\n\n<b>Heading two</b>\n\n<b>Heading three</b>\n\n<b>Heading four</b>\n\n<b>Heading five</b>\n\n<b>Heading six</b>\n\n• first item\n\n\n• ☑ done task\n\n\n• parent item\n\n  ◦ child item\n\n\n• third item\n\n\n• fourth item\n\n\n<blockquote>quoted line\n\n<blockquote>deeper quote\n\n</blockquote></blockquote><pre>const answer = 42</pre>\n—\nName: apple\nQty: 3\nsecond paragraph\n\n<b>▸ More information</b>\n\nhidden body text\n\nfine print note",
+        "media": [
+          {
+            "kind": "photo",
+            "key": "telegram-media:image:https://example.com/media/block.png",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "kind": "media",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "media": [
+          {
+            "kind": "audio",
+            "key": "telegram-media:audio:https://example.com/media/voice.opus",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "kind": "media",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "media": [
+          {
+            "kind": "video",
+            "key": "telegram-media:video:https://example.com/media/clip.mp4",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "kind": "media",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "media": [
+          {
+            "kind": "document",
+            "key": "telegram-media:file:https://example.com/media/report.pdf",
+            "name": "report.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "chatId": "telegram:test",
+        "parseMode": "HTML",
+        "text": "Compact <code>/compact</code>\n\nrun Status <code>/status</code> to check\n\n[Title]\n\n☑ I agree\n\n[Size: Small / Large]\n\n[选择: Alpha / Beta]\n\n[合并转发]\n\nraw fallback text",
+        "buttons": [
+          [
+            {
+              "text": "Stop",
+              "callback_data": "btn-stop"
+            },
+            {
+              "text": "Open",
+              "url": "https://example.com/open"
+            },
+            {
+              "text": "Delete everything",
+              "callback_data": "btn-danger"
+            },
+            {
+              "text": "Send",
+              "callback_data": "btn-submit"
+            }
+          ]
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[1]"
+        },
+        {
+          "tag": "span",
+          "via": "text",
+          "path": "message/p[2]/span[14]"
+        },
+        {
+          "tag": "li",
+          "variant": "checked",
+          "via": "strip",
+          "path": "message/ul[9]/li[1]"
+        },
+        {
+          "tag": "li",
+          "variant": "nested",
+          "via": "strip",
+          "path": "message/ul[9]/li[2]"
+        },
+        {
+          "tag": "pre",
+          "variant": "lang",
+          "via": "strip",
+          "path": "message/pre[12]"
+        },
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[14]"
+        },
+        {
+          "tag": "details",
+          "via": "p",
+          "path": "message/details[15]"
+        },
+        {
+          "tag": "button-group",
+          "via": "button",
+          "path": "message/button-group[21]"
+        },
+        {
+          "tag": "button",
+          "variant": "input",
+          "via": "p",
+          "path": "message/button-group[21]>/button[2]"
+        },
+        {
+          "tag": "button",
+          "variant": "input",
+          "via": "text+code",
+          "path": "message/p[22]/button[1]"
+        },
+        {
+          "tag": "button",
+          "variant": "theme",
+          "via": "strip",
+          "path": "message/button[23]"
+        },
+        {
+          "tag": "form",
+          "via": "input+select+button",
+          "path": "message/form[24]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[24]>/input[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[24]>/input[1]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[24]>/select[2]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[24]>/select[3]"
+        },
+        {
+          "tag": "forward",
+          "via": "p",
+          "path": "message/forward[25]"
+        },
+        {
+          "tag": "raw",
+          "via": "p",
+          "path": "message/raw[26]"
+        }
+      ],
+      "moved": [
+        {
+          "tag": "img",
+          "reason": "telegram-media-split",
+          "path": "message/p[2]/img[17]"
+        }
+      ],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "input:title",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:agree",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:sel-size",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:tags",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  }
+]
