@@ -1,4 +1,4 @@
-import { InputFile, Integer, Internal } from '.'
+import { InputFile, Integer, Internal } from './index.ts'
 
 /**
  * This object represents an incoming update. At most one of the optional parameters can be present in any given update.
@@ -74,7 +74,7 @@ export interface WebhookInfo {
   allowed_updates?: string[]
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Use this method to receive incoming updates using long polling (wiki). An Array of Update objects is returned.

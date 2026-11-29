@@ -1,20 +1,20 @@
 // version: December 30, 2022
-import { Internal } from './internal'
-import { CallbackGame, Game } from './game'
-import { Sticker } from './sticker'
+import { Internal } from './internal.ts'
+import { CallbackGame, Game } from './game.ts'
+import { Sticker } from './sticker.ts'
 
-export * from './internal'
-export * from './inline'
-export * from './game'
-export * from './passport'
-export * from './payment'
-export * from './sticker'
-export * from './update'
+export * from './internal.ts'
+export * from './inline.ts'
+export * from './game.ts'
+export * from './passport.ts'
+export * from './payment.ts'
+export * from './sticker.ts'
+export * from './update.ts'
 
 export type Integer = number
 export type Float = number
 
-declare module './update' {
+declare module './update.ts' {
   interface Update {
     /** Optional. New incoming message of any kind — text, photo, sticker, etc. */
     message?: Message
@@ -314,6 +314,9 @@ export type MessageEntityType =
   | 'pre'
   | 'text_link'
   | 'text_mention'
+  | 'blockquote'
+  | 'expandable_blockquote'
+  | 'custom_emoji'
 
 /**
  * This object represents one special entity in a text message. For example, hashtags, usernames, URLs, etc.
@@ -850,6 +853,29 @@ Example: A user votes in a poll, bot returns confirmation message in reply to th
 export interface InlineKeyboardMarkup {
   /** button rows, each represented by an Array of InlineKeyboardButton objects */
   inline_keyboard?: InlineKeyboardButton[][]
+}
+
+/** A reply to an existing message, addressed by id. */
+export interface ReplyParameters {
+  /** Identifier of the message to reply to. */
+  message_id: Integer
+  /** Send the reply even if the original message is missing. */
+  allow_sending_without_reply?: boolean
+}
+
+/** Options for link previews in a text message. */
+export interface LinkPreviewOptions {
+  /** Disable the link preview. */
+  is_disabled?: boolean
+}
+
+/** Telegram's JSON envelope for every Bot API method. */
+export interface TelegramResponse<T> {
+  ok: boolean
+  result?: T
+  error_code?: Integer
+  description?: string
+  parameters?: { retry_after?: Integer }
 }
 
 /**
@@ -1561,6 +1587,8 @@ export interface SendMessagePayload {
   entities?: MessageEntity[]
   /** Disables link previews for links in this message */
   disable_web_page_preview?: boolean
+  /** Options for link previews. */
+  link_preview_options?: LinkPreviewOptions
   /** Sends the message silently. Users will receive a notification with no sound. */
   disable_notification?: boolean
   /** Protects the contents of the sent message from forwarding and saving */
@@ -1569,6 +1597,8 @@ export interface SendMessagePayload {
   reply_to_message_id?: Integer
   /** Pass True, if the message should be sent even if the specified replied-to message is not found */
   allow_sending_without_reply?: boolean
+  /** Parameters for replying to another message. */
+  reply_parameters?: ReplyParameters
   /** Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user. */
   reply_markup?: InlineKeyboardMarkup | ReplyKeyboardMarkup | ReplyKeyboardRemove | ForceReply
 }
@@ -1843,6 +1873,8 @@ export interface SendMediaGroupPayload {
   reply_to_message_id?: Integer
   /** Pass True, if the message should be sent even if the specified replied-to message is not found */
   allow_sending_without_reply?: boolean
+  /** Parameters for replying to another message. */
+  reply_parameters?: ReplyParameters
 }
 
 export interface SendLocationPayload {
@@ -2440,6 +2472,10 @@ export interface EditMessageTextPayload {
   entities?: MessageEntity[]
   /** Disables link previews for links in this message */
   disable_web_page_preview?: boolean
+  /** Options for link previews. */
+  link_preview_options?: LinkPreviewOptions
+  /** Parameters for replying to another message. */
+  reply_parameters?: ReplyParameters
   /** A JSON-serialized object for an inline keyboard. */
   reply_markup?: InlineKeyboardMarkup
 }
@@ -2501,7 +2537,7 @@ export interface DeleteMessagePayload {
   message_id?: Integer
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   export interface Internal {
     /**
      * A simple method for testing your bot's authentication token. Requires no parameters. Returns basic information about the bot in form of a User object.

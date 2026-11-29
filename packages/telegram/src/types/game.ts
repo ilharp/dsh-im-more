@@ -1,4 +1,4 @@
-import { InlineKeyboardMarkup, Integer, Internal, Message, MessageEntity, PhotoSize, User } from '.'
+import { Animation, InlineKeyboardMarkup, Integer, Internal, Message, MessageEntity, PhotoSize, User } from './index.ts'
 
 export interface SendGamePayload {
   /** Unique identifier for the target chat */
@@ -85,7 +85,7 @@ export interface GameHighScore {
   score?: Integer
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Use this method to send a game. On success, the sent Message is returned.

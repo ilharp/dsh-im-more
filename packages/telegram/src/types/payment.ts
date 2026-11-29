@@ -1,4 +1,4 @@
-import { InlineKeyboardMarkup, Integer, Internal, Message, User } from '.'
+import { InlineKeyboardMarkup, Integer, Internal, Message, User } from './index.ts'
 
 export interface SendInvoicePayload {
   /** Unique identifier for the target chat or username of the target channel (in the format @channelusername) */
@@ -254,7 +254,7 @@ export interface PreCheckoutQuery {
   order_info?: OrderInfo
 }
 
-declare module '.' {
+declare module './index.ts' {
   interface Message {
     /** Optional. Message is an invoice for a payment, information about the invoice. More about payments » */
     invoice?: Invoice
@@ -263,7 +263,7 @@ declare module '.' {
   }
 }
 
-declare module './update' {
+declare module './update.ts' {
   interface Update {
     /** Optional. New incoming shipping query. Only for invoices with flexible price */
     shipping_query?: ShippingQuery
@@ -272,7 +272,7 @@ declare module './update' {
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Use this method to send invoices. On success, the sent Message is returned.

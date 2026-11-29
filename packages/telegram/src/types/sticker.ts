@@ -1,4 +1,4 @@
-import { File, Float, ForceReply, InlineKeyboardMarkup, InputFile, Integer, Internal, Message, PhotoSize, ReplyKeyboardMarkup, ReplyKeyboardRemove } from '.'
+import { File, Float, ForceReply, InlineKeyboardMarkup, InputFile, Integer, Internal, Message, PhotoSize, ReplyKeyboardMarkup, ReplyKeyboardRemove } from './index.ts'
 
 /**
  * This object represents a sticker.
@@ -19,6 +19,8 @@ export interface Sticker {
   is_video?: boolean
   /** Optional. Sticker thumbnail in the .WEBP or .JPG format */
   thumb?: PhotoSize
+  /** Optional. Sticker thumbnail in the .WEBP or .JPG format (renamed from `thumb`) */
+  thumbnail?: PhotoSize
   /** Optional. Emoji associated with the sticker */
   emoji?: string
   /** Optional. Name of the sticker set to which the sticker belongs */
@@ -174,14 +176,14 @@ export interface SetStickerSetThumbPayload {
   thumb?: InputFile | string
 }
 
-declare module '.' {
+declare module './index.ts' {
   interface Message {
     /** Optional. Message is a sticker, information about the sticker */
     sticker?: Sticker
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Use this method to send static .WEBP, animated .TGS, or video .WEBM stickers. On success, the sent Message is returned.

@@ -1,4 +1,4 @@
-import { Integer, Internal } from '.'
+import { Integer, Internal } from './index.ts'
 
 /**
  * Contains information about Telegram Passport data shared with the bot by the user.
@@ -234,14 +234,14 @@ export interface PassportElementErrorUnspecified {
   message?: string
 }
 
-declare module '.' {
+declare module './index.ts' {
   interface Message {
     /** Optional. Telegram Passport data */
     passport_data?: PassportData
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Informs a user that some of the Telegram Passport elements they provided contains errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns True on success.

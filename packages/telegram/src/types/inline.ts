@@ -1,4 +1,4 @@
-import { Float, InlineKeyboardMarkup, Integer, Internal, LabeledPrice, MessageEntity, User } from '.'
+import { Float, InlineKeyboardMarkup, Integer, Internal, LabeledPrice, Location, MessageEntity, User } from './index.ts'
 
 /**
  * This object represents an incoming inline query. When the user sends an empty query, your bot could return some default or trending results.
@@ -829,7 +829,7 @@ export interface SentWebAppMessage {
   inline_message_id?: string
 }
 
-declare module './update' {
+declare module './update.ts' {
   interface Update {
     /** Optional. New incoming inline query */
     inline_query?: InlineQuery
@@ -838,7 +838,7 @@ declare module './update' {
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Use this method to send answers to an inline query. On success, True is returned. No more than 50 results per query are allowed.
