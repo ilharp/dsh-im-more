@@ -1,0 +1,11 @@
+- insert:
+    - id: im-milky
+      name: '@im-more/dsh-milky'
+      disabled: true
+      inject: [im]
+      isolate:
+        http: im
+      config:
+        endpoint: !!js process.env.DSH_MILKY_ENDPOINT
+        selfId: !!js process.env.DSH_MILKY_SELF_ID
+        token: !!js process.env.DSH_MILKY_TOKEN
