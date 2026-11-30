@@ -1,0 +1,1993 @@
+[
+  {
+    "name": "text",
+    "title": "plain text with CJK and emoji",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "Hello world, 你好，世界 🚀 — plain text stays plain."
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "inline-marks",
+    "title": "bold, italic, underline, strikethrough and inline code",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "plain bold italic underline strike const x = 1"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/p[0]/b[1]"
+        },
+        {
+          "tag": "i",
+          "via": "text",
+          "path": "message/p[0]/i[3]"
+        },
+        {
+          "tag": "u",
+          "via": "text",
+          "path": "message/p[0]/u[5]"
+        },
+        {
+          "tag": "s",
+          "via": "text",
+          "path": "message/p[0]/s[7]"
+        },
+        {
+          "tag": "code",
+          "via": "text",
+          "path": "message/p[0]/code[9]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "spoiler",
+    "title": "spoiler around hidden text (T2)",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "before hidden text after"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "spoiler",
+          "via": "text",
+          "path": "message/p[0]/spoiler[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "link",
+    "title": "a link with a readable label",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "see the documentation（https://example.com/docs） for details"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-user",
+    "title": "mention of a user",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "at",
+            "data": {
+              "qq": "u-alice",
+              "name": "Alice"
+            }
+          },
+          {
+            "type": "text",
+            "data": {
+              "text": " please take a look"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-all",
+    "title": "mention of everyone",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "at",
+            "data": {
+              "qq": "all"
+            }
+          },
+          {
+            "type": "text",
+            "data": {
+              "text": " build is green again"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-here",
+    "title": "mention of everyone online",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "@在线成员 standup in five minutes"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "variant": "here",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-role",
+    "title": "mention of a role",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "@Admins please review"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "variant": "role",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "channel",
+    "title": "channel reference (T2)",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "moved the discussion to c-general"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "emoji",
+    "title": "custom emoji (T2)",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "nice work party!"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "span-color",
+    "title": "colored span (T2, variant color)",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "status: failed"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "span",
+          "via": "text",
+          "path": "message/p[0]/span[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "line-break",
+    "title": "hard line break inside a paragraph",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "first line\nsecond line"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "headings",
+    "title": "all six heading levels",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "Heading one\nHeading two\nHeading three\nHeading four\nHeading five\nHeading six"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "h1",
+          "via": "p",
+          "path": "message/h1[0]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h1[0]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h2",
+          "via": "p",
+          "path": "message/h2[1]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h2[1]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h3",
+          "via": "p",
+          "path": "message/h3[2]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h3[2]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h4",
+          "via": "p",
+          "path": "message/h4[3]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h4[3]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h5",
+          "via": "p",
+          "path": "message/h5[4]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h5[4]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h6",
+          "via": "p",
+          "path": "message/h6[5]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h6[5]>/p[0]/b[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-unordered",
+    "title": "unordered list",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "• first item\n• second item\n• third item"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "ul",
+          "via": "p",
+          "path": "message/ul[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-ordered",
+    "title": "ordered list with a start offset",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "3. third item\n4. fourth item"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "ol",
+          "via": "p",
+          "path": "message/ol[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-checked",
+    "title": "task list (variant li.checked)",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "☑ done task\n☐ open task"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "ul",
+          "via": "p",
+          "path": "message/ul[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-nested",
+    "title": "nested list (variant li.nested)",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "• parent item\n  ◦ child item\n  ◦ second child"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "ul",
+          "via": "p",
+          "path": "message/ul[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "blockquote",
+    "title": "quote block with a nested quote",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "> quoted line\n> second quoted line\n> > deeper quote"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "blockquote",
+          "via": "p",
+          "path": "message/blockquote[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "code-block",
+    "title": "fenced code block with a language (variant pre.lang)",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "const answer = 42\nconsole.log(answer)"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "pre",
+          "via": "p",
+          "path": "message/pre[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "code-block-plain",
+    "title": "code block without a language",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "no language here\nsecond line"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "pre",
+          "via": "p",
+          "path": "message/pre[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "divider",
+    "title": "horizontal rule between paragraphs",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "above the line\n────────\nbelow the line"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "hr",
+          "via": "p",
+          "path": "message/hr[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "table",
+    "title": "table with a right-aligned column (variant table.align)",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "Name: apple\nQty: 3\nName: banana\nQty: 7\nsecond paragraph"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "table-cells",
+    "title": "table cells holding blocks (variant td.block)",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "Section: first\nDetails: paragraph one\nparagraph two"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "details",
+    "title": "collapsible details with a summary",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "▸ More information\nhidden body text"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "details",
+          "via": "p",
+          "path": "message/details[0]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/details[0]>/p[0]/b[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "small",
+    "title": "small print",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "— fine print note"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/small[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "image",
+    "title": "block image with alt text",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "image",
+            "data": {
+              "file": "https://example.com/media/block.png",
+              "cache": 0
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "image-inline",
+    "title": "image inside a paragraph (variant img.inline)",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "text before "
+            }
+          },
+          {
+            "type": "image",
+            "data": {
+              "file": "https://example.com/media/inline.png",
+              "cache": 0
+            }
+          },
+          {
+            "type": "text",
+            "data": {
+              "text": " text after"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "media",
+    "title": "audio, video and file attachments",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "record",
+            "data": {
+              "file": "https://example.com/media/voice.opus",
+              "cache": 0
+            }
+          }
+        ]
+      },
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "video",
+            "data": {
+              "file": "https://example.com/media/clip.mp4",
+              "cache": 0
+            }
+          }
+        ]
+      },
+      {
+        "kind": "file",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "key": "onebot-download:https://example.com/media/report.pdf",
+        "name": "report.pdf"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "buttons",
+    "title": "button group with action, link and input buttons",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "[Stop] Open（https://example.com/open） Compact /compact"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button-group",
+          "via": "p",
+          "path": "message/button-group[0]"
+        },
+        {
+          "tag": "button",
+          "via": "text",
+          "path": "message/button-group[0]>/p[0]/button[0]"
+        },
+        {
+          "tag": "button",
+          "via": "a",
+          "path": "message/button-group[0]>/p[0]/button[2]"
+        },
+        {
+          "tag": "button",
+          "via": "text+code",
+          "path": "message/button-group[0]>/p[0]/button[4]"
+        },
+        {
+          "tag": "code",
+          "via": "text",
+          "path": "message/button-group[0]>/p[0]/button[4]>/code[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "button:btn-stop",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "button-theme",
+    "title": "standalone action button with a theme (variant button.theme)",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "[Delete everything]"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button",
+          "via": "p",
+          "path": "message/button[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "button:btn-danger",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "button-inline",
+    "title": "button inside a paragraph (variant button.inline)",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "run Status /status to check"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button",
+          "via": "text+code",
+          "path": "message/p[0]/button[1]"
+        },
+        {
+          "tag": "code",
+          "via": "text",
+          "path": "message/p[0]/button[1]>/code[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "form",
+    "title": "form with a text field, a checkbox, a select and a submit button",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "[Title]\n☑ I agree\n[Size: Small / Large]\n[选择: Alpha / Beta]\n[Send]"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "form",
+          "via": "input+select+button",
+          "path": "message/form[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[0]>/input[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[0]>/input[1]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[0]>/select[2]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[0]>/select[3]"
+        },
+        {
+          "tag": "button",
+          "via": "p",
+          "path": "message/form[0]>/button[4]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "input:title",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:agree",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:sel-size",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:tags",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "button:btn-submit",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "title",
+    "title": "message title with a subtitle",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "Release notes\n— subtitle text\nbody of the titled message"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[0]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/title[0]>/p[0]/b[0]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/title[0]>/small[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "quote",
+    "title": "quote reply",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "reply",
+            "data": {
+              "id": "quote-1"
+            }
+          },
+          {
+            "type": "text",
+            "data": {
+              "text": "answer that quotes another message"
+            }
+          }
+        ],
+        "replyTo": "quote-1"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "fallback",
+    "title": "ordered alternatives: the first one the platform renders natively",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "headline in bold\nbody below the alternative"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/fallback[0]/case[1]/p[0]/b[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": [
+        {
+          "path": "message/fallback[0]",
+          "candidate": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "title-and-quote",
+    "title": "title and quote in one message",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "reply",
+            "data": {
+              "id": "quote-2"
+            }
+          },
+          {
+            "type": "text",
+            "data": {
+              "text": "Weekly digest\n— subtitle text\nboth envelope elements at once"
+            }
+          }
+        ],
+        "replyTo": "quote-2"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[1]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/title[1]>/p[0]/b[0]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/title[1]>/small[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "markdown-input",
+    "title": "markdown element rendered by its contribution",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "**bold** text\n\n- item one\n- item two\n\n```ts\nconst x = 1\n```"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "markdown",
+          "via": "p",
+          "path": "message/markdown[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "forward",
+    "title": "merged-forward placeholder (inbound only)",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "[合并转发]\nmessage after the forward"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "forward",
+          "via": "p",
+          "path": "message/forward[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "raw",
+    "title": "raw platform payload with fallback text (inbound only)",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "raw fallback text"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "raw",
+          "via": "p",
+          "path": "message/raw[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "long-cjk",
+    "title": "long CJK text with punctuation and emoji",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "这是一段很长的中文内容，用来验证换行、标点符号（包括全角括号）以及 emoji 😀🎉 在处理过程中不会丢失。第二句话继续说明：表格、列表、代码块等元素在平台不支持时应当降级为文本，而不是被丢弃。"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "everything",
+    "title": "every element of the vocabulary in one message",
+    "payloads": [
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "reply",
+            "data": {
+              "id": "quote-everything"
+            }
+          },
+          {
+            "type": "text",
+            "data": {
+              "text": "Everything at once\n— subtitle text\nplain bolditalicunderstrikesecretinline-codelink-text（https://example.com/everything）"
+            }
+          },
+          {
+            "type": "at",
+            "data": {
+              "qq": "u-alice",
+              "name": "Alice"
+            }
+          },
+          {
+            "type": "at",
+            "data": {
+              "qq": "all"
+            }
+          },
+          {
+            "type": "text",
+            "data": {
+              "text": "@在线成员@Adminsc-generalpartygreen-text\nafter the break "
+            }
+          },
+          {
+            "type": "image",
+            "data": {
+              "file": "https://example.com/media/inline.png",
+              "cache": 0
+            }
+          },
+          {
+            "type": "text",
+            "data": {
+              "text": "\nHeading one\nHeading two\nHeading three\nHeading four\nHeading five\nHeading six\n• first item\n☑ done task\n• parent item\n  ◦ child item\n3. third item\n4. fourth item\n> quoted line\n> > deeper quote\nconst answer = 42\n────────\nName: apple\nQty: 3\nsecond paragraph\n▸ More information\nhidden body text\n— fine print note\n"
+            }
+          },
+          {
+            "type": "image",
+            "data": {
+              "file": "https://example.com/media/block.png",
+              "cache": 0
+            }
+          }
+        ],
+        "replyTo": "quote-everything"
+      },
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "record",
+            "data": {
+              "file": "https://example.com/media/voice.opus",
+              "cache": 0
+            }
+          }
+        ]
+      },
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "video",
+            "data": {
+              "file": "https://example.com/media/clip.mp4",
+              "cache": 0
+            }
+          }
+        ]
+      },
+      {
+        "kind": "file",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "key": "onebot-download:https://example.com/media/report.pdf",
+        "name": "report.pdf"
+      },
+      {
+        "kind": "message",
+        "chat": {
+          "id": "onebot:test",
+          "type": "group"
+        },
+        "segments": [
+          {
+            "type": "text",
+            "data": {
+              "text": "[Stop] Open（https://example.com/open） Compact /compact\nrun Status /status to check\n[Delete everything]\n[Title]\n☑ I agree\n[Size: Small / Large]\n[选择: Alpha / Beta]\n[Send]\n[合并转发]\nraw fallback text"
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[1]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/title[1]>/p[0]/b[0]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/title[1]>/small[1]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/p[2]/b[1]"
+        },
+        {
+          "tag": "i",
+          "via": "text",
+          "path": "message/p[2]/i[2]"
+        },
+        {
+          "tag": "u",
+          "via": "text",
+          "path": "message/p[2]/u[3]"
+        },
+        {
+          "tag": "s",
+          "via": "text",
+          "path": "message/p[2]/s[4]"
+        },
+        {
+          "tag": "spoiler",
+          "via": "text",
+          "path": "message/p[2]/spoiler[5]"
+        },
+        {
+          "tag": "code",
+          "via": "text",
+          "path": "message/p[2]/code[6]"
+        },
+        {
+          "tag": "at",
+          "variant": "here",
+          "via": "text",
+          "path": "message/p[2]/at[10]"
+        },
+        {
+          "tag": "at",
+          "variant": "role",
+          "via": "text",
+          "path": "message/p[2]/at[11]"
+        },
+        {
+          "tag": "span",
+          "via": "text",
+          "path": "message/p[2]/span[14]"
+        },
+        {
+          "tag": "h1",
+          "via": "p",
+          "path": "message/h1[3]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h1[3]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h2",
+          "via": "p",
+          "path": "message/h2[4]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h2[4]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h3",
+          "via": "p",
+          "path": "message/h3[5]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h3[5]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h4",
+          "via": "p",
+          "path": "message/h4[6]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h4[6]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h5",
+          "via": "p",
+          "path": "message/h5[7]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h5[7]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h6",
+          "via": "p",
+          "path": "message/h6[8]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h6[8]>/p[0]/b[0]"
+        },
+        {
+          "tag": "ul",
+          "via": "p",
+          "path": "message/ul[9]"
+        },
+        {
+          "tag": "ol",
+          "via": "p",
+          "path": "message/ol[10]"
+        },
+        {
+          "tag": "blockquote",
+          "via": "p",
+          "path": "message/blockquote[11]"
+        },
+        {
+          "tag": "pre",
+          "via": "p",
+          "path": "message/pre[12]"
+        },
+        {
+          "tag": "hr",
+          "via": "p",
+          "path": "message/hr[13]"
+        },
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[14]"
+        },
+        {
+          "tag": "details",
+          "via": "p",
+          "path": "message/details[15]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/details[15]>/p[0]/b[0]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/small[16]"
+        },
+        {
+          "tag": "button-group",
+          "via": "p",
+          "path": "message/button-group[21]"
+        },
+        {
+          "tag": "button",
+          "via": "text",
+          "path": "message/button-group[21]>/p[0]/button[0]"
+        },
+        {
+          "tag": "button",
+          "via": "a",
+          "path": "message/button-group[21]>/p[0]/button[2]"
+        },
+        {
+          "tag": "button",
+          "via": "text+code",
+          "path": "message/button-group[21]>/p[0]/button[4]"
+        },
+        {
+          "tag": "code",
+          "via": "text",
+          "path": "message/button-group[21]>/p[0]/button[4]>/code[1]"
+        },
+        {
+          "tag": "button",
+          "via": "text+code",
+          "path": "message/p[22]/button[1]"
+        },
+        {
+          "tag": "code",
+          "via": "text",
+          "path": "message/p[22]/button[1]>/code[1]"
+        },
+        {
+          "tag": "button",
+          "via": "p",
+          "path": "message/button[23]"
+        },
+        {
+          "tag": "form",
+          "via": "input+select+button",
+          "path": "message/form[24]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[24]>/input[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[24]>/input[1]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[24]>/select[2]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[24]>/select[3]"
+        },
+        {
+          "tag": "button",
+          "via": "p",
+          "path": "message/form[24]>/button[4]"
+        },
+        {
+          "tag": "forward",
+          "via": "p",
+          "path": "message/forward[25]"
+        },
+        {
+          "tag": "raw",
+          "via": "p",
+          "path": "message/raw[26]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "button:btn-stop",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "button:btn-danger",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:title",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:agree",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:sel-size",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:tags",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "button:btn-submit",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  }
+]
