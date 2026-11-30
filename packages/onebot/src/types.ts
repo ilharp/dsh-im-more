@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 
-import { camelize, Dict } from 'koishi'
-import { BaseBot, CQCode } from './bot'
+import { camelize, Dict } from '@deepseek-ai/cosmokit'
+import type { CQCode } from './cqcode.ts'
+import type { OneBotBot } from './bot.ts'
 
 export interface Response {
   status: string
@@ -563,14 +564,16 @@ class SenderError extends Error {
 }
 
 export class Internal {
+  /** `define*` below installs one method per action on the prototype, so instances are indexable. */
+  [key: string]: any
   _request?(action: string, params: Dict): Promise<Response>
 
-  constructor(public readonly bot: BaseBot) {}
+  constructor(public readonly bot: OneBotBot) {}
 
   private async _get<T = any>(action: string, params = {}): Promise<T> {
-    this.bot.logger.debug('[request] %s %o', action, params)
-    const response = await this._request(action, params)
-    this.bot.logger.debug('[response] %o', response)
+    this.bot.ctx.logger.debug('[request] %s %o', action, params)
+    const response = await this._request!(action, params)
+    this.bot.ctx.logger.debug('[response] %o', response)
     const { data, retcode } = response
     if (retcode === 0) return data
     throw new SenderError(params, action, retcode)
