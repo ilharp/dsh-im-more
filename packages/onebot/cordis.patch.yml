@@ -1,0 +1,11 @@
+- insert:
+    - id: im-onebot
+      name: '@im-more/dsh-onebot'
+      disabled: true
+      inject: [im]
+      isolate:
+        http: im
+      config:
+        selfId: !!js process.env.DSH_ONEBOT_SELF_ID
+        token: !!js process.env.DSH_ONEBOT_TOKEN
+        secret: !!js process.env.DSH_ONEBOT_SECRET
