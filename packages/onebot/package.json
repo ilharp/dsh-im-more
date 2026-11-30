@@ -1,0 +1,70 @@
+{
+  "name": "@im-more/dsh-onebot",
+  "version": "0.1.0",
+  "description": "OneBot 11 adapter for official dsh-im of DeepSeek Harness",
+  "homepage": "https://github.com/ilharp/dsh-im-more",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ilharp/dsh-im-more.git",
+    "directory": "packages/onebot"
+  },
+  "author": {
+    "name": "Il Harper",
+    "email": "hi@ilharper.com",
+    "url": "https://ilharper.com"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib",
+    "src",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsdown",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run"
+  },
+  "engines": {
+    "dsh": ">=0.2.3-alpha.3"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.2.0-alpha.2",
+    "@deepseek-ai/cordis-plugin-http": ">=1.6.1-alpha.2",
+    "@deepseek-ai/cordis-plugin-im-core": ">=5.0.1-alpha.2",
+    "@deepseek-ai/cosmokit": ">=1.10.0-alpha.2",
+    "@deepseek-ai/satori-element": ">=4.0.1-alpha.2",
+    "@deepseek-ai/schemastery": ">=3.20.0-alpha.2"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": ">=4.2.0-alpha.2",
+    "@deepseek-ai/cordis-plugin-http": ">=1.6.1-alpha.2",
+    "@deepseek-ai/cordis-plugin-im-core": ">=5.0.1-alpha.2",
+    "@deepseek-ai/cosmokit": ">=1.10.0-alpha.2",
+    "@deepseek-ai/satori-element": ">=4.0.1-alpha.2",
+    "@deepseek-ai/schemastery": ">=3.20.0-alpha.2",
+    "@types/node": "^22.20.1",
+    "tsdown": "^0.22.2",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.11",
+    "ws": "^8.21.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "ws": "^8.21.3"
+  }
+}
