@@ -1,2 +1,2 @@
-export * from './internal'
-export * from './api'
+export * from './internal.ts'
+export * from './api.ts'

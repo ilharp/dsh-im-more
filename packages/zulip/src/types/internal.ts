@@ -1,21 +1,23 @@
-import { Dict, makeArray } from '@satorijs/core'
-import { HTTP } from '@cordisjs/plugin-http'
+import type { Dict } from '@deepseek-ai/cordis-plugin-im-core'
+import { invoke, type ZulipRequest, type ZulipRequestConfig } from '../request.ts'
 
 export class Internal {
-  constructor(public http: HTTP) { }
+  constructor(public request: ZulipRequest) { }
 
   static define(routes: Dict<Partial<Record<string, string | string[]>>>) {
+    const methods = Internal.prototype as Internal & Record<string, unknown>
     for (const path in routes) {
-      for (const key in routes[path]) {
-        const method = key as string
-        for (const name of makeArray(routes[path][method])) {
-          Internal.prototype[name] = async function (this: Internal, ...args: any[]) {
+      const byMethod = routes[path]!
+      for (const method in byMethod) {
+        const names = byMethod[method]!
+        for (const name of Array.isArray(names) ? names : [names]) {
+          methods[name] = async function (this: Internal, ...args: any[]) {
             const raw = args.join(', ')
             const url = path.replace(/^\//, '').replace(/\{([^}]+)\}/g, () => {
               if (!args.length) throw new Error(`too few arguments for ${path}, received ${raw}`)
               return args.shift()
             })
-            const config: HTTP.RequestConfig = {}
+            const config: ZulipRequestConfig = {}
             if (args.length === 1) {
               if (method === 'GET' || method === 'DELETE') {
                 config.params = args[0]
@@ -28,13 +30,7 @@ export class Internal {
             } else if (args.length > 1) {
               throw new Error(`too many arguments for ${path}, received ${raw}`)
             }
-            try {
-              const response = await this.http(url, { ...config, method })
-              return await response.json()
-            } catch (error) {
-              if (!this.http.isError(error) || !error.response) throw error
-              throw new Error(`[${error.response.status}] ${await error.response.text()}`)
-            }
+            return await invoke(this.request, method, url, config)
           }
         }
       }

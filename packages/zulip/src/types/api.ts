@@ -1,4 +1,4 @@
-import { Internal } from './internal'
+import { Internal } from './internal.ts'
 /** An array of any parameters sent in the request that are not
 supported by the endpoint.
 
