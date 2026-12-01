@@ -1,0 +1,10 @@
+- insert:
+    - id: im-discord
+      name: '@im-more/dsh-discord'
+      disabled: true
+      inject: [im]
+      isolate:
+        http: im
+      config:
+        token: !!js process.env.DSH_DISCORD_TOKEN
+        selfId: !!js process.env.DSH_DISCORD_SELF_ID
