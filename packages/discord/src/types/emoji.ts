@@ -1,4 +1,4 @@
-import { Internal, snowflake, User } from '.'
+import { Internal, snowflake, User } from './index.ts'
 
 /** https://discord.com/developers/docs/resources/emoji#emoji-object-emoji-structure */
 export interface Emoji {
@@ -46,14 +46,14 @@ export namespace Emoji {
   }
 }
 
-declare module './gateway' {
+declare module './gateway.ts' {
   interface GatewayEvents {
     /** guild emojis were updated */
     GUILD_EMOJIS_UPDATE: Emoji.Event.Update
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Returns a list of emoji objects for the given guild.

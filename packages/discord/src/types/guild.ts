@@ -1,4 +1,4 @@
-import { Channel, Emoji, GuildMember, integer, Internal, Role, snowflake, Sticker, User } from '.'
+import { Channel, Emoji, GuildMember, integer, Internal, Role, snowflake, Sticker, User } from './index.ts'
 
 /** https://discord.com/developers/docs/resources/guild#guild-object-guild-structure */
 export interface Guild {
@@ -344,7 +344,7 @@ export interface WelcomeScreenChannel {
   emoji_name?: string
 }
 
-declare module './gateway' {
+declare module './gateway.ts' {
   interface GatewayEvents {
     /** lazy-load for unavailable guild, guild became available, or user joined a new guild */
     GUILD_CREATE: Guild.Event.Create
@@ -355,7 +355,7 @@ declare module './gateway' {
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Returns a list of partial guild objects the current user is a member of. Requires the guilds OAuth2 scope.
@@ -387,7 +387,7 @@ Internal.define({
   },
 })
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Create a new guild. Returns a guild object on success. Fires a Guild Create Gateway event.

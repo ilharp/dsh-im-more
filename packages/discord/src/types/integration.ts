@@ -1,4 +1,4 @@
-import { integer, Internal, snowflake, timestamp, User } from '.'
+import { integer, Internal, snowflake, timestamp, User } from './index.ts'
 
 /** https://discord.com/developers/docs/resources/guild#integration-object-integration-structure */
 export interface Integration {
@@ -92,7 +92,7 @@ export interface IntegrationDeleteEvent {
   application_id?: snowflake
 }
 
-declare module './gateway' {
+declare module './gateway.ts' {
   interface GatewayEvents {
     /** guild integration was updated */
     GUILD_INTEGRATIONS_UPDATE: GuildIntegrationsUpdateEvent
@@ -105,7 +105,7 @@ declare module './gateway' {
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Returns a list of integration objects for the guild. Requires the MANAGE_GUILD permission.

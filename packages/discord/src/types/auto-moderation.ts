@@ -1,4 +1,4 @@
-import { integer, Internal, snowflake } from '.'
+import { integer, Internal, snowflake } from './index.ts'
 
 /** @see https://discord.com/developers/docs/resources/auto-moderation#auto-moderation-rule-object-auto-moderation-rule-structure */
 export interface AutoModerationRule {
@@ -139,7 +139,7 @@ export namespace AutoModerationAction {
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Get a list of all rules currently configured for the guild.

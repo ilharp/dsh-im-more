@@ -1,4 +1,4 @@
-import { snowflake, User } from '.'
+import { snowflake, User } from './index.ts'
 
 /** https://discord.com/developers/docs/topics/teams#data-models-team-object */
 export interface Team {

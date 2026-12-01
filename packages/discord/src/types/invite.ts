@@ -1,4 +1,4 @@
-import { Application, Channel, Guild, GuildMember, GuildScheduledEvent, integer, Internal, snowflake, timestamp, User } from '.'
+import { Application, Channel, Guild, GuildMember, GuildScheduledEvent, integer, Internal, snowflake, timestamp, User } from './index.ts'
 
 /** https://discord.com/developers/docs/resources/invite#invite-object-invite-structure */
 export interface Invite {
@@ -130,7 +130,7 @@ export namespace Invite {
   }
 }
 
-declare module './gateway' {
+declare module './gateway.ts' {
   interface GatewayEvents {
     /** invite to a channel was created */
     INVITE_CREATE: Invite.Event.Create
@@ -139,7 +139,7 @@ declare module './gateway' {
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Returns an invite object for the given code.

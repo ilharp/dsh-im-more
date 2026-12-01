@@ -1,4 +1,4 @@
-import { GuildMember, integer, Internal, snowflake, ThreadMember, ThreadMetadata, timestamp, User } from '.'
+import { GuildMember, integer, Internal, snowflake, ThreadMember, ThreadMetadata, timestamp, User } from './index.ts'
 
 /** https://discord.com/developers/docs/resources/channel#channel-object-channel-structure */
 export interface Channel {
@@ -353,7 +353,7 @@ export interface DefaultReaction {
   emoji_name?: string
 }
 
-declare module './gateway' {
+declare module './gateway.ts' {
   interface GatewayEvents {
     /** new guild channel created */
     CHANNEL_CREATE: ChannelCreateEvent
@@ -379,7 +379,7 @@ export interface ChannelPosition {
   parent_id?: snowflake
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Create a new DM channel with a user. Returns a DM channel object.
@@ -400,7 +400,7 @@ Internal.define({
   },
 })
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Returns a list of guild channel objects. Does not include threads.
@@ -428,7 +428,7 @@ Internal.define({
   },
 })
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Get a channel by ID. Returns a channel object. If the channel is a thread, a thread member object is included in the returned result.

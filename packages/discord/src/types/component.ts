@@ -1,4 +1,4 @@
-import { Channel, Emoji, integer } from '.'
+import { Channel, Emoji, integer } from './index.ts'
 
 export type Component = Button | SelectMenu | TextInput | ActionRow
 

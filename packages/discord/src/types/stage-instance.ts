@@ -1,4 +1,4 @@
-import { integer, Internal, snowflake } from '.'
+import { integer, Internal, snowflake } from './index.ts'
 
 /** https://discord.com/developers/docs/resources/stage-instance#stage-instance-object-stage-instance-structure */
 export interface StageInstance {
@@ -50,7 +50,7 @@ export namespace StageInstance {
   }
 }
 
-declare module './gateway' {
+declare module './gateway.ts' {
   interface GatewayEvents {
     /** stage instance was created */
     STAGE_INSTANCE_CREATE: StageInstance.Event.Create
@@ -61,7 +61,7 @@ declare module './gateway' {
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Creates a new Stage instance associated to a Stage channel.

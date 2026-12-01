@@ -1,4 +1,4 @@
-import { Guild, integer, Internal, snowflake, Team, User } from '.'
+import { Guild, integer, Internal, snowflake, Team, User } from './index.ts'
 
 /** https://discord.com/developers/docs/resources/application#application-object-application-structure */
 export interface Application {
@@ -86,7 +86,7 @@ export interface ReadyEvent {
   application: Partial<Application>
 }
 
-declare module './gateway' {
+declare module './gateway.ts' {
   interface GatewayEvents {
     /** contains the initial state information */
     READY: ReadyEvent
@@ -95,7 +95,7 @@ declare module './gateway' {
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Returns the bot's application object.

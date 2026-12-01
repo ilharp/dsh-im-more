@@ -1,4 +1,4 @@
-import { Activity, integer, Internal, snowflake, StatusType } from '.'
+import { Activity, integer, Internal, snowflake, StatusType } from './index.ts'
 
 export namespace Gateway {
   /** https://discord.com/developers/docs/topics/gateway-events#payload-structure */
@@ -309,7 +309,7 @@ export interface GetGatewayBotResponse extends GetGatewayResponse {
   session_start_limit: SessionStartLimit
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Returns an object with a single valid WSS URL, which the client can use for Connecting. Clients should cache this value and only call this endpoint to retrieve a new URL if they are unable to properly establish a connection using the cached version of the URL.

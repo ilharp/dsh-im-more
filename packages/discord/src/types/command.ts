@@ -1,4 +1,4 @@
-import { Channel, integer, Internal, Locale, snowflake } from '.'
+import { Channel, integer, Internal, Locale, snowflake } from './index.ts'
 
 /** https://discord.com/developers/docs/interactions/application-commands#application-command-object-application-command-structure */
 export interface ApplicationCommand {
@@ -199,7 +199,7 @@ export namespace ApplicationCommand {
   }
 }
 
-declare module './gateway' {
+declare module './gateway.ts' {
   interface GatewayEvents {
     /**
      * sent when an application command's permissions are updated
@@ -209,7 +209,7 @@ declare module './gateway' {
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Fetch all of the global commands for your application. Returns an array of application command objects.

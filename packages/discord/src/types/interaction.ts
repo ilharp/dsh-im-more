@@ -1,5 +1,5 @@
-import { AllowedMentions, ApplicationCommand, Attachment, Channel, Component, ComponentType, Embed, GuildMember, integer, Internal, Message, Role, snowflake, User } from '.'
-import * as Discord from '.'
+import { AllowedMentions, ApplicationCommand, Attachment, Channel, Component, ComponentType, Embed, GuildMember, integer, Internal, Message, Role, snowflake, User } from './index.ts'
+import * as Discord from './index.ts'
 
 /** https://discord.com/developers/docs/interactions/receiving-and-responding#interaction-object-interaction-structure */
 export interface Interaction {
@@ -211,14 +211,14 @@ export namespace Interaction {
 
 export interface InteractionCreateEvent extends Interaction { }
 
-declare module './gateway' {
+declare module './gateway.ts' {
   interface GatewayEvents {
     /** user used an interaction, such as an Application Command */
     INTERACTION_CREATE: InteractionCreateEvent
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Create a response to an Interaction from the gateway. Takes an interaction response. This endpoint also supports file attachments similar to the webhook endpoints. Refer to Uploading Files for details on uploading files and multipart/form-data requests.

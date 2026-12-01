@@ -1,43 +1,48 @@
-import { Context, Dict, makeArray } from '@satorijs/core'
-import { HTTP } from '@cordisjs/plugin-http'
-import {} from '@cordisjs/plugin-logger'
-import { DiscordBot } from '../bot'
+import type { Dict } from '@deepseek-ai/cordis-plugin-im-core'
+import { makeArray } from '@deepseek-ai/cordis-plugin-im-core'
+import { invoke, type DiscordRequest } from '../request.ts'
 
 export class Internal {
-  constructor(private bot: DiscordBot) {}
+  constructor(private readonly request: DiscordRequest) {}
 
+  /**
+   * Register the REST routes of one declaration file as methods of this class.
+   *
+   * Path placeholders are filled from the leading arguments; whatever is left becomes the query of a `GET`/`DELETE`
+   * and the JSON body of every other method.
+   *
+   * @param routes - API path → method → name(s) of the generated methods.
+   */
   static define(routes: Dict<Partial<Record<string, string | string[]>>>) {
     for (const path in routes) {
       for (const key in routes[path]) {
         const method = key as string
         for (const name of makeArray(routes[path][method])) {
-          Internal.prototype[name] = async function (this: Internal, ...args: any[]) {
+          ;(Internal.prototype as Dict<any>)[name] = async function (this: Internal, ...args: any[]) {
             const raw = args.join(', ')
             const url = path.replace(/\{([^}]+)\}/g, () => {
               if (!args.length) throw new Error(`too few arguments for ${path}, received ${raw}`)
               return args.shift()
             })
-            const config: HTTP.RequestConfig = {}
+            let params: Dict | undefined
+            let data: object | undefined
             if (args.length === 1) {
               if (method === 'GET' || method === 'DELETE') {
-                config.params = args[0]
+                params = args[0]
               } else {
-                config.data = args[0]
+                data = args[0]
               }
             } else if (args.length === 2 && method !== 'GET' && method !== 'DELETE') {
-              config.data = args[0]
-              config.params = args[1]
+              data = args[0]
+              params = args[1]
             } else if (args.length > 1) {
               throw new Error(`too many arguments for ${path}, received ${raw}`)
             }
-            try {
-              this.bot.ctx.logger.debug(`${method} ${url}`, config)
-              const response = await this.bot.http(url, { ...config, method })
-              return await response.json()
-            } catch (error) {
-              if (!this.bot.http.isError(error) || !error.response) throw error
-              throw new Error(`[${error.response.status}] ${await error.response.text()}`)
-            }
+            this.request.ctx.logger.debug(`${method} ${url}`, params ?? data)
+            return await invoke(this.request, method, url, {
+              ...(params === undefined ? {} : { params }),
+              ...(data === undefined ? {} : { data }),
+            })
           }
         }
       }

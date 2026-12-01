@@ -1,4 +1,4 @@
-import { GuildMember, Internal, snowflake, timestamp } from '.'
+import { GuildMember, Internal, snowflake, timestamp } from './index.ts'
 
 /** https://discord.com/developers/docs/resources/voice#voice-state-object-voice-state-structure */
 export interface VoiceState {
@@ -74,7 +74,7 @@ export interface VoiceServerUpdateEvent {
   endpoint?: string
 }
 
-declare module './gateway' {
+declare module './gateway.ts' {
   interface GatewayEvents {
     /** someone joined, left, or moved a voice channel */
     VOICE_STATE_UPDATE: VoiceStateUpdateEvent
@@ -83,7 +83,7 @@ declare module './gateway' {
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Returns an array of voice region objects that can be used when setting a voice or stage channel's rtc_region.

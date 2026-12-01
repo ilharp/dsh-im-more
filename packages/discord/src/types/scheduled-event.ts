@@ -1,4 +1,4 @@
-import { GuildMember, integer, Internal, snowflake, timestamp, User } from '.'
+import { GuildMember, integer, Internal, snowflake, timestamp, User } from './index.ts'
 
 /** https://discord.com/developers/docs/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-structure */
 export interface GuildScheduledEvent {
@@ -147,7 +147,7 @@ export namespace GuildScheduledEventUser {
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Returns a list of guild scheduled event objects for the given guild.

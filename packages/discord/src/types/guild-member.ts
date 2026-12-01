@@ -1,4 +1,4 @@
-import { Gateway, integer, Internal, snowflake, timestamp, User } from '.'
+import { Gateway, integer, Internal, snowflake, timestamp, User } from './index.ts'
 
 /** https://discord.com/developers/docs/resources/guild#guild-member-object-guild-member-structure */
 export interface GuildMember {
@@ -160,7 +160,7 @@ export namespace GuildMember {
   }
 }
 
-declare module './gateway' {
+declare module './gateway.ts' {
   interface GatewayEvents {
     /** new user joined a guild */
     GUILD_MEMBER_ADD: GuildMember.Event.Add
@@ -173,7 +173,7 @@ declare module './gateway' {
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Returns a guild member object for the specified user.

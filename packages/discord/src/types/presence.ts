@@ -1,4 +1,4 @@
-import { Emoji, integer, snowflake, User } from '.'
+import { Emoji, integer, snowflake, User } from './index.ts'
 
 /** https://discord.com/developers/docs/topics/gateway-events#presence-update-presence-update-event-fields */
 export interface PresenceUpdateEvent {
@@ -155,7 +155,7 @@ export enum ActivityFlag {
   EMBEDDED = 1 << 8,
 }
 
-declare module './gateway' {
+declare module './gateway.ts' {
   interface GatewayEvents {
     /** user was updated */
     PRESENCE_UPDATE: PresenceUpdateEvent

@@ -1,4 +1,4 @@
-import { integer, Integration, Internal, snowflake } from '.'
+import { integer, Integration, Internal, snowflake } from './index.ts'
 
 /** https://discord.com/developers/docs/resources/user#user-object-user-structure */
 export interface User {
@@ -110,14 +110,14 @@ export enum VisibilityType {
 
 export interface UserUpdateEvent extends User { }
 
-declare module './gateway' {
+declare module './gateway.ts' {
   interface GatewayEvents {
     /** properties about the user changed */
     USER_UPDATE: UserUpdateEvent
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Returns the user object of the requester's account. For OAuth2, this requires the identify scope, which will return the object without an email, and optionally the email scope, which returns the object with an email.

@@ -1,4 +1,4 @@
-import { Guild, integer, Internal, snowflake, timestamp, User } from '.'
+import { Guild, integer, Internal, snowflake, timestamp, User } from './index.ts'
 
 /** https://discord.com/developers/docs/resources/guild-template#guild-template-object-guild-template-structure */
 export interface GuildTemplate {
@@ -52,7 +52,7 @@ export namespace GuildTemplate {
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Returns a guild template object for the given code.

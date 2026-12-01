@@ -1,4 +1,4 @@
-import { Internal, Locale } from '.'
+import { Internal, Locale } from './index.ts'
 
 export namespace ApplicationRoleConnection {
   /** https://discord.com/developers/docs/resources/application-role-connection-metadata#application-role-connection-metadata-object-application-role-connection-metadata-structure */
@@ -38,7 +38,7 @@ export namespace ApplicationRoleConnection {
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Returns a list of application role connection metadata objects for the given application.

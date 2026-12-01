@@ -1,4 +1,4 @@
-import { integer, Internal, snowflake } from '.'
+import { integer, Internal, snowflake } from './index.ts'
 
 // https://github.com/microsoft/TypeScript/issues/37783
 /** https://discord.com/developers/docs/topics/permissions#permissions-bitwise-permission-flags */
@@ -199,7 +199,7 @@ export interface GuildRoleDeleteEvent {
   role_id: snowflake
 }
 
-declare module './gateway' {
+declare module './gateway.ts' {
   interface GatewayEvents {
     /** guild role was created */
     GUILD_ROLE_CREATE: GuildRoleCreateEvent
@@ -210,7 +210,7 @@ declare module './gateway' {
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Returns a list of role objects for the guild.

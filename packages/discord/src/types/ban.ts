@@ -1,4 +1,4 @@
-import { integer, Internal, snowflake, User } from '.'
+import { integer, Internal, snowflake, User } from './index.ts'
 
 /** https://discord.com/developers/docs/resources/guild#ban-object-ban-structure */
 export interface Ban {
@@ -46,7 +46,7 @@ export namespace Ban {
   }
 }
 
-declare module './gateway' {
+declare module './gateway.ts' {
   interface GatewayEvents {
     /** user was banned from a guild */
     GUILD_BAN_ADD: Ban.Event.Add
@@ -55,7 +55,7 @@ declare module './gateway' {
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Returns a list of ban objects for the users banned from this guild. Requires the BAN_MEMBERS permission.

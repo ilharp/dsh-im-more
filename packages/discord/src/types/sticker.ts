@@ -1,4 +1,4 @@
-import { integer, Internal, snowflake, User } from '.'
+import { integer, Internal, snowflake, User } from './index.ts'
 
 /** https://discord.com/developers/docs/resources/sticker#sticker-object-sticker-structure */
 export interface Sticker {
@@ -113,14 +113,14 @@ export namespace Sticker {
   }
 }
 
-declare module './gateway' {
+declare module './gateway.ts' {
   interface GatewayEvents {
     /** guild stickers were updated */
     GUILD_STICKERS_UPDATE: Sticker.Event.Update
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Returns a sticker object for the given sticker ID.

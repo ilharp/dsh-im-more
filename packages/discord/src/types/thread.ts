@@ -1,6 +1,6 @@
-import { AllowedMentions, Attachment, Channel, Component, Embed, GuildMember, integer, Internal, snowflake, timestamp } from '.'
+import { AllowedMentions, Attachment, Channel, Component, Embed, GuildMember, integer, Internal, snowflake, timestamp } from './index.ts'
 
-declare module './channel' {
+declare module './channel.ts' {
   interface Channel {
     /** an approximate count of messages in a thread, stops counting at 50 */
     message_count?: integer
@@ -181,7 +181,7 @@ export namespace Thread {
   }
 }
 
-declare module './gateway' {
+declare module './gateway.ts' {
   interface GatewayEvents {
     /** sent when gaining access to a channel, contains all active threads in that channel */
     THREAD_LIST_SYNC: Thread.Event.ListSync
@@ -192,7 +192,7 @@ declare module './gateway' {
   }
 }
 
-declare module './internal' {
+declare module './internal.ts' {
   interface Internal {
     /**
      * Returns all active threads in the guild, including public and private threads. Threads are ordered by their id, in descending order.
