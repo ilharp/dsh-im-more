@@ -3,9 +3,13 @@ import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
 
 export default defineConfig({
+  site: 'https://im-more.ilharper.com',
   integrations: [
     starlight({
       title: 'dsh-im-more',
+      logo: {
+        src: '/icon.png',
+      },
       social: [
         {
           icon: 'github',
