@@ -1,0 +1,70 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.package }}
+    runs-on: ubuntu-26.04
+
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - telegram
+          - onebot
+          - milky
+          - slack
+          - discord
+          - dingtalk
+          - kook
+          - zulip
+          - mail
+          - matrix
+          - line
+          - whatsapp
+          - wecom
+          - im-more
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '26'
+
+      - name: Install
+        run: pnpm install
+
+      - name: Build
+        if: matrix.package != 'im-more'
+        working-directory: packages/${{ matrix.package }}
+        run: pnpm run build
+
+      - name: Pack
+        working-directory: packages/${{ matrix.package }}
+        run: |
+          mkdir -p build
+          pnpm pack --pack-destination build
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: dsh-${{ matrix.package }}-${{ github.sha }}
+          path: packages/${{ matrix.package }}/build/*.tgz
+          if-no-files-found: error
