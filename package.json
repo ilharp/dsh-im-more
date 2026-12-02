@@ -5,8 +5,8 @@
   "type": "module",
   "description": "More adapters for official dsh-im, including Telegram",
   "scripts": {
-    "build": "pnpm -C packages/telegram run build",
-    "typecheck": "pnpm -C packages/telegram run typecheck",
-    "test": "pnpm -C packages/telegram run test"
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test"
   }
 }
