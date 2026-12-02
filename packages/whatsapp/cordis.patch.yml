@@ -1,0 +1,12 @@
+- insert:
+    - id: im-whatsapp
+      name: '@im-more/dsh-whatsapp'
+      disabled: true
+      inject: [im]
+      isolate:
+        http: im
+      config:
+        phoneNumberId: !!js process.env.DSH_WHATSAPP_PHONE_NUMBER_ID
+        systemToken: !!js process.env.DSH_WHATSAPP_SYSTEM_TOKEN
+        verifyToken: !!js process.env.DSH_WHATSAPP_VERIFY_TOKEN
+        secret: !!js process.env.DSH_WHATSAPP_APP_SECRET
