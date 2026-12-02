@@ -1,0 +1,1617 @@
+[
+  {
+    "name": "text",
+    "title": "plain text with CJK and emoji",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "Hello world, 你好，世界 🚀 — plain text stays plain.\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "inline-marks",
+    "title": "bold, italic, underline, strikethrough and inline code",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "plain *bold* _italic_ underline ~strike~ ```const x = 1```\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "u",
+          "via": "text",
+          "path": "message/p[0]/u[5]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "spoiler",
+    "title": "spoiler around hidden text (T2)",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "before hidden text after\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "spoiler",
+          "via": "text",
+          "path": "message/p[0]/spoiler[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "link",
+    "title": "a link with a readable label",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "see the documentation (https://example.com/docs) for details\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-user",
+    "title": "mention of a user",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "@Alice please take a look\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-all",
+    "title": "mention of everyone",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "@所有人 build is green again\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-here",
+    "title": "mention of everyone online",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "@在线成员 standup in five minutes\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-role",
+    "title": "mention of a role",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "@Admins please review\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "channel",
+    "title": "channel reference (T2)",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "moved the discussion to #general\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "channel",
+          "via": "text",
+          "path": "message/p[0]/channel[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "emoji",
+    "title": "custom emoji (T2)",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "nice work :party:!\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "emoji",
+          "via": "text",
+          "path": "message/p[0]/emoji[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "span-color",
+    "title": "colored span (T2, variant color)",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "status: failed\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "span",
+          "via": "text",
+          "path": "message/p[0]/span[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "line-break",
+    "title": "hard line break inside a paragraph",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "first line\nsecond line\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "headings",
+    "title": "all six heading levels",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "*Heading one*\n\n*Heading two*\n\n*Heading three*\n\n*Heading four*\n\n*Heading five*\n\n*Heading six*\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "h1",
+          "via": "p",
+          "path": "message/h1[0]"
+        },
+        {
+          "tag": "h2",
+          "via": "p",
+          "path": "message/h2[1]"
+        },
+        {
+          "tag": "h3",
+          "via": "p",
+          "path": "message/h3[2]"
+        },
+        {
+          "tag": "h4",
+          "via": "p",
+          "path": "message/h4[3]"
+        },
+        {
+          "tag": "h5",
+          "via": "p",
+          "path": "message/h5[4]"
+        },
+        {
+          "tag": "h6",
+          "via": "p",
+          "path": "message/h6[5]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-unordered",
+    "title": "unordered list",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "• first item\n\n• second item\n\n• third item\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "ul",
+          "via": "p",
+          "path": "message/ul[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-ordered",
+    "title": "ordered list with a start offset",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "3. third item\n\n4. fourth item\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "ol",
+          "via": "p",
+          "path": "message/ol[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-checked",
+    "title": "task list (variant li.checked)",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "☑ done task\n\n☐ open task\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "ul",
+          "via": "p",
+          "path": "message/ul[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-nested",
+    "title": "nested list (variant li.nested)",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "• parent item\n\n  ◦ child item\n\n  ◦ second child\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "ul",
+          "via": "p",
+          "path": "message/ul[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "blockquote",
+    "title": "quote block with a nested quote",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "> quoted line\n> second quoted line\n> \n> > deeper quote",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "code-block",
+    "title": "fenced code block with a language (variant pre.lang)",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "```\nconst answer = 42\nconsole.log(answer)\n```",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "code-block-plain",
+    "title": "code block without a language",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "```\nno language here\nsecond line\n```",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "divider",
+    "title": "horizontal rule between paragraphs",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "above the line\n\n────────\n\nbelow the line\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "hr",
+          "via": "p",
+          "path": "message/hr[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "table",
+    "title": "table with a right-aligned column (variant table.align)",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "Name: apple\nQty: 3\n\nName: banana\nQty: 7\nsecond paragraph\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "table-cells",
+    "title": "table cells holding blocks (variant td.block)",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "Section: first\nDetails: paragraph one\nparagraph two\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "details",
+    "title": "collapsible details with a summary",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "*▸ More information*\n\nhidden body text\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "details",
+          "via": "p",
+          "path": "message/details[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "small",
+    "title": "small print",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "— fine print note\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/small[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "image",
+    "title": "block image with alt text",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "image",
+        "image": {
+          "id": "whatsapp-media:image:https://example.com/media/block.png"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "image-inline",
+    "title": "image inside a paragraph (variant img.inline)",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "text before ",
+          "preview_url": true
+        }
+      },
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "image",
+        "image": {
+          "id": "whatsapp-media:image:https://example.com/media/inline.png"
+        }
+      },
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": " text after\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [
+        {
+          "tag": "img",
+          "reason": "whatsapp-media-split",
+          "path": "message/p[0]/img[1]"
+        }
+      ],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "media",
+    "title": "audio, video and file attachments",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "audio",
+        "audio": {
+          "id": "whatsapp-media:audio:https://example.com/media/voice.opus"
+        }
+      },
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "video",
+        "video": {
+          "id": "whatsapp-media:video:https://example.com/media/clip.mp4"
+        }
+      },
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "document",
+        "document": {
+          "id": "whatsapp-media:file:https://example.com/media/report.pdf"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "buttons",
+    "title": "button group with action, link and input buttons",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "button",
+        "body": {
+          "text": "Open (https://example.com/open)\n\nCompact ```/compact```\n\n"
+        },
+        "action": {
+          "buttons": [
+            {
+              "type": "reply",
+              "id": "btn-stop",
+              "title": "Stop"
+            }
+          ]
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button-group",
+          "via": "button",
+          "path": "message/button-group[0]"
+        },
+        {
+          "tag": "button",
+          "variant": "link",
+          "via": "p",
+          "path": "message/button-group[0]>/button[1]"
+        },
+        {
+          "tag": "button",
+          "variant": "input",
+          "via": "p",
+          "path": "message/button-group[0]>/button[2]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "button-theme",
+    "title": "standalone action button with a theme (variant button.theme)",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "button",
+        "body": {
+          "text": " "
+        },
+        "action": {
+          "buttons": [
+            {
+              "type": "reply",
+              "id": "btn-danger",
+              "title": "Delete everything"
+            }
+          ]
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button",
+          "variant": "theme",
+          "via": "strip",
+          "path": "message/button[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "button-inline",
+    "title": "button inside a paragraph (variant button.inline)",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "run Status ```/status``` to check\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button",
+          "variant": "input",
+          "via": "text+code",
+          "path": "message/p[0]/button[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "form",
+    "title": "form with a text field, a checkbox, a select and a submit button",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "button",
+        "body": {
+          "text": "[Title]\n\n☑ I agree\n\n[Size: Small / Large]\n\n[选择: Alpha / Beta]\n\n"
+        },
+        "action": {
+          "buttons": [
+            {
+              "type": "reply",
+              "id": "btn-submit",
+              "title": "Send"
+            }
+          ]
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "form",
+          "via": "input+select+button",
+          "path": "message/form[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[0]>/input[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[0]>/input[1]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[0]>/select[2]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[0]>/select[3]"
+        },
+        {
+          "tag": "button",
+          "variant": "submit",
+          "via": "strip",
+          "path": "message/form[0]>/button[4]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "input:title",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:agree",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:sel-size",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:tags",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "title",
+    "title": "message title with a subtitle",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "*Release notes*\n\n— subtitle text\n\nbody of the titled message\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[0]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/title[0]>/small[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "quote",
+    "title": "quote reply",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "context": {
+          "message_id": "quote-1"
+        },
+        "type": "text",
+        "text": {
+          "body": "answer that quotes another message\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "fallback",
+    "title": "ordered alternatives: the first one the platform renders natively",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "*headline in bold*\n\nbody below the alternative\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": [
+        {
+          "path": "message/fallback[0]",
+          "candidate": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "title-and-quote",
+    "title": "title and quote in one message",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "context": {
+          "message_id": "quote-2"
+        },
+        "type": "text",
+        "text": {
+          "body": "*Weekly digest*\n\n— subtitle text\n\nboth envelope elements at once\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[1]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/title[1]>/small[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "markdown-input",
+    "title": "markdown element rendered by its contribution",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "**bold** text\n\n- item one\n- item two\n\n```ts\nconst x = 1\n```\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "markdown",
+          "via": "p",
+          "path": "message/markdown[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "forward",
+    "title": "merged-forward placeholder (inbound only)",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "[合并转发]\n\nmessage after the forward\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "forward",
+          "via": "p",
+          "path": "message/forward[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "raw",
+    "title": "raw platform payload with fallback text (inbound only)",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "raw fallback text\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "raw",
+          "via": "p",
+          "path": "message/raw[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "long-cjk",
+    "title": "long CJK text with punctuation and emoji",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "这是一段很长的中文内容，用来验证换行、标点符号（包括全角括号）以及 emoji 😀🎉 在处理过程中不会丢失。第二句话继续说明：表格、列表、代码块等元素在平台不支持时应当降级为文本，而不是被丢弃。\n\n",
+          "preview_url": true
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "everything",
+    "title": "every element of the vocabulary in one message",
+    "payloads": [
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "context": {
+          "message_id": "quote-everything"
+        },
+        "type": "text",
+        "text": {
+          "body": "*Everything at once*\n\n— subtitle text\n\nplain *bold*_italic_under~strike~secret```inline-code```link-text (https://example.com/everything)@Alice@所有人@在线成员@Admins#general:party:green-text\nafter the break",
+          "preview_url": true
+        }
+      },
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "image",
+        "image": {
+          "id": "whatsapp-media:image:https://example.com/media/inline.png"
+        }
+      },
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "text",
+        "text": {
+          "body": "\n\n*Heading one*\n\n*Heading two*\n\n*Heading three*\n\n*Heading four*\n\n*Heading five*\n\n*Heading six*\n\n• first item\n\n☑ done task\n\n• parent item\n\n  ◦ child item\n\n3. third item\n\n4. fourth item\n\n> quoted line\n> \n> > deeper quote```\nconst answer = 42\n```────────\n\nName: apple\nQty: 3\nsecond paragraph\n\n*▸ More information*\n\nhidden body text\n\n— fine print note\n\n",
+          "preview_url": true
+        }
+      },
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "image",
+        "image": {
+          "id": "whatsapp-media:image:https://example.com/media/block.png"
+        }
+      },
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "audio",
+        "audio": {
+          "id": "whatsapp-media:audio:https://example.com/media/voice.opus"
+        }
+      },
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "video",
+        "video": {
+          "id": "whatsapp-media:video:https://example.com/media/clip.mp4"
+        }
+      },
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "document",
+        "document": {
+          "id": "whatsapp-media:file:https://example.com/media/report.pdf"
+        }
+      },
+      {
+        "messaging_product": "whatsapp",
+        "recipient_type": "individual",
+        "to": "15550001111",
+        "type": "button",
+        "body": {
+          "text": "Open (https://example.com/open)\n\nCompact ```/compact```\n\nrun Status ```/status``` to check\n\n[Title]\n\n☑ I agree\n\n[Size: Small / Large]\n\n[选择: Alpha / Beta]\n\n[合并转发]\n\nraw fallback text\n\n"
+        },
+        "action": {
+          "buttons": [
+            {
+              "type": "reply",
+              "id": "btn-stop",
+              "title": "Stop"
+            },
+            {
+              "type": "reply",
+              "id": "btn-danger",
+              "title": "Delete everything"
+            },
+            {
+              "type": "reply",
+              "id": "btn-submit",
+              "title": "Send"
+            }
+          ]
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[1]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/title[1]>/small[1]"
+        },
+        {
+          "tag": "u",
+          "via": "text",
+          "path": "message/p[2]/u[3]"
+        },
+        {
+          "tag": "spoiler",
+          "via": "text",
+          "path": "message/p[2]/spoiler[5]"
+        },
+        {
+          "tag": "at",
+          "via": "text",
+          "path": "message/p[2]/at[8]"
+        },
+        {
+          "tag": "at",
+          "via": "text",
+          "path": "message/p[2]/at[9]"
+        },
+        {
+          "tag": "at",
+          "via": "text",
+          "path": "message/p[2]/at[10]"
+        },
+        {
+          "tag": "at",
+          "via": "text",
+          "path": "message/p[2]/at[11]"
+        },
+        {
+          "tag": "channel",
+          "via": "text",
+          "path": "message/p[2]/channel[12]"
+        },
+        {
+          "tag": "emoji",
+          "via": "text",
+          "path": "message/p[2]/emoji[13]"
+        },
+        {
+          "tag": "span",
+          "via": "text",
+          "path": "message/p[2]/span[14]"
+        },
+        {
+          "tag": "h1",
+          "via": "p",
+          "path": "message/h1[3]"
+        },
+        {
+          "tag": "h2",
+          "via": "p",
+          "path": "message/h2[4]"
+        },
+        {
+          "tag": "h3",
+          "via": "p",
+          "path": "message/h3[5]"
+        },
+        {
+          "tag": "h4",
+          "via": "p",
+          "path": "message/h4[6]"
+        },
+        {
+          "tag": "h5",
+          "via": "p",
+          "path": "message/h5[7]"
+        },
+        {
+          "tag": "h6",
+          "via": "p",
+          "path": "message/h6[8]"
+        },
+        {
+          "tag": "ul",
+          "via": "p",
+          "path": "message/ul[9]"
+        },
+        {
+          "tag": "ol",
+          "via": "p",
+          "path": "message/ol[10]"
+        },
+        {
+          "tag": "hr",
+          "via": "p",
+          "path": "message/hr[13]"
+        },
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[14]"
+        },
+        {
+          "tag": "details",
+          "via": "p",
+          "path": "message/details[15]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/small[16]"
+        },
+        {
+          "tag": "button-group",
+          "via": "button",
+          "path": "message/button-group[21]"
+        },
+        {
+          "tag": "button",
+          "variant": "link",
+          "via": "p",
+          "path": "message/button-group[21]>/button[1]"
+        },
+        {
+          "tag": "button",
+          "variant": "input",
+          "via": "p",
+          "path": "message/button-group[21]>/button[2]"
+        },
+        {
+          "tag": "button",
+          "variant": "input",
+          "via": "text+code",
+          "path": "message/p[22]/button[1]"
+        },
+        {
+          "tag": "button",
+          "variant": "theme",
+          "via": "strip",
+          "path": "message/button[23]"
+        },
+        {
+          "tag": "form",
+          "via": "input+select+button",
+          "path": "message/form[24]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[24]>/input[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[24]>/input[1]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[24]>/select[2]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[24]>/select[3]"
+        },
+        {
+          "tag": "button",
+          "variant": "submit",
+          "via": "strip",
+          "path": "message/form[24]>/button[4]"
+        },
+        {
+          "tag": "forward",
+          "via": "p",
+          "path": "message/forward[25]"
+        },
+        {
+          "tag": "raw",
+          "via": "p",
+          "path": "message/raw[26]"
+        }
+      ],
+      "moved": [
+        {
+          "tag": "img",
+          "reason": "whatsapp-media-split",
+          "path": "message/p[2]/img[17]"
+        }
+      ],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "input:title",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:agree",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:sel-size",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:tags",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  }
+]
