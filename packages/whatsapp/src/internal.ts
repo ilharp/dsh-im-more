@@ -1,5 +1,5 @@
-import { HTTP } from '@cordisjs/plugin-http'
-import { SendMessage } from './types'
+import { WhatsAppRequest } from './request.ts'
+import { SendMessage } from './types.ts'
 
 interface PhoneNumber {
   verified_name: string
@@ -10,7 +10,7 @@ interface PhoneNumber {
 }
 
 export class Internal {
-  constructor(public http: HTTP) { }
+  constructor(public http: WhatsAppRequest) { }
 
   async getPhoneNumbers(id: string) {
     // https://developers.facebook.com/docs/whatsapp/business-management-api/manage-phone-numbers#all-phone-numbers
