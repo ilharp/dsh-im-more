@@ -1,6 +1,9 @@
 {
   "name": "@im-more/workspace",
   "packageManager": "pnpm@11.28.5",
+  "workspaces": [
+    "packages/*"
+  ],
   "private": true,
   "type": "module",
   "description": "More adapters for official dsh-im, including Telegram",
