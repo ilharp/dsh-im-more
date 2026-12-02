@@ -6,7 +6,7 @@
   ],
   "private": true,
   "type": "module",
-  "description": "More adapters for official dsh-im, including Telegram",
+  "description": "More adapters for official dsh-im, including OneBot, Milky, Telegram, Slack, Discord, DingTalk, KOOK, Zulip, Mail, Matrix, LINE, WhatsApp, WeCom",
   "scripts": {
     "build": "pnpm -r run build",
     "typecheck": "pnpm -r run typecheck",
