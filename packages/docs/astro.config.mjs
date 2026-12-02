@@ -8,7 +8,7 @@ export default defineConfig({
     starlight({
       title: 'dsh-im-more',
       logo: {
-        src: '/icon.png',
+        src: './src/assets/icon.png',
       },
       social: [
         {
