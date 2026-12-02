@@ -1,0 +1,56 @@
+name: docs
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    name: Docs
+
+    runs-on: ubuntu-26.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '26'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Install
+        run: pnpm install
+        shell: bash
+
+      - name: Build
+        working-directory: packages/docs
+        run: pnpm run build
+        shell: bash
+
+      - name: Upload Docs
+        uses: actions/upload-artifact@v7
+        with:
+          name: docs-${{ github.sha }}
+          path: packages/docs/dist
+
+      - name: Publish to Vercel
+        if: github.ref == 'refs/heads/master'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          personal_token: ${{ secrets.DEPLOY_TOKEN }}
+          user_name: 'Il Harper'
+          user_email: 'hi@ilharper.com'
+          external_repository: ilharp/dsh-im-more-deploy
+          publish_branch: master
+          publish_dir: packages/docs/dist
+          enable_jekyll: true # Not to create .nojekyll since this is not a gh page
+          commit_message: 'chore: publish ${{ github.sha }}'
