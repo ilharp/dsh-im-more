@@ -8,7 +8,13 @@ export interface BaseMessage {
   Encrypt?: string
 }
 
-export type Message = TextMessage | ImageMessage | VoiceMessage | VideoMessage | LocationMessage | EventMessage
+export type Message =
+  | TextMessage
+  | ImageMessage
+  | VoiceMessage
+  | VideoMessage
+  | LocationMessage
+  | EventMessage
 
 export interface TextMessage extends BaseMessage {
   MsgType: 'text'
