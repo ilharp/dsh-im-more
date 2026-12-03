@@ -1,0 +1,1435 @@
+[
+  {
+    "name": "text",
+    "title": "plain text with CJK and emoji",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "Hello world, 你好，世界 🚀 — plain text stays ",
+          "text": "Hello world, 你好，世界 🚀 — plain text stays plain."
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "inline-marks",
+    "title": "bold, italic, underline, strikethrough and inline code",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "plain bold italic underline strike const",
+          "text": "plain **bold** *italic* underline strike `const x = 1`"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "u",
+          "via": "text",
+          "path": "message/p[0]/u[5]"
+        },
+        {
+          "tag": "s",
+          "via": "text",
+          "path": "message/p[0]/s[7]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "spoiler",
+    "title": "spoiler around hidden text (T2)",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "before hidden text after",
+          "text": "before hidden text after"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "spoiler",
+          "via": "text",
+          "path": "message/p[0]/spoiler[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "link",
+    "title": "a link with a readable label",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "see the documentation for details",
+          "text": "see [the documentation](https://example.com/docs) for details"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-user",
+    "title": "mention of a user",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "@u-alice please take a look",
+          "text": "@u-alice please take a look"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-all",
+    "title": "mention of everyone",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "@所有人 build is green again",
+          "text": "@所有人 build is green again"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "variant": "all",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-here",
+    "title": "mention of everyone online",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "@在线成员 standup in five minutes",
+          "text": "@在线成员 standup in five minutes"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "variant": "here",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-role",
+    "title": "mention of a role",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "@Admins please review",
+          "text": "@Admins please review"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "variant": "role",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "channel",
+    "title": "channel reference (T2)",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "moved the discussion to #general",
+          "text": "moved the discussion to \\#general"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "channel",
+          "via": "text",
+          "path": "message/p[0]/channel[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "emoji",
+    "title": "custom emoji (T2)",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "nice work :party:!",
+          "text": "nice work :party:\\!"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "emoji",
+          "via": "text",
+          "path": "message/p[0]/emoji[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "span-color",
+    "title": "colored span (T2, variant color)",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "status: failed",
+          "text": "status: failed"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "span",
+          "via": "text",
+          "path": "message/p[0]/span[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "line-break",
+    "title": "hard line break inside a paragraph",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "first line",
+          "text": "first line\n\nsecond line"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "headings",
+    "title": "all six heading levels",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "Heading one",
+          "text": "# Heading one\n\n## Heading two\n\n### Heading three\n\n#### Heading four\n\n##### Heading five\n\n###### Heading six"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-unordered",
+    "title": "unordered list",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "first item",
+          "text": "- first item\n\n- second item\n\n- third item"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-ordered",
+    "title": "ordered list with a start offset",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "third item",
+          "text": "1. third item\n\n1. fourth item"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-checked",
+    "title": "task list (variant li.checked)",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "☑ done task",
+          "text": "- ☑ done task\n\n- ☐ open task"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "li",
+          "variant": "checked",
+          "via": "strip",
+          "path": "message/ul[0]/li[0]"
+        },
+        {
+          "tag": "li",
+          "variant": "checked",
+          "via": "strip",
+          "path": "message/ul[0]/li[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-nested",
+    "title": "nested list (variant li.nested)",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "parent item",
+          "text": "- parent item\n\n  ◦ child item\n\n  ◦ second child"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "li",
+          "variant": "nested",
+          "via": "strip",
+          "path": "message/ul[0]/li[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "blockquote",
+    "title": "quote block with a nested quote",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "quoted line",
+          "text": "> quoted line\n\n> second quoted line\n\n> > deeper quote"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "code-block",
+    "title": "fenced code block with a language (variant pre.lang)",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "ts",
+          "text": "```ts\n\nconst answer = 42\n\nconsole.log(answer)\n\n```"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "code-block-plain",
+    "title": "code block without a language",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "⁠",
+          "text": "```\n\nno language here\n\nsecond line\n\n```"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "divider",
+    "title": "horizontal rule between paragraphs",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "above the line",
+          "text": "above the line\n\n────────\n\nbelow the line"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "hr",
+          "via": "p",
+          "path": "message/hr[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "table",
+    "title": "table with a right-aligned column (variant table.align)",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "Name: apple",
+          "text": "Name: apple\n\nQty: 3\n\nName: banana\n\nQty: 7\n\nsecond paragraph"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "table-cells",
+    "title": "table cells holding blocks (variant td.block)",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "Section: first",
+          "text": "Section: first\n\nDetails: paragraph one\n\nparagraph two"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "details",
+    "title": "collapsible details with a summary",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "▸ More information",
+          "text": "**▸ More information**\n\nhidden body text"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "details",
+          "via": "p",
+          "path": "message/details[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "small",
+    "title": "small print",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "— fine print note",
+          "text": "— fine print note"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/small[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "image",
+    "title": "block image with alt text",
+    "payloads": [
+      {
+        "kind": "image",
+        "msgKey": "sampleImageMsg",
+        "msgParam": {
+          "photoURL": "dingtalk-media:image:https://example.com/media/block.png"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "image-inline",
+    "title": "image inside a paragraph (variant img.inline)",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "text before",
+          "text": "text before"
+        }
+      },
+      {
+        "kind": "image",
+        "msgKey": "sampleImageMsg",
+        "msgParam": {
+          "photoURL": "dingtalk-media:image:https://example.com/media/inline.png"
+        }
+      },
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "text after",
+          "text": "text after"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [
+        {
+          "tag": "img",
+          "reason": "dingtalk-media-split",
+          "path": "message/p[0]/img[1]"
+        }
+      ],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "media",
+    "title": "audio, video and file attachments",
+    "payloads": [
+      {
+        "kind": "audio",
+        "msgKey": "sampleAudio",
+        "msgParam": {
+          "mediaId": "dingtalk-media:audio:https://example.com/media/voice.opus",
+          "duration": "3000"
+        }
+      },
+      {
+        "kind": "video",
+        "msgKey": "sampleVideo",
+        "msgParam": {
+          "duration": "12000",
+          "videoMediaId": "dingtalk-media:video:https://example.com/media/clip.mp4",
+          "videoType": "mp4"
+        }
+      },
+      {
+        "kind": "file",
+        "msgKey": "sampleFile",
+        "msgParam": {
+          "mediaId": "dingtalk-media:file:https://example.com/media/report.pdf",
+          "fileName": "report.pdf",
+          "fileType": "pdf"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "buttons",
+    "title": "button group with action, link and input buttons",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "[Stop] Open Compact /compact",
+          "text": "\\[Stop\\] [Open](https://example.com/open) Compact `/compact`"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button-group",
+          "via": "p",
+          "path": "message/button-group[0]"
+        },
+        {
+          "tag": "button",
+          "via": "text",
+          "path": "message/button-group[0]>/p[0]/button[0]"
+        },
+        {
+          "tag": "button",
+          "via": "a",
+          "path": "message/button-group[0]>/p[0]/button[2]"
+        },
+        {
+          "tag": "button",
+          "via": "text+code",
+          "path": "message/button-group[0]>/p[0]/button[4]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "button:btn-stop",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "button-theme",
+    "title": "standalone action button with a theme (variant button.theme)",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "[Delete everything]",
+          "text": "\\[Delete everything\\]"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button",
+          "via": "p",
+          "path": "message/button[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "button:btn-danger",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "button-inline",
+    "title": "button inside a paragraph (variant button.inline)",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "run Status /status to check",
+          "text": "run Status `/status` to check"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button",
+          "via": "text+code",
+          "path": "message/p[0]/button[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "form",
+    "title": "form with a text field, a checkbox, a select and a submit button",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "[Title]",
+          "text": "\\[Title\\]\n\n☑ I agree\n\n\\[Size: Small / Large\\]\n\n\\[选择: Alpha / Beta\\]\n\n\\[Send\\]"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "form",
+          "via": "input+select+button",
+          "path": "message/form[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[0]>/input[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[0]>/input[1]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[0]>/select[2]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[0]>/select[3]"
+        },
+        {
+          "tag": "button",
+          "via": "p",
+          "path": "message/form[0]>/button[4]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "input:title",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:agree",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:sel-size",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:tags",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "button:btn-submit",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "title",
+    "title": "message title with a subtitle",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "Release notes",
+          "text": "**Release notes**\n\n— subtitle text\n\nbody of the titled message"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[0]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/title[0]>/small[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "quote",
+    "title": "quote reply",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "answer that quotes another message",
+          "text": "answer that quotes another message"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "fallback",
+    "title": "ordered alternatives: the first one the platform renders natively",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "headline as a heading",
+          "text": "### headline as a heading\n\nbody below the alternative"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "title-and-quote",
+    "title": "title and quote in one message",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "Weekly digest",
+          "text": "**Weekly digest**\n\n— subtitle text\n\nboth envelope elements at once"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[1]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/title[1]>/small[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "markdown-input",
+    "title": "markdown element rendered by its contribution",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "bold text",
+          "text": "​\\*​\\*bold​\\*​\\​* text\n\n\n\n\\​- item one\n\n\\​- item two\n\n\n\n​\\`​\\`​\\`ts\n\nconst x = 1\n\n​\\`​\\`​\\`"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "markdown",
+          "via": "p",
+          "path": "message/markdown[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "forward",
+    "title": "merged-forward placeholder (inbound only)",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "[合并转发]",
+          "text": "\\[合并转发\\]\n\nmessage after the forward"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "forward",
+          "via": "p",
+          "path": "message/forward[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "raw",
+    "title": "raw platform payload with fallback text (inbound only)",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "raw fallback text",
+          "text": "raw fallback text"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "raw",
+          "via": "p",
+          "path": "message/raw[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "long-cjk",
+    "title": "long CJK text with punctuation and emoji",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "这是一段很长的中文内容，用来验证换行、标点符号（包括全角括号）以及 emoji ",
+          "text": "这是一段很长的中文内容，用来验证换行、标点符号（包括全角括号）以及 emoji 😀🎉 在处理过程中不会丢失。第二句话继续说明：表格、列表、代码块等元素在平台不支持时应当降级为文本，而不是被丢弃。"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "everything",
+    "title": "every element of the vocabulary in one message",
+    "payloads": [
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "Everything at once",
+          "text": "**Everything at once**\n\n— subtitle text\n\nplain **bold***italic*understrikesecret`inline-code`[link\\-text](https://example.com/everything)@u-alice@所有人@在线成员@Admins\\#general:party:green\\-text\n\nafter the break"
+        }
+      },
+      {
+        "kind": "image",
+        "msgKey": "sampleImageMsg",
+        "msgParam": {
+          "photoURL": "dingtalk-media:image:https://example.com/media/inline.png"
+        }
+      },
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "Heading one",
+          "text": "# Heading one\n\n## Heading two\n\n### Heading three\n\n#### Heading four\n\n##### Heading five\n\n###### Heading six\n\n- first item\n\n- ☑ done task\n\n- parent item\n\n  ◦ child item\n\n1. third item\n\n1. fourth item\n\n> quoted line\n\n> > deeper quote\n\n```ts\n\nconst answer = 42\n\n```\n\n────────\n\nName: apple\n\nQty: 3\n\nsecond paragraph\n\n**▸ More information**\n\nhidden body text\n\n— fine print note"
+        }
+      },
+      {
+        "kind": "image",
+        "msgKey": "sampleImageMsg",
+        "msgParam": {
+          "photoURL": "dingtalk-media:image:https://example.com/media/block.png"
+        }
+      },
+      {
+        "kind": "audio",
+        "msgKey": "sampleAudio",
+        "msgParam": {
+          "mediaId": "dingtalk-media:audio:https://example.com/media/voice.opus",
+          "duration": "0"
+        }
+      },
+      {
+        "kind": "video",
+        "msgKey": "sampleVideo",
+        "msgParam": {
+          "duration": "0",
+          "videoMediaId": "dingtalk-media:video:https://example.com/media/clip.mp4",
+          "videoType": "mp4"
+        }
+      },
+      {
+        "kind": "file",
+        "msgKey": "sampleFile",
+        "msgParam": {
+          "mediaId": "dingtalk-media:file:https://example.com/media/report.pdf",
+          "fileName": "report.pdf",
+          "fileType": "pdf"
+        }
+      },
+      {
+        "kind": "text",
+        "msgKey": "sampleMarkdown",
+        "msgParam": {
+          "title": "[Stop] Open Compact /compact",
+          "text": "\\[Stop\\] [Open](https://example.com/open) Compact `/compact`\n\nrun Status `/status` to check\n\n\\[Delete everything\\]\n\n\\[Title\\]\n\n☑ I agree\n\n\\[Size: Small / Large\\]\n\n\\[选择: Alpha / Beta\\]\n\n\\[Send\\]\n\n\\[合并转发\\]\n\nraw fallback text"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[1]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/title[1]>/small[1]"
+        },
+        {
+          "tag": "u",
+          "via": "text",
+          "path": "message/p[2]/u[3]"
+        },
+        {
+          "tag": "s",
+          "via": "text",
+          "path": "message/p[2]/s[4]"
+        },
+        {
+          "tag": "spoiler",
+          "via": "text",
+          "path": "message/p[2]/spoiler[5]"
+        },
+        {
+          "tag": "at",
+          "variant": "all",
+          "via": "text",
+          "path": "message/p[2]/at[9]"
+        },
+        {
+          "tag": "at",
+          "variant": "here",
+          "via": "text",
+          "path": "message/p[2]/at[10]"
+        },
+        {
+          "tag": "at",
+          "variant": "role",
+          "via": "text",
+          "path": "message/p[2]/at[11]"
+        },
+        {
+          "tag": "channel",
+          "via": "text",
+          "path": "message/p[2]/channel[12]"
+        },
+        {
+          "tag": "emoji",
+          "via": "text",
+          "path": "message/p[2]/emoji[13]"
+        },
+        {
+          "tag": "span",
+          "via": "text",
+          "path": "message/p[2]/span[14]"
+        },
+        {
+          "tag": "li",
+          "variant": "checked",
+          "via": "strip",
+          "path": "message/ul[9]/li[1]"
+        },
+        {
+          "tag": "li",
+          "variant": "nested",
+          "via": "strip",
+          "path": "message/ul[9]/li[2]"
+        },
+        {
+          "tag": "hr",
+          "via": "p",
+          "path": "message/hr[13]"
+        },
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[14]"
+        },
+        {
+          "tag": "details",
+          "via": "p",
+          "path": "message/details[15]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/small[16]"
+        },
+        {
+          "tag": "button-group",
+          "via": "p",
+          "path": "message/button-group[21]"
+        },
+        {
+          "tag": "button",
+          "via": "text",
+          "path": "message/button-group[21]>/p[0]/button[0]"
+        },
+        {
+          "tag": "button",
+          "via": "a",
+          "path": "message/button-group[21]>/p[0]/button[2]"
+        },
+        {
+          "tag": "button",
+          "via": "text+code",
+          "path": "message/button-group[21]>/p[0]/button[4]"
+        },
+        {
+          "tag": "button",
+          "via": "text+code",
+          "path": "message/p[22]/button[1]"
+        },
+        {
+          "tag": "button",
+          "via": "p",
+          "path": "message/button[23]"
+        },
+        {
+          "tag": "form",
+          "via": "input+select+button",
+          "path": "message/form[24]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[24]>/input[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[24]>/input[1]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[24]>/select[2]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[24]>/select[3]"
+        },
+        {
+          "tag": "button",
+          "via": "p",
+          "path": "message/form[24]>/button[4]"
+        },
+        {
+          "tag": "forward",
+          "via": "p",
+          "path": "message/forward[25]"
+        },
+        {
+          "tag": "raw",
+          "via": "p",
+          "path": "message/raw[26]"
+        }
+      ],
+      "moved": [
+        {
+          "tag": "img",
+          "reason": "dingtalk-media-split",
+          "path": "message/p[2]/img[17]"
+        }
+      ],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "button:btn-stop",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "button:btn-danger",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:title",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:agree",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:sel-size",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:tags",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "button:btn-submit",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  }
+]
