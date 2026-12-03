@@ -1,6 +1,6 @@
 // https://github.com/slackapi/bolt-js/blob/main/src/types/events/base-events.ts
 
-import { MessageEvent as AllMessageEvents } from './message-events'
+import { MessageEvent as AllMessageEvents } from './message-events.ts'
 import { SlackUser } from '.'
 
 /**

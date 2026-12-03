@@ -1,4 +1,4 @@
-import { Internal } from './internal'
+import { Internal } from './internal.ts'
 
 Internal.define({
   '/auth.revoke': {

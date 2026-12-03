@@ -1,5 +1,5 @@
-import { Internal } from './internal'
-import { Definitions } from './definition'
+import { Internal } from './internal.ts'
+import { Definitions } from './definition.ts'
 
 Internal.define({
   '/apps.event.authorizations.list': {

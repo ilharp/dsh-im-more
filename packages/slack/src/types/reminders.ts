@@ -1,5 +1,5 @@
-import { Internal, TokenInput } from './internal'
-import { Definitions } from './definition'
+import { Internal } from './internal.ts'
+import { Definitions } from './definition.ts'
 Internal.define({
   '/reminders.add': {
     POST: { 'remindersAdd': true },

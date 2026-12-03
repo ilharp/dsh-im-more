@@ -1,11 +1,11 @@
 // https://github.com/slackapi/bolt-js/blob/main/src/types/events/index.ts
 
-import { BasicSlackEvent, SlackEvent, UserProfileChangedEvent } from './base-events'
+import { BasicSlackEvent, SlackEvent, UserProfileChangedEvent } from './base-events.ts'
 import { Block } from '@slack/types'
 
 export type StringIndexed = Record<string, any>
 
-export * from './base-events'
+export * from './base-events.ts'
 export {
   GenericMessageEvent,
   BotMessageEvent,
@@ -17,7 +17,7 @@ export {
   MessageChangedEvent,
   MessageDeletedEvent,
   File,
-} from './message-events'
+} from './message-events.ts'
 
 export type SocketEvent = HelloEvent | EventsApiEvent | UrlVerificationEvent | EnvelopedEvent
 
