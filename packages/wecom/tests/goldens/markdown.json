@@ -1,0 +1,1465 @@
+[
+  {
+    "name": "text",
+    "title": "plain text with CJK and emoji",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "Hello world, 你好，世界 🚀 — plain text stays plain."
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "inline-marks",
+    "title": "bold, italic, underline, strikethrough and inline code",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "plain **bold** italic underline strike `const x = 1`"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "i",
+          "via": "text",
+          "path": "message/p[0]/i[3]"
+        },
+        {
+          "tag": "u",
+          "via": "text",
+          "path": "message/p[0]/u[5]"
+        },
+        {
+          "tag": "s",
+          "via": "text",
+          "path": "message/p[0]/s[7]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "spoiler",
+    "title": "spoiler around hidden text (T2)",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "before hidden text after"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "spoiler",
+          "via": "text",
+          "path": "message/p[0]/spoiler[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "link",
+    "title": "a link with a readable label",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "see [the documentation](https://example.com/docs) for details"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-user",
+    "title": "mention of a user",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "@Alice please take a look"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-all",
+    "title": "mention of everyone",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "@所有人 build is green again"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "variant": "all",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-here",
+    "title": "mention of everyone online",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "@在线成员 standup in five minutes"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "variant": "here",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-role",
+    "title": "mention of a role",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "@Admins please review"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "variant": "role",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "channel",
+    "title": "channel reference (T2)",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "moved the discussion to #general"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "channel",
+          "via": "text",
+          "path": "message/p[0]/channel[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "emoji",
+    "title": "custom emoji (T2)",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "nice work :party:!"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "emoji",
+          "via": "text",
+          "path": "message/p[0]/emoji[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "span-color",
+    "title": "colored span (T2, variant color)",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "status: <font color=\"warning\">failed</font>"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "line-break",
+    "title": "hard line break inside a paragraph",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "first line\nsecond line"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "headings",
+    "title": "all six heading levels",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "# Heading one\n## Heading two\n### Heading three\n#### Heading four\n##### Heading five\n###### Heading six"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-unordered",
+    "title": "unordered list",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "- first item\n- second item\n- third item"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-ordered",
+    "title": "ordered list with a start offset",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "3. third item\n4. fourth item"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-checked",
+    "title": "task list (variant li.checked)",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "- ☑ done task\n- ☐ open task"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "li",
+          "variant": "checked",
+          "via": "strip",
+          "path": "message/ul[0]/li[0]"
+        },
+        {
+          "tag": "li",
+          "variant": "checked",
+          "via": "strip",
+          "path": "message/ul[0]/li[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-nested",
+    "title": "nested list (variant li.nested)",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "- parent item\n\n  ◦ child item\n\n  ◦ second child"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "li",
+          "variant": "nested",
+          "via": "strip",
+          "path": "message/ul[0]/li[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "blockquote",
+    "title": "quote block with a nested quote",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "> quoted line\n> second quoted line\n> > deeper quote"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "code-block",
+    "title": "fenced code block with a language (variant pre.lang)",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "const answer = 42\nconsole.log(answer)"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "pre",
+          "via": "p",
+          "path": "message/pre[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "code-block-plain",
+    "title": "code block without a language",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "no language here\nsecond line"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "pre",
+          "via": "p",
+          "path": "message/pre[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "divider",
+    "title": "horizontal rule between paragraphs",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "above the line\n\n────────\n\nbelow the line"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "hr",
+          "via": "p",
+          "path": "message/hr[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "table",
+    "title": "table with a right-aligned column (variant table.align)",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "Name: apple\nQty: 3\n\nName: banana\nQty: 7\nsecond paragraph"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "table-cells",
+    "title": "table cells holding blocks (variant td.block)",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "Section: first\nDetails: paragraph one\nparagraph two"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "details",
+    "title": "collapsible details with a summary",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "**▸ More information**\n\nhidden body text"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "details",
+          "via": "p",
+          "path": "message/details[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "small",
+    "title": "small print",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "— fine print note"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/small[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "image",
+    "title": "block image with alt text",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "image",
+        "image": {
+          "media_id": "wecom-media:image:https://example.com/media/block.png"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "image-inline",
+    "title": "image inside a paragraph (variant img.inline)",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "text before "
+        }
+      },
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "image",
+        "image": {
+          "media_id": "wecom-media:image:https://example.com/media/inline.png"
+        }
+      },
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": " text after"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [
+        {
+          "tag": "img",
+          "reason": "wecom-media-split",
+          "path": "message/p[0]/img[1]"
+        }
+      ],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "media",
+    "title": "audio, video and file attachments",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "voice",
+        "voice": {
+          "media_id": "wecom-media:audio:https://example.com/media/voice.opus"
+        }
+      },
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "video",
+        "video": {
+          "media_id": "wecom-media:video:https://example.com/media/clip.mp4",
+          "title": "clip.mp4"
+        }
+      },
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "file",
+        "file": {
+          "media_id": "wecom-media:file:https://example.com/media/report.pdf"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "buttons",
+    "title": "button group with action, link and input buttons",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "Compact `/compact`"
+        }
+      },
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "template_card",
+        "template_card": {
+          "card_type": "button_interaction",
+          "main_title": {
+            "title": "Compact `/compact`"
+          },
+          "button_list": [
+            {
+              "text": "Stop",
+              "key": "btn-stop"
+            },
+            {
+              "text": "Open",
+              "type": 1,
+              "url": "https://example.com/open"
+            }
+          ],
+          "task_id": "dsh-test-1"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button-group",
+          "via": "button",
+          "path": "message/button-group[0]"
+        },
+        {
+          "tag": "button",
+          "variant": "input",
+          "via": "p",
+          "path": "message/button-group[0]>/button[2]"
+        }
+      ],
+      "moved": [],
+      "split": 1,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "button-theme",
+    "title": "standalone action button with a theme (variant button.theme)",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "template_card",
+        "template_card": {
+          "card_type": "button_interaction",
+          "main_title": {
+            "title": "⁠"
+          },
+          "button_list": [
+            {
+              "text": "Delete everything",
+              "key": "btn-danger"
+            }
+          ],
+          "task_id": "dsh-test-2"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button",
+          "variant": "theme",
+          "via": "strip",
+          "path": "message/button[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "button-inline",
+    "title": "button inside a paragraph (variant button.inline)",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "run Status `/status` to check"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button",
+          "variant": "input",
+          "via": "text+code",
+          "path": "message/p[0]/button[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "form",
+    "title": "form with a text field, a checkbox, a select and a submit button",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "[Title]\n\n☑ I agree\n\n[Size: Small / Large]\n\n[选择: Alpha / Beta]"
+        }
+      },
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "template_card",
+        "template_card": {
+          "card_type": "button_interaction",
+          "main_title": {
+            "title": "[Title]"
+          },
+          "button_list": [
+            {
+              "text": "Send",
+              "key": "btn-submit"
+            }
+          ],
+          "task_id": "dsh-test-3"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "form",
+          "via": "input+select+button",
+          "path": "message/form[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[0]>/input[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[0]>/input[1]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[0]>/select[2]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[0]>/select[3]"
+        },
+        {
+          "tag": "button",
+          "variant": "submit",
+          "via": "strip",
+          "path": "message/form[0]>/button[4]"
+        }
+      ],
+      "moved": [],
+      "split": 1,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "input:title",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:agree",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:sel-size",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:tags",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "title",
+    "title": "message title with a subtitle",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "**Release notes**\nsubtitle text\n\nbody of the titled message"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "quote",
+    "title": "quote reply",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "answer that quotes another message"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "fallback",
+    "title": "ordered alternatives: the first one the platform renders natively",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "### headline as a heading\nbody below the alternative"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "title-and-quote",
+    "title": "title and quote in one message",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "**Weekly digest**\nsubtitle text\n\nboth envelope elements at once"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "markdown-input",
+    "title": "markdown element rendered by its contribution",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "**bold** text\n\n- item one\n- item two\n\n```ts\nconst x = 1\n```"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "markdown",
+          "via": "p",
+          "path": "message/markdown[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "forward",
+    "title": "merged-forward placeholder (inbound only)",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "[合并转发]\n\nmessage after the forward"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "forward",
+          "via": "p",
+          "path": "message/forward[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "raw",
+    "title": "raw platform payload with fallback text (inbound only)",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "raw fallback text"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "raw",
+          "via": "p",
+          "path": "message/raw[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "long-cjk",
+    "title": "long CJK text with punctuation and emoji",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "这是一段很长的中文内容，用来验证换行、标点符号（包括全角括号）以及 emoji 😀🎉 在处理过程中不会丢失。第二句话继续说明：表格、列表、代码块等元素在平台不支持时应当降级为文本，而不是被丢弃。"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "everything",
+    "title": "every element of the vocabulary in one message",
+    "payloads": [
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "**Everything at once**\nsubtitle text\n\nplain **bold**italicunderstrikesecret`inline-code`[link-text](https://example.com/everything)@Alice@所有人@在线成员@Admins#general:party:<font color=\"info\">green-text</font>\nafter the break"
+        }
+      },
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "image",
+        "image": {
+          "media_id": "wecom-media:image:https://example.com/media/inline.png"
+        }
+      },
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "# Heading one\n## Heading two\n### Heading three\n#### Heading four\n##### Heading five\n###### Heading six\n- first item\n- ☑ done task\n- parent item\n\n  ◦ child item\n3. third item\n4. fourth item\n> quoted line\n> > deeper quote\nconst answer = 42\n\n────────\n\nName: apple\nQty: 3\nsecond paragraph\n\n**▸ More information**\n\nhidden body text\n\n— fine print note"
+        }
+      },
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "image",
+        "image": {
+          "media_id": "wecom-media:image:https://example.com/media/block.png"
+        }
+      },
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "voice",
+        "voice": {
+          "media_id": "wecom-media:audio:https://example.com/media/voice.opus"
+        }
+      },
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "video",
+        "video": {
+          "media_id": "wecom-media:video:https://example.com/media/clip.mp4",
+          "title": "clip.mp4"
+        }
+      },
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "file",
+        "file": {
+          "media_id": "wecom-media:file:https://example.com/media/report.pdf"
+        }
+      },
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "markdown",
+        "markdown": {
+          "content": "Compact `/compact`\n\nrun Status `/status` to check\n\n[Title]\n\n☑ I agree\n\n[Size: Small / Large]\n\n[选择: Alpha / Beta]\n\n[合并转发]\n\nraw fallback text"
+        }
+      },
+      {
+        "touser": "zhangsan",
+        "agentid": 218,
+        "msgtype": "template_card",
+        "template_card": {
+          "card_type": "button_interaction",
+          "main_title": {
+            "title": "Everything at once"
+          },
+          "button_list": [
+            {
+              "text": "Stop",
+              "key": "btn-stop"
+            },
+            {
+              "text": "Open",
+              "type": 1,
+              "url": "https://example.com/open"
+            },
+            {
+              "text": "Delete everything",
+              "key": "btn-danger"
+            },
+            {
+              "text": "Send",
+              "key": "btn-submit"
+            }
+          ],
+          "task_id": "dsh-test-4"
+        }
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "i",
+          "via": "text",
+          "path": "message/p[2]/i[2]"
+        },
+        {
+          "tag": "u",
+          "via": "text",
+          "path": "message/p[2]/u[3]"
+        },
+        {
+          "tag": "s",
+          "via": "text",
+          "path": "message/p[2]/s[4]"
+        },
+        {
+          "tag": "spoiler",
+          "via": "text",
+          "path": "message/p[2]/spoiler[5]"
+        },
+        {
+          "tag": "at",
+          "variant": "all",
+          "via": "text",
+          "path": "message/p[2]/at[9]"
+        },
+        {
+          "tag": "at",
+          "variant": "here",
+          "via": "text",
+          "path": "message/p[2]/at[10]"
+        },
+        {
+          "tag": "at",
+          "variant": "role",
+          "via": "text",
+          "path": "message/p[2]/at[11]"
+        },
+        {
+          "tag": "channel",
+          "via": "text",
+          "path": "message/p[2]/channel[12]"
+        },
+        {
+          "tag": "emoji",
+          "via": "text",
+          "path": "message/p[2]/emoji[13]"
+        },
+        {
+          "tag": "li",
+          "variant": "checked",
+          "via": "strip",
+          "path": "message/ul[9]/li[1]"
+        },
+        {
+          "tag": "li",
+          "variant": "nested",
+          "via": "strip",
+          "path": "message/ul[9]/li[2]"
+        },
+        {
+          "tag": "pre",
+          "via": "p",
+          "path": "message/pre[12]"
+        },
+        {
+          "tag": "hr",
+          "via": "p",
+          "path": "message/hr[13]"
+        },
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[14]"
+        },
+        {
+          "tag": "details",
+          "via": "p",
+          "path": "message/details[15]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/small[16]"
+        },
+        {
+          "tag": "button-group",
+          "via": "button",
+          "path": "message/button-group[21]"
+        },
+        {
+          "tag": "button",
+          "variant": "input",
+          "via": "p",
+          "path": "message/button-group[21]>/button[2]"
+        },
+        {
+          "tag": "button",
+          "variant": "input",
+          "via": "text+code",
+          "path": "message/p[22]/button[1]"
+        },
+        {
+          "tag": "button",
+          "variant": "theme",
+          "via": "strip",
+          "path": "message/button[23]"
+        },
+        {
+          "tag": "form",
+          "via": "input+select+button",
+          "path": "message/form[24]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[24]>/input[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[24]>/input[1]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[24]>/select[2]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[24]>/select[3]"
+        },
+        {
+          "tag": "button",
+          "variant": "submit",
+          "via": "strip",
+          "path": "message/form[24]>/button[4]"
+        },
+        {
+          "tag": "forward",
+          "via": "p",
+          "path": "message/forward[25]"
+        },
+        {
+          "tag": "raw",
+          "via": "p",
+          "path": "message/raw[26]"
+        }
+      ],
+      "moved": [
+        {
+          "tag": "img",
+          "reason": "wecom-media-split",
+          "path": "message/p[2]/img[17]"
+        }
+      ],
+      "split": 1,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "input:title",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:agree",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:sel-size",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:tags",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  }
+]
