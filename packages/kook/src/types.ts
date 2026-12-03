@@ -1,7 +1,6 @@
 /* eslint-disable max-len */
-import { Context } from '@satorijs/core'
-import { HTTP } from '@cordisjs/plugin-http'
-import { KookBot } from './bot'
+import type { KookBot } from './bot.ts'
+import { invoke, type KookRequest } from './request.ts'
 
 export enum Signal {
   event,
@@ -664,21 +663,16 @@ export interface Events {
 }
 
 export class Internal {
-  constructor(private http: HTTP) {}
+  constructor(private readonly request: KookRequest) {}
 
   static define(name: string, method: string, path: string) {
-    Internal.prototype[name] = async function (this: Internal, ...args: any[]) {
-      const config: HTTP.RequestConfig = {}
-      if (method === 'GET' || method === 'DELETE') {
-        config.params = args[0]
-      } else {
-        config.data = args[0]
-      }
-      const response = await this.http(path, { ...config, method })
-      const data = await response.json()
-      if (data?.code !== 0) throw new Error(data?.message || 'Unexpected Error')
-      return data?.data
-    }
+    Object.defineProperty(Internal.prototype, name, {
+      configurable: true,
+      writable: true,
+      value: async function (this: Internal, payload?: object) {
+        return await invoke(this.request, method, path, payload)
+      },
+    })
   }
 }
 
