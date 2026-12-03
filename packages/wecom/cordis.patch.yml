@@ -1,0 +1,13 @@
+- insert:
+    - id: im-wecom
+      name: '@im-more/dsh-wecom'
+      disabled: true
+      inject: [im]
+      isolate:
+        http: im
+      config:
+        corpId: !!js process.env.DSH_WECOM_CORP_ID
+        agentId: !!js process.env.DSH_WECOM_AGENT_ID
+        secret: !!js process.env.DSH_WECOM_SECRET
+        token: !!js process.env.DSH_WECOM_TOKEN
+        aesKey: !!js process.env.DSH_WECOM_AES_KEY
