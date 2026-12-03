@@ -1,23 +1,35 @@
-import { Dict } from '@satorijs/core'
-import { HTTP } from '@cordisjs/plugin-http'
-import { DingtalkBot } from './bot'
+import { type Dict } from '@deepseek-ai/cordis-plugin-im-core'
+import type { Http } from '@deepseek-ai/cordis-plugin-http'
+import type { DingtalkBot } from './bot.ts'
+import { invoke } from './request.ts'
 
+/**
+ * Route table of the migrated REST layer: one entry per generated `Internal.define({...})` block.
+ *
+ * `isOldApi` selects the version-family transport: the new `api.dingtalk.com/v1.0` endpoints take a version query
+ * parameter and the access token in a header, the legacy `oapi.dingtalk.com` ones take `method` + `access_token` as
+ * query parameters.
+ */
 export class Internal {
   constructor(private bot: DingtalkBot) { }
 
   static define(routes: Dict<Partial<Record<string, Record<string, boolean>>>>) {
+    // One method per generated route; the prototype is the method table the declarations augment.
+    const methods = Internal.prototype as Internal & Record<string, unknown>
     for (const path in routes) {
-      for (const key in routes[path]) {
+      const byMethod = routes[path]!
+      for (const key in byMethod) {
         const method = key
-        for (const name of Object.keys(routes[path][method])) {
-          const isOldApi = routes[path][method][name]
-          Internal.prototype[name] = async function (this: Internal, ...args: any[]) {
+        const table = byMethod[method]!
+        for (const name of Object.keys(table)) {
+          const isOldApi = table[name]
+          methods[name] = async function (this: Internal, ...args: any[]) {
             const raw = args.join(', ')
             const url = path.replace(/\{([^}]+)\}/g, () => {
               if (!args.length) throw new Error(`too few arguments for ${path}, received ${raw}`)
               return args.shift()
             })
-            const config: HTTP.RequestConfig = {}
+            const config: Http.RequestConfig = {}
             if (args.length === 1) {
               if (method === 'GET' || method === 'DELETE') {
                 config.params = args[0]
@@ -30,17 +42,16 @@ export class Internal {
             } else if (args.length > 1) {
               throw new Error(`too many arguments for ${path}, received ${raw}`)
             }
-            const http = isOldApi ? this.bot.oldHttp : this.bot.http
             if (isOldApi) {
-              config.params = { method, ...config.params, access_token: this.bot.token }
+              config.params = { method, ...config.params }
             }
-            try {
-              const response = await http(url, { ...config, method })
-              return await response.json()
-            } catch (error) {
-              if (!this.bot.http.isError(error) || !error.response) throw error
-              throw new Error(`[${error.response.status}] ${await error.response.text()}`)
-            }
+            return await invoke(
+              this.bot,
+              isOldApi ? 'oapi' : 'api',
+              method,
+              url,
+              config,
+            )
           }
         }
       }

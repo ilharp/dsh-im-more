@@ -24,7 +24,13 @@ export type DingtalkRequestBase = {
   robotCode: string
 }
 
-export type Message = TextMessage | RichTextMessage | PictureMessage | FileMessage
+export type Message =
+  | TextMessage
+  | RichTextMessage
+  | PictureMessage
+  | FileMessage
+  | AudioMessage
+  | VideoMessage
 
 export interface TextMessage extends DingtalkRequestBase {
   msgtype: 'text'
@@ -47,6 +53,25 @@ export interface PictureMessage extends DingtalkRequestBase {
   msgtype: 'picture'
   content: {
     downloadCode: string
+  }
+}
+
+// 单聊才能收到语音与视频（群聊不推送这两种 msgtype）。
+export interface AudioMessage extends DingtalkRequestBase {
+  msgtype: 'audio'
+  content: {
+    downloadCode: string
+    duration?: number
+    recognition?: string
+  }
+}
+
+export interface VideoMessage extends DingtalkRequestBase {
+  msgtype: 'video'
+  content: {
+    downloadCode: string
+    duration?: number
+    videoType?: string
   }
 }
 
