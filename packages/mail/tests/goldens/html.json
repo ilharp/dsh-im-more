@@ -1,0 +1,1367 @@
+[
+  {
+    "name": "text",
+    "title": "plain text with CJK and emoji",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>Hello world, 你好，世界 🚀 — plain text stays plain.</p></pre>",
+        "text": "Hello world, 你好，世界 🚀 — plain text stays plain.\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "inline-marks",
+    "title": "bold, italic, underline, strikethrough and inline code",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>plain <b>bold</b> <i>italic</i> <u>underline</u> <s>strike</s> <code>const x = 1</code></p></pre>",
+        "text": "plain bold italic underline strike const x = 1\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "spoiler",
+    "title": "spoiler around hidden text (T2)",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>before hidden text after</p></pre>",
+        "text": "before hidden text after\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "spoiler",
+          "via": "text",
+          "path": "message/p[0]/spoiler[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "link",
+    "title": "a link with a readable label",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>see <a href=\"https://example.com/docs\">the documentation</a> for details</p></pre>",
+        "text": "see the documentation (https://example.com/docs) for details\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-user",
+    "title": "mention of a user",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>@Alice please take a look</p></pre>",
+        "text": "@Alice please take a look\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-all",
+    "title": "mention of everyone",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>@所有人 build is green again</p></pre>",
+        "text": "@所有人 build is green again\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "variant": "all",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-here",
+    "title": "mention of everyone online",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>@在线成员 standup in five minutes</p></pre>",
+        "text": "@在线成员 standup in five minutes\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "variant": "here",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-role",
+    "title": "mention of a role",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>@Admins please review</p></pre>",
+        "text": "@Admins please review\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "variant": "role",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "channel",
+    "title": "channel reference (T2)",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>moved the discussion to #general</p></pre>",
+        "text": "moved the discussion to #general\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "channel",
+          "via": "text",
+          "path": "message/p[0]/channel[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "emoji",
+    "title": "custom emoji (T2)",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>nice work :party:!</p></pre>",
+        "text": "nice work :party:!\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "emoji",
+          "via": "text",
+          "path": "message/p[0]/emoji[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "span-color",
+    "title": "colored span (T2, variant color)",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>status: failed</p></pre>",
+        "text": "status: failed\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "span",
+          "via": "text",
+          "path": "message/p[0]/span[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "line-break",
+    "title": "hard line break inside a paragraph",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>first line<br>second line</p></pre>",
+        "text": "first line\nsecond line\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "headings",
+    "title": "all six heading levels",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p><b>Heading one</b></p><p><b>Heading two</b></p><p><b>Heading three</b></p><p><b>Heading four</b></p><p><b>Heading five</b></p><p><b>Heading six</b></p></pre>",
+        "text": "Heading one\n\nHeading two\n\nHeading three\n\nHeading four\n\nHeading five\n\nHeading six\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "h1",
+          "via": "p",
+          "path": "message/h1[0]"
+        },
+        {
+          "tag": "h2",
+          "via": "p",
+          "path": "message/h2[1]"
+        },
+        {
+          "tag": "h3",
+          "via": "p",
+          "path": "message/h3[2]"
+        },
+        {
+          "tag": "h4",
+          "via": "p",
+          "path": "message/h4[3]"
+        },
+        {
+          "tag": "h5",
+          "via": "p",
+          "path": "message/h5[4]"
+        },
+        {
+          "tag": "h6",
+          "via": "p",
+          "path": "message/h6[5]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-unordered",
+    "title": "unordered list",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><ul><li><p>first item</p></li><li><p>second item</p></li><li><p>third item</p></li></ul></pre>",
+        "text": "first item\n\n\nsecond item\n\n\nthird item\n\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-ordered",
+    "title": "ordered list with a start offset",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><ol><li><p>third item</p></li><li><p>fourth item</p></li></ol></pre>",
+        "text": "third item\n\n\nfourth item\n\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-checked",
+    "title": "task list (variant li.checked)",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><ul><li><p>☑ done task</p></li><li><p>☐ open task</p></li></ul></pre>",
+        "text": "☑ done task\n\n\n☐ open task\n\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "li",
+          "variant": "checked",
+          "via": "strip",
+          "path": "message/ul[0]/li[0]"
+        },
+        {
+          "tag": "li",
+          "variant": "checked",
+          "via": "strip",
+          "path": "message/ul[0]/li[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-nested",
+    "title": "nested list (variant li.nested)",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><ul><li><p>parent item</p><p>  ◦ child item</p><p>  ◦ second child</p></li></ul></pre>",
+        "text": "parent item\n\n  ◦ child item\n\n  ◦ second child\n\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "li",
+          "variant": "nested",
+          "via": "strip",
+          "path": "message/ul[0]/li[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "blockquote",
+    "title": "quote block with a nested quote",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><blockquote><p>quoted line<br>second quoted line</p><blockquote><p>deeper quote</p></blockquote></blockquote></pre>",
+        "text": "quoted line\nsecond quoted line\n\ndeeper quote\n\n\n\n\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "code-block",
+    "title": "fenced code block with a language (variant pre.lang)",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><pre>const answer = 42\nconsole.log(answer)</pre></pre>",
+        "text": "const answer = 42\nconsole.log(answer)\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "pre",
+          "variant": "lang",
+          "via": "strip",
+          "path": "message/pre[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "code-block-plain",
+    "title": "code block without a language",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><pre>no language here\nsecond line</pre></pre>",
+        "text": "no language here\nsecond line\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "divider",
+    "title": "horizontal rule between paragraphs",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>above the line</p><p>────────</p><p>below the line</p></pre>",
+        "text": "above the line\n\n────────\n\nbelow the line\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "hr",
+          "via": "p",
+          "path": "message/hr[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "table",
+    "title": "table with a right-aligned column (variant table.align)",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>Name: apple<br>Qty: 3</p><p>Name: banana<br>Qty: 7<br>second paragraph</p></pre>",
+        "text": "Name: apple\nQty: 3\n\nName: banana\nQty: 7\nsecond paragraph\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "table-cells",
+    "title": "table cells holding blocks (variant td.block)",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>Section: first<br>Details: paragraph one<br>paragraph two</p></pre>",
+        "text": "Section: first\nDetails: paragraph one\nparagraph two\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "details",
+    "title": "collapsible details with a summary",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p><b>▸ More information</b></p><p>hidden body text</p></pre>",
+        "text": "▸ More information\n\nhidden body text\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "details",
+          "via": "p",
+          "path": "message/details[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "small",
+    "title": "small print",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>— fine print note</p></pre>",
+        "text": "— fine print note\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/small[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "image",
+    "title": "block image with alt text",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><img src=\"https://example.com/media/block.png\"></pre>",
+        "text": "",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "image-inline",
+    "title": "image inside a paragraph (variant img.inline)",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>text before <img src=\"https://example.com/media/inline.png\"> text after</p></pre>",
+        "text": "text before  text after\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "media",
+    "title": "audio, video and file attachments",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><audio src=\"https://example.com/media/voice.opus\" controls><video src=\"https://example.com/media/clip.mp4\" controls></pre>",
+        "text": "",
+        "attachments": [
+          {
+            "key": "mail-media:file:https://example.com/media/report.pdf",
+            "filename": "report.pdf",
+            "contentType": "application/octet-stream"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "buttons",
+    "title": "button group with action, link and input buttons",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>[Stop] <a href=\"https://example.com/open\">Open</a> Compact <code>/compact</code></p></pre>",
+        "text": "[Stop] Open (https://example.com/open) Compact /compact\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button-group",
+          "via": "p",
+          "path": "message/button-group[0]"
+        },
+        {
+          "tag": "button",
+          "via": "text",
+          "path": "message/button-group[0]>/p[0]/button[0]"
+        },
+        {
+          "tag": "button",
+          "via": "a",
+          "path": "message/button-group[0]>/p[0]/button[2]"
+        },
+        {
+          "tag": "button",
+          "via": "text+code",
+          "path": "message/button-group[0]>/p[0]/button[4]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "button:btn-stop",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "button-theme",
+    "title": "standalone action button with a theme (variant button.theme)",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>[Delete everything]</p></pre>",
+        "text": "[Delete everything]\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button",
+          "via": "p",
+          "path": "message/button[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "button:btn-danger",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "button-inline",
+    "title": "button inside a paragraph (variant button.inline)",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>run Status <code>/status</code> to check</p></pre>",
+        "text": "run Status /status to check\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button",
+          "via": "text+code",
+          "path": "message/p[0]/button[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "form",
+    "title": "form with a text field, a checkbox, a select and a submit button",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>[Title]</p><p>☑ I agree</p><p>[Size: Small / Large]</p><p>[选择: Alpha / Beta]</p><p>[Send]</p></pre>",
+        "text": "[Title]\n\n☑ I agree\n\n[Size: Small / Large]\n\n[选择: Alpha / Beta]\n\n[Send]\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "form",
+          "via": "input+select+button",
+          "path": "message/form[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[0]>/input[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[0]>/input[1]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[0]>/select[2]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[0]>/select[3]"
+        },
+        {
+          "tag": "button",
+          "via": "p",
+          "path": "message/form[0]>/button[4]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "input:title",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:agree",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:sel-size",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:tags",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "button:btn-submit",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "title",
+    "title": "message title with a subtitle",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p><b>Release notes</b></p><p>— subtitle text</p><p>body of the titled message</p></pre>",
+        "text": "Release notes\n\n— subtitle text\n\nbody of the titled message\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[0]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/title[0]>/small[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "quote",
+    "title": "quote reply",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>answer that quotes another message</p></pre>",
+        "text": "answer that quotes another message\n\n",
+        "inReplyTo": "quote-1",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "fallback",
+    "title": "ordered alternatives: the first one the platform renders natively",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p><b>headline in bold</b></p><p>body below the alternative</p></pre>",
+        "text": "headline in bold\n\nbody below the alternative\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": [
+        {
+          "path": "message/fallback[0]",
+          "candidate": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "title-and-quote",
+    "title": "title and quote in one message",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p><b>Weekly digest</b></p><p>— subtitle text</p><p>both envelope elements at once</p></pre>",
+        "text": "Weekly digest\n\n— subtitle text\n\nboth envelope elements at once\n\n",
+        "inReplyTo": "quote-2",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[1]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/title[1]>/small[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "markdown-input",
+    "title": "markdown element rendered by its contribution",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>**bold** text\n\n- item one\n- item two\n\n```ts\nconst x = 1\n```</p></pre>",
+        "text": "**bold** text\n\n- item one\n- item two\n\n```ts\nconst x = 1\n```\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "markdown",
+          "via": "p",
+          "path": "message/markdown[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "forward",
+    "title": "merged-forward placeholder (inbound only)",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>[合并转发]</p><p>message after the forward</p></pre>",
+        "text": "[合并转发]\n\nmessage after the forward\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "forward",
+          "via": "p",
+          "path": "message/forward[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "raw",
+    "title": "raw platform payload with fallback text (inbound only)",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>raw fallback text</p></pre>",
+        "text": "raw fallback text\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "raw",
+          "via": "p",
+          "path": "message/raw[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "long-cjk",
+    "title": "long CJK text with punctuation and emoji",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p>这是一段很长的中文内容，用来验证换行、标点符号（包括全角括号）以及 emoji 😀🎉 在处理过程中不会丢失。第二句话继续说明：表格、列表、代码块等元素在平台不支持时应当降级为文本，而不是被丢弃。</p></pre>",
+        "text": "这是一段很长的中文内容，用来验证换行、标点符号（包括全角括号）以及 emoji 😀🎉 在处理过程中不会丢失。第二句话继续说明：表格、列表、代码块等元素在平台不支持时应当降级为文本，而不是被丢弃。\n\n",
+        "attachments": []
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "everything",
+    "title": "every element of the vocabulary in one message",
+    "payloads": [
+      {
+        "to": "alice@example.org",
+        "subject": "Koishi",
+        "html": "<pre><p><b>Everything at once</b></p><p>— subtitle text</p><p>plain <b>bold</b><i>italic</i><u>under</u><s>strike</s>secret<code>inline-code</code><a href=\"https://example.com/everything\">link-text</a>@Alice@所有人@在线成员@Admins#general:party:green-text<br>after the break<img src=\"https://example.com/media/inline.png\"></p><p><b>Heading one</b></p><p><b>Heading two</b></p><p><b>Heading three</b></p><p><b>Heading four</b></p><p><b>Heading five</b></p><p><b>Heading six</b></p><ul><li><p>first item</p></li><li><p>☑ done task</p></li><li><p>parent item</p><p>  ◦ child item</p></li></ul><ol><li><p>third item</p></li><li><p>fourth item</p></li></ol><blockquote><p>quoted line</p><blockquote><p>deeper quote</p></blockquote></blockquote><pre>const answer = 42</pre><p>────────</p><p>Name: apple<br>Qty: 3<br>second paragraph</p><p><b>▸ More information</b></p><p>hidden body text</p><p>— fine print note</p><img src=\"https://example.com/media/block.png\"><audio src=\"https://example.com/media/voice.opus\" controls><video src=\"https://example.com/media/clip.mp4\" controls><p>[Stop] <a href=\"https://example.com/open\">Open</a> Compact <code>/compact</code></p><p>run Status <code>/status</code> to check</p><p>[Delete everything]</p><p>[Title]</p><p>☑ I agree</p><p>[Size: Small / Large]</p><p>[选择: Alpha / Beta]</p><p>[Send]</p><p>[合并转发]</p><p>raw fallback text</p></pre>",
+        "text": "Everything at once\n\n— subtitle text\n\nplain bolditalicunderstrikesecretinline-codelink-text (https://example.com/everything)@Alice@所有人@在线成员@Admins#general:party:green-text\nafter the break\n\nHeading one\n\nHeading two\n\nHeading three\n\nHeading four\n\nHeading five\n\nHeading six\n\nfirst item\n\n\n☑ done task\n\n\nparent item\n\n  ◦ child item\n\n\nthird item\n\n\nfourth item\n\n\nquoted line\n\ndeeper quote\n\n\n\n\n\nconst answer = 42\n\n────────\n\nName: apple\nQty: 3\nsecond paragraph\n\n▸ More information\n\nhidden body text\n\n— fine print note\n\n[Stop] Open (https://example.com/open) Compact /compact\n\nrun Status /status to check\n\n[Delete everything]\n\n[Title]\n\n☑ I agree\n\n[Size: Small / Large]\n\n[选择: Alpha / Beta]\n\n[Send]\n\n[合并转发]\n\nraw fallback text\n\n",
+        "inReplyTo": "quote-everything",
+        "attachments": [
+          {
+            "key": "mail-media:file:https://example.com/media/report.pdf",
+            "filename": "report.pdf",
+            "contentType": "application/octet-stream"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[1]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/title[1]>/small[1]"
+        },
+        {
+          "tag": "spoiler",
+          "via": "text",
+          "path": "message/p[2]/spoiler[5]"
+        },
+        {
+          "tag": "at",
+          "variant": "all",
+          "via": "text",
+          "path": "message/p[2]/at[9]"
+        },
+        {
+          "tag": "at",
+          "variant": "here",
+          "via": "text",
+          "path": "message/p[2]/at[10]"
+        },
+        {
+          "tag": "at",
+          "variant": "role",
+          "via": "text",
+          "path": "message/p[2]/at[11]"
+        },
+        {
+          "tag": "channel",
+          "via": "text",
+          "path": "message/p[2]/channel[12]"
+        },
+        {
+          "tag": "emoji",
+          "via": "text",
+          "path": "message/p[2]/emoji[13]"
+        },
+        {
+          "tag": "span",
+          "via": "text",
+          "path": "message/p[2]/span[14]"
+        },
+        {
+          "tag": "h1",
+          "via": "p",
+          "path": "message/h1[3]"
+        },
+        {
+          "tag": "h2",
+          "via": "p",
+          "path": "message/h2[4]"
+        },
+        {
+          "tag": "h3",
+          "via": "p",
+          "path": "message/h3[5]"
+        },
+        {
+          "tag": "h4",
+          "via": "p",
+          "path": "message/h4[6]"
+        },
+        {
+          "tag": "h5",
+          "via": "p",
+          "path": "message/h5[7]"
+        },
+        {
+          "tag": "h6",
+          "via": "p",
+          "path": "message/h6[8]"
+        },
+        {
+          "tag": "li",
+          "variant": "checked",
+          "via": "strip",
+          "path": "message/ul[9]/li[1]"
+        },
+        {
+          "tag": "li",
+          "variant": "nested",
+          "via": "strip",
+          "path": "message/ul[9]/li[2]"
+        },
+        {
+          "tag": "pre",
+          "variant": "lang",
+          "via": "strip",
+          "path": "message/pre[12]"
+        },
+        {
+          "tag": "hr",
+          "via": "p",
+          "path": "message/hr[13]"
+        },
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[14]"
+        },
+        {
+          "tag": "details",
+          "via": "p",
+          "path": "message/details[15]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/small[16]"
+        },
+        {
+          "tag": "button-group",
+          "via": "p",
+          "path": "message/button-group[21]"
+        },
+        {
+          "tag": "button",
+          "via": "text",
+          "path": "message/button-group[21]>/p[0]/button[0]"
+        },
+        {
+          "tag": "button",
+          "via": "a",
+          "path": "message/button-group[21]>/p[0]/button[2]"
+        },
+        {
+          "tag": "button",
+          "via": "text+code",
+          "path": "message/button-group[21]>/p[0]/button[4]"
+        },
+        {
+          "tag": "button",
+          "via": "text+code",
+          "path": "message/p[22]/button[1]"
+        },
+        {
+          "tag": "button",
+          "via": "p",
+          "path": "message/button[23]"
+        },
+        {
+          "tag": "form",
+          "via": "input+select+button",
+          "path": "message/form[24]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[24]>/input[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[24]>/input[1]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[24]>/select[2]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[24]>/select[3]"
+        },
+        {
+          "tag": "button",
+          "via": "p",
+          "path": "message/form[24]>/button[4]"
+        },
+        {
+          "tag": "forward",
+          "via": "p",
+          "path": "message/forward[25]"
+        },
+        {
+          "tag": "raw",
+          "via": "p",
+          "path": "message/raw[26]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "button:btn-stop",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "button:btn-danger",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:title",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:agree",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:sel-size",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:tags",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "button:btn-submit",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  }
+]
