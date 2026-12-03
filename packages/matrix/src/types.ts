@@ -1,7 +1,6 @@
 import imageSize from 'image-size'
-import { Dict } from '@satorijs/core'
-import {} from '@cordisjs/plugin-http'
-import { MatrixBot } from './bot'
+import type { Dict } from '@deepseek-ai/cordis-plugin-im-core'
+import type { MatrixBot } from './bot.ts'
 
 export interface Transaction {
   txnId: string
@@ -485,7 +484,7 @@ export class Internal {
   constructor(public bot: MatrixBot) {}
 
   async uploadFile(filename: string, buffer: Buffer, mimetype?: string): Promise<string> {
-    const headers = {}
+    const headers: Record<string, string> = {}
     if (mimetype) headers['content-type'] = mimetype
     return (await this.bot.http.post(`/media/v3/upload?filename=${filename}`, buffer, { headers })).content_uri
   }
@@ -506,21 +505,21 @@ export class Internal {
     buffer: Buffer, reply?: string, mimetype?: string, filename: string = 'file',
   ): Promise<string> {
     const uri = await this.uploadFile(filename, buffer, mimetype)
-    let info: ImageInfo
+    let info: ImageInfo | undefined
     if (type === 'image') {
       const { width, height } = imageSize(buffer)
       info = {
         size: buffer.byteLength,
         h: height,
         w: width,
-        mimetype,
+        ...(mimetype === undefined ? {} : { mimetype }),
       }
     }
-    const eventContent = {
+    const eventContent: Record<string, unknown> = {
       msgtype: `m.${type}`,
       body: filename,
       url: uri,
-      info,
+      ...(info === undefined ? {} : { info }),
     }
     if (reply) eventContent['m.relates_to'] = { 'm.in_reply_to': { 'event_id': reply } }
     const response = await this.bot.http.put(
@@ -629,6 +628,6 @@ export class Internal {
 
   getAssetUrl(mxc: string) {
     // mxc://
-    return `${this.bot.endpoint}/_matrix/media/v3/download/${mxc.substring(6)}`
+    return `${this.bot.endpoint}/client/v1/media/download/${mxc.substring(6)}`
   }
 }
