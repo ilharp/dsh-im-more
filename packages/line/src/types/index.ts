@@ -37,6 +37,28 @@ export type WebhookEvent =
   | MemberJoinEvent
   | MemberLeaveEvent
   | PostbackEvent
+  | EditEvent
+  | BeaconEvent
+  | AccountLinkEvent
+  | VideoPlayCompleteEvent
+  | DeliveryEvent
+  | ModuleEvent
+  | BotSuspendedEvent
+  | BotResumedEvent
+  | PnpDeliveryEvent
+  | AudienceMatchEvent
+  | ActivatedEvent
+  | DeactivatedEvent
+
+/** Whether a webhook event is the first delivery or a redelivery. */
+export type DeliveryContext = {
+  /**
+   * Whether the webhook event was sent again.
+   *
+   * @see [Redelivered webhooks](https://developers.line.biz/en/docs/messaging-api/receiving-messages/#redelivered-webhooks)
+   */
+  isRedelivery?: boolean
+}
 
 export type EventBase = {
   /**
@@ -55,6 +77,18 @@ export type EventBase = {
    * Source user, group, or room object with information about the source of the event.
    */
   source: EventSource
+  /**
+   * Unique ID of the webhook event. Redeliveries of the same event share it.
+   *
+   * @see [Common properties](https://developers.line.biz/en/reference/messaging-api/#common-properties)
+   */
+  webhookEventId: string
+  /**
+   * Whether the event is a redelivery.
+   *
+   * @see [Common properties](https://developers.line.biz/en/reference/messaging-api/#common-properties)
+   */
+  deliveryContext: DeliveryContext
 }
 
 export type EventSource = User | Group | Room
@@ -218,6 +252,132 @@ type RichMenuSwitchPostback = {
     | 'FAILED'
 }
 
+/**
+ * Event object for when a user edits a message.
+ *
+ * @see [Edit event](https://developers.line.biz/en/reference/messaging-api/#edit-event)
+ */
+export type EditEvent = {
+  type: 'edit'
+  message: EventMessage
+} & EventBase
+
+/**
+ * Event object for when a user enters or leaves the range of a LINE Beacon.
+ *
+ * @see [Beacon event](https://developers.line.biz/en/reference/messaging-api/#beacon-event)
+ */
+export type BeaconEvent = {
+  type: 'beacon'
+  beacon: {
+    /** Hardware ID of the beacon that was detected. */
+    hwid: string
+    /**
+     * Type of beacon event.
+     *
+     * `enter`, `leave` or `banner`.
+     */
+    type: 'enter' | 'leave' | 'banner'
+    /** Device message of the beacon. Included only with `banner`. */
+    dm?: string
+  }
+} & ReplyableEvent
+
+/**
+ * Event object for when a user finishes linking LINE with a provider.
+ *
+ * @see [Account link event](https://developers.line.biz/en/reference/messaging-api/#account-link-event)
+ */
+export type AccountLinkEvent = {
+  type: 'accountLink'
+  link: {
+    result: 'ok' | 'failed'
+    nonce: string
+  }
+} & ReplyableEvent
+
+/**
+ * Event object for when a user finishes watching a video message.
+ *
+ * @see [Video play complete event](https://developers.line.biz/en/reference/messaging-api/#video-play-complete-event)
+ */
+export type VideoPlayCompleteEvent = {
+  type: 'videoPlayComplete'
+  videoPlayComplete: { trackingId: string }
+} & ReplyableEvent
+
+/**
+ * Event object for a message delivered to a phone number (PnP).
+ *
+ * @see [Delivery event](https://developers.line.biz/en/reference/messaging-api/#delivery-event)
+ */
+export type DeliveryEvent = {
+  type: 'delivery'
+  delivery: { data: string }
+} & EventBase
+
+/**
+ * Event object for a LINE module attached to or detached from the channel.
+ *
+ * @see [Module event](https://developers.line.biz/en/reference/messaging-api/#module-event)
+ */
+export type ModuleEvent = {
+  type: 'module'
+  module: {
+    type: 'attached' | 'detached'
+    moduleId: string
+    moduleHandlerId?: string
+  }
+} & EventBase
+
+/**
+ * Event object for when the bot stops receiving webhook events.
+ *
+ * @see [Bot suspended event](https://developers.line.biz/en/reference/messaging-api/#bot-suspended-event)
+ */
+export type BotSuspendedEvent = { type: 'botSuspended' } & EventBase
+
+/**
+ * Event object for when the bot starts receiving webhook events again.
+ *
+ * @see [Bot resumed event](https://developers.line.biz/en/reference/messaging-api/#bot-resumed-event)
+ */
+export type BotResumedEvent = { type: 'botResumed' } & EventBase
+
+/**
+ * Event object for a PnP message delivered to a phone number.
+ *
+ * @see [PnP delivery event](https://developers.line.biz/en/reference/messaging-api/#pnp-delivery-event)
+ */
+export type PnpDeliveryEvent = {
+  type: 'pnpDelivery'
+  delivery: { data: string }
+} & EventBase
+
+/**
+ * Event object for a user whose audience membership matched.
+ *
+ * @see [Audience match event](https://developers.line.biz/en/reference/messaging-api/#audience-match-event)
+ */
+export type AudienceMatchEvent = {
+  type: 'audienceMatch'
+  audienceMatch: { type: string }
+} & EventBase
+
+/**
+ * Event object for an activated channel.
+ *
+ * @see [Activated event](https://developers.line.biz/en/reference/messaging-api/#activated-event)
+ */
+export type ActivatedEvent = { type: 'activated' } & EventBase
+
+/**
+ * Event object for a deactivated channel.
+ *
+ * @see [Deactivated event](https://developers.line.biz/en/reference/messaging-api/#deactivated-event)
+ */
+export type DeactivatedEvent = { type: 'deactivated' } & EventBase
+
 export type EventMessage =
   | TextEventMessage
   | ImageEventMessage
@@ -275,8 +435,22 @@ export type TextEventMessage = {
        * and the user consents to the LINE Official Account obtaining their user profile information.
        */
       userId?: string
+      /**
+       * Whether the mention is of the bot itself.
+       *
+       * Not always included; when absent, the caller compares `type === 'user'` and `userId`.
+       *
+       * @see [Text message event](https://developers.line.biz/en/reference/messaging-api/#wh-text)
+       */
+      isSelf?: boolean
     }[]
   }
+  /** Token that quotes this message in a reply. */
+  quoteToken?: string
+  /** Token that marks this message as read. */
+  markAsReadToken?: string
+  /** ID of the message this message quotes. */
+  quotedMessageId?: string
 } & EventMessageBase
 
 export type ContentProvider<WithPreview extends boolean = true> =
@@ -312,6 +486,10 @@ export type ContentProvider<WithPreview extends boolean = true> =
 export type ImageEventMessage = {
   type: 'image'
   contentProvider: ContentProvider
+  /** Token that quotes this message in a reply. */
+  quoteToken?: string
+  /** Token that marks this message as read. */
+  markAsReadToken?: string
   /**
    * Object containing the number of images sent simultaneously.
    */
@@ -342,7 +520,13 @@ export type ImageEventMessage = {
  */
 export type VideoEventMessage = {
   type: 'video'
+  /** Length of the video in milliseconds. */
+  duration?: number
   contentProvider: ContentProvider
+  /** Token that quotes this message in a reply. */
+  quoteToken?: string
+  /** Token that marks this message as read. */
+  markAsReadToken?: string
 } & EventMessageBase
 
 /**
@@ -353,6 +537,8 @@ export type AudioEventMessage = {
   type: 'audio'
   duration: number
   contentProvider: ContentProvider<false>
+  /** Token that marks this message as read. */
+  markAsReadToken?: string
 } & EventMessageBase
 
 /**
@@ -363,6 +549,8 @@ export type FileEventMessage = {
   type: 'file'
   fileName: string
   fileSize: string
+  /** Token that marks this message as read. */
+  markAsReadToken?: string
 } & EventMessageBase
 
 /**
@@ -385,6 +573,8 @@ export type StickerEventMessage = {
   type: 'sticker'
   packageId: string
   stickerId: string
+  /** Token that quotes this message in a reply. */
+  quoteToken?: string
   stickerResourceType:
     | 'STATIC'
     | 'ANIMATION'

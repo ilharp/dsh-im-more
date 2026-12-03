@@ -1,4 +1,4 @@
-import * as Line from './definition'
+import * as Line from './definition.ts'
 
 declare module './internal' {
   interface Internal {

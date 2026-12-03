@@ -1,21 +1,30 @@
-import { Dict, makeArray } from '@satorijs/core'
-import { HTTP } from '@cordisjs/plugin-http'
+import { type Dict } from '@deepseek-ai/cordis-plugin-im-core'
+import {
+  invoke,
+  type LineRequest,
+  type LineRequestConfig,
+} from '../request.ts'
 
 export class Internal {
-  constructor(private http: HTTP) { }
+  constructor(private request: LineRequest) { }
 
   static define(routes: Dict<Partial<Record<string, string | string[]>>>) {
+    // One method per generated route; the prototype is the method table the declarations augment.
+    const methods = Internal.prototype as Internal & Record<string, unknown>
     for (const path in routes) {
       for (const key in routes[path]) {
         const method = key as string
-        for (const name of makeArray(routes[path][method])) {
-          Internal.prototype[name] = async function (this: Internal, ...args: any[]) {
+        const group = routes[path][method]
+        if (group === undefined) continue
+        const names = Array.isArray(group) ? group : [group]
+        for (const name of names) {
+          methods[name] = async function (this: Internal, ...args: any[]) {
             const raw = args.join(', ')
             const url = path.replace(/\{([^}]+)\}/g, () => {
               if (!args.length) throw new Error(`too few arguments for ${path}, received ${raw}`)
               return args.shift()
             })
-            const config: HTTP.RequestConfig = {}
+            const config: LineRequestConfig = {}
             if (args.length === 1) {
               if (method === 'GET' || method === 'DELETE') {
                 config.params = args[0]
@@ -28,13 +37,7 @@ export class Internal {
             } else if (args.length > 1) {
               throw new Error(`too many arguments for ${path}, received ${raw}`)
             }
-            try {
-              const response = await this.http(url, { ...config, method })
-              return await response.json()
-            } catch (error) {
-              if (!this.http.isError(error) || !error.response) throw error
-              throw new Error(`[${error.response.status}] ${await error.response.text()}`)
-            }
+            return await invoke(this.request, method, url, config)
           }
         }
       }
