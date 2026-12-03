@@ -1,0 +1,1684 @@
+[
+  {
+    "name": "text",
+    "title": "plain text with CJK and emoji",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "Hello world, 你好，世界 🚀 — plain text stays plain."
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "inline-marks",
+    "title": "bold, italic, underline, strikethrough and inline code",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "plain bold italic underline strike const x = 1"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/p[0]/b[1]"
+        },
+        {
+          "tag": "i",
+          "via": "text",
+          "path": "message/p[0]/i[3]"
+        },
+        {
+          "tag": "u",
+          "via": "text",
+          "path": "message/p[0]/u[5]"
+        },
+        {
+          "tag": "s",
+          "via": "text",
+          "path": "message/p[0]/s[7]"
+        },
+        {
+          "tag": "code",
+          "via": "text",
+          "path": "message/p[0]/code[9]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "spoiler",
+    "title": "spoiler around hidden text (T2)",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "before hidden text after"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "spoiler",
+          "via": "text",
+          "path": "message/p[0]/spoiler[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "link",
+    "title": "a link with a readable label",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "see the documentation (https://example.com/docs) for details"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-user",
+    "title": "mention of a user",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "@Alice please take a look"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-all",
+    "title": "mention of everyone",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "@所有人 build is green again"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-here",
+    "title": "mention of everyone online",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "@在线成员 standup in five minutes"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-role",
+    "title": "mention of a role",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "@Admins please review"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "channel",
+    "title": "channel reference (T2)",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "moved the discussion to #general"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "channel",
+          "via": "text",
+          "path": "message/p[0]/channel[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "emoji",
+    "title": "custom emoji (T2)",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "nice work :party:!"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "emoji",
+          "via": "text",
+          "path": "message/p[0]/emoji[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "span-color",
+    "title": "colored span (T2, variant color)",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "status: failed"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "span",
+          "via": "text",
+          "path": "message/p[0]/span[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "line-break",
+    "title": "hard line break inside a paragraph",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "first line\nsecond line"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "headings",
+    "title": "all six heading levels",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "Heading one\n\nHeading two\n\nHeading three\n\nHeading four\n\nHeading five\n\nHeading six"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "h1",
+          "via": "p",
+          "path": "message/h1[0]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h1[0]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h2",
+          "via": "p",
+          "path": "message/h2[1]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h2[1]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h3",
+          "via": "p",
+          "path": "message/h3[2]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h3[2]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h4",
+          "via": "p",
+          "path": "message/h4[3]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h4[3]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h5",
+          "via": "p",
+          "path": "message/h5[4]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h5[4]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h6",
+          "via": "p",
+          "path": "message/h6[5]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h6[5]>/p[0]/b[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-unordered",
+    "title": "unordered list",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "• first item\n\n• second item\n\n• third item"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "ul",
+          "via": "p",
+          "path": "message/ul[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-ordered",
+    "title": "ordered list with a start offset",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "3. third item\n\n4. fourth item"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "ol",
+          "via": "p",
+          "path": "message/ol[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-checked",
+    "title": "task list (variant li.checked)",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "☑ done task\n\n☐ open task"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "ul",
+          "via": "p",
+          "path": "message/ul[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-nested",
+    "title": "nested list (variant li.nested)",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "• parent item\n\n  ◦ child item\n\n  ◦ second child"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "ul",
+          "via": "p",
+          "path": "message/ul[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "blockquote",
+    "title": "quote block with a nested quote",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "> quoted line\n> second quoted line\n\n> > deeper quote"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "blockquote",
+          "via": "p",
+          "path": "message/blockquote[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "code-block",
+    "title": "fenced code block with a language (variant pre.lang)",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "const answer = 42\nconsole.log(answer)"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "pre",
+          "via": "p",
+          "path": "message/pre[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "code-block-plain",
+    "title": "code block without a language",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "no language here\nsecond line"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "pre",
+          "via": "p",
+          "path": "message/pre[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "divider",
+    "title": "horizontal rule between paragraphs",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "above the line\n\n────────\n\nbelow the line"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "hr",
+          "via": "p",
+          "path": "message/hr[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "table",
+    "title": "table with a right-aligned column (variant table.align)",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "Name: apple\nQty: 3\n\nName: banana\nQty: 7\nsecond paragraph"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "table-cells",
+    "title": "table cells holding blocks (variant td.block)",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "Section: first\nDetails: paragraph one\nparagraph two"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "details",
+    "title": "collapsible details with a summary",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "▸ More information\n\nhidden body text"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "details",
+          "via": "p",
+          "path": "message/details[0]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/details[0]>/p[0]/b[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "small",
+    "title": "small print",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "— fine print note"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/small[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "image",
+    "title": "block image with alt text",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "image",
+            "originalContentUrl": "line-media:image:https://example.com/media/block.png",
+            "previewImageUrl": "line-media:image:https://example.com/media/block.png"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "image-inline",
+    "title": "image inside a paragraph (variant img.inline)",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "text before"
+          },
+          {
+            "type": "image",
+            "originalContentUrl": "line-media:image:https://example.com/media/inline.png",
+            "previewImageUrl": "line-media:image:https://example.com/media/inline.png"
+          },
+          {
+            "type": "text",
+            "text": "text after"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [
+        {
+          "tag": "img",
+          "reason": "line-media-split",
+          "path": "message/p[0]/img[1]"
+        }
+      ],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "media",
+    "title": "audio, video and file attachments",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "audio",
+            "originalContentUrl": "line-media:audio:https://example.com/media/voice.opus",
+            "duration": 3000
+          },
+          {
+            "type": "text",
+            "text": "clip.mp4: https://example.com/media/clip.mp4[文件: report.pdf] (https://example.com/media/report.pdf)"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "file",
+          "via": "p",
+          "path": "message/file[2]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "video:clip.mp4",
+          "reason": "line-video-poster"
+        }
+      ],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "buttons",
+    "title": "button group with action, link and input buttons",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "⁠",
+            "quickReply": {
+              "items": [
+                {
+                  "type": "action",
+                  "action": {
+                    "type": "postback",
+                    "label": "Stop",
+                    "data": "btn-stop"
+                  }
+                },
+                {
+                  "type": "action",
+                  "action": {
+                    "type": "uri",
+                    "label": "Open",
+                    "uri": "https://example.com/open"
+                  }
+                },
+                {
+                  "type": "action",
+                  "action": {
+                    "type": "message",
+                    "label": "Compact",
+                    "text": "/compact"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "button-theme",
+    "title": "standalone action button with a theme (variant button.theme)",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "⁠",
+            "quickReply": {
+              "items": [
+                {
+                  "type": "action",
+                  "action": {
+                    "type": "postback",
+                    "label": "Delete everything",
+                    "data": "btn-danger"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "button-inline",
+    "title": "button inside a paragraph (variant button.inline)",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "run  to check",
+            "quickReply": {
+              "items": [
+                {
+                  "type": "action",
+                  "action": {
+                    "type": "message",
+                    "label": "Status",
+                    "text": "/status"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "form",
+    "title": "form with a text field, a checkbox, a select and a submit button",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "[Title]\n\n☑ I agree\n\n[Size: Small / Large]\n\n[选择: Alpha / Beta]",
+            "quickReply": {
+              "items": [
+                {
+                  "type": "action",
+                  "action": {
+                    "type": "postback",
+                    "label": "Send",
+                    "data": "btn-submit"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "form",
+          "via": "input+select+button",
+          "path": "message/form[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[0]>/input[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[0]>/input[1]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[0]>/select[2]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[0]>/select[3]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "input:title",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:agree",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:sel-size",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:tags",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "title",
+    "title": "message title with a subtitle",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "Release notes\n\n— subtitle text\n\nbody of the titled message"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[0]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/title[0]>/p[0]/b[0]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/title[0]>/small[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "quote",
+    "title": "quote reply",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "answer that quotes another message"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "fallback",
+    "title": "ordered alternatives: the first one the platform renders natively",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "headline in bold\n\nbody below the alternative"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/fallback[0]/case[1]/p[0]/b[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": [
+        {
+          "path": "message/fallback[0]",
+          "candidate": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "title-and-quote",
+    "title": "title and quote in one message",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "Weekly digest\n\n— subtitle text\n\nboth envelope elements at once"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[1]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/title[1]>/p[0]/b[0]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/title[1]>/small[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "markdown-input",
+    "title": "markdown element rendered by its contribution",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "**bold** text\n\n- item one\n- item two\n\n```ts\nconst x = 1\n```"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "markdown",
+          "via": "p",
+          "path": "message/markdown[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "forward",
+    "title": "merged-forward placeholder (inbound only)",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "[合并转发]\n\nmessage after the forward"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "forward",
+          "via": "p",
+          "path": "message/forward[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "raw",
+    "title": "raw platform payload with fallback text (inbound only)",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "raw fallback text"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "raw",
+          "via": "p",
+          "path": "message/raw[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "long-cjk",
+    "title": "long CJK text with punctuation and emoji",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "这是一段很长的中文内容，用来验证换行、标点符号（包括全角括号）以及 emoji 😀🎉 在处理过程中不会丢失。第二句话继续说明：表格、列表、代码块等元素在平台不支持时应当降级为文本，而不是被丢弃。"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "everything",
+    "title": "every element of the vocabulary in one message",
+    "payloads": [
+      {
+        "to": "C2222222222222222222222222222222",
+        "messages": [
+          {
+            "type": "text",
+            "text": "Everything at once\n\n— subtitle text\n\nplain bolditalicunderstrikesecretinline-codelink-text (https://example.com/everything)@Alice@所有人@在线成员@Admins#general:party:green-text\nafter the break"
+          },
+          {
+            "type": "image",
+            "originalContentUrl": "line-media:image:https://example.com/media/inline.png",
+            "previewImageUrl": "line-media:image:https://example.com/media/inline.png"
+          },
+          {
+            "type": "text",
+            "text": "Heading one\n\nHeading two\n\nHeading three\n\nHeading four\n\nHeading five\n\nHeading six\n\n• first item\n\n☑ done task\n\n• parent item\n\n  ◦ child item\n\n3. third item\n\n4. fourth item\n\n> quoted line\n\n> > deeper quote\n\nconst answer = 42\n\n────────\n\nName: apple\nQty: 3\nsecond paragraph\n\n▸ More information\n\nhidden body text\n\n— fine print note"
+          },
+          {
+            "type": "image",
+            "originalContentUrl": "line-media:image:https://example.com/media/block.png",
+            "previewImageUrl": "line-media:image:https://example.com/media/block.png"
+          },
+          {
+            "type": "text",
+            "text": "voice.opus: https://example.com/media/voice.opusclip.mp4: https://example.com/media/clip.mp4[文件: report.pdf] (https://example.com/media/report.pdf)\n\nrun  to check\n\n[Title]\n\n☑ I agree\n\n[Size: Small / Large]\n\n[选择: Alpha / Beta]\n\n[合并转发]\n\nraw fallback text",
+            "quickReply": {
+              "items": [
+                {
+                  "type": "action",
+                  "action": {
+                    "type": "postback",
+                    "label": "Stop",
+                    "data": "btn-stop"
+                  }
+                },
+                {
+                  "type": "action",
+                  "action": {
+                    "type": "uri",
+                    "label": "Open",
+                    "uri": "https://example.com/open"
+                  }
+                },
+                {
+                  "type": "action",
+                  "action": {
+                    "type": "message",
+                    "label": "Compact",
+                    "text": "/compact"
+                  }
+                },
+                {
+                  "type": "action",
+                  "action": {
+                    "type": "message",
+                    "label": "Status",
+                    "text": "/status"
+                  }
+                },
+                {
+                  "type": "action",
+                  "action": {
+                    "type": "postback",
+                    "label": "Delete everything",
+                    "data": "btn-danger"
+                  }
+                },
+                {
+                  "type": "action",
+                  "action": {
+                    "type": "postback",
+                    "label": "Send",
+                    "data": "btn-submit"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[1]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/title[1]>/p[0]/b[0]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/title[1]>/small[1]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/p[2]/b[1]"
+        },
+        {
+          "tag": "i",
+          "via": "text",
+          "path": "message/p[2]/i[2]"
+        },
+        {
+          "tag": "u",
+          "via": "text",
+          "path": "message/p[2]/u[3]"
+        },
+        {
+          "tag": "s",
+          "via": "text",
+          "path": "message/p[2]/s[4]"
+        },
+        {
+          "tag": "spoiler",
+          "via": "text",
+          "path": "message/p[2]/spoiler[5]"
+        },
+        {
+          "tag": "code",
+          "via": "text",
+          "path": "message/p[2]/code[6]"
+        },
+        {
+          "tag": "at",
+          "via": "text",
+          "path": "message/p[2]/at[8]"
+        },
+        {
+          "tag": "at",
+          "via": "text",
+          "path": "message/p[2]/at[9]"
+        },
+        {
+          "tag": "at",
+          "via": "text",
+          "path": "message/p[2]/at[10]"
+        },
+        {
+          "tag": "at",
+          "via": "text",
+          "path": "message/p[2]/at[11]"
+        },
+        {
+          "tag": "channel",
+          "via": "text",
+          "path": "message/p[2]/channel[12]"
+        },
+        {
+          "tag": "emoji",
+          "via": "text",
+          "path": "message/p[2]/emoji[13]"
+        },
+        {
+          "tag": "span",
+          "via": "text",
+          "path": "message/p[2]/span[14]"
+        },
+        {
+          "tag": "h1",
+          "via": "p",
+          "path": "message/h1[3]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h1[3]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h2",
+          "via": "p",
+          "path": "message/h2[4]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h2[4]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h3",
+          "via": "p",
+          "path": "message/h3[5]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h3[5]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h4",
+          "via": "p",
+          "path": "message/h4[6]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h4[6]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h5",
+          "via": "p",
+          "path": "message/h5[7]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h5[7]>/p[0]/b[0]"
+        },
+        {
+          "tag": "h6",
+          "via": "p",
+          "path": "message/h6[8]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/h6[8]>/p[0]/b[0]"
+        },
+        {
+          "tag": "ul",
+          "via": "p",
+          "path": "message/ul[9]"
+        },
+        {
+          "tag": "ol",
+          "via": "p",
+          "path": "message/ol[10]"
+        },
+        {
+          "tag": "blockquote",
+          "via": "p",
+          "path": "message/blockquote[11]"
+        },
+        {
+          "tag": "pre",
+          "via": "p",
+          "path": "message/pre[12]"
+        },
+        {
+          "tag": "hr",
+          "via": "p",
+          "path": "message/hr[13]"
+        },
+        {
+          "tag": "table",
+          "via": "p",
+          "path": "message/table[14]"
+        },
+        {
+          "tag": "details",
+          "via": "p",
+          "path": "message/details[15]"
+        },
+        {
+          "tag": "b",
+          "via": "text",
+          "path": "message/details[15]>/p[0]/b[0]"
+        },
+        {
+          "tag": "small",
+          "via": "p",
+          "path": "message/small[16]"
+        },
+        {
+          "tag": "file",
+          "via": "p",
+          "path": "message/file[20]"
+        },
+        {
+          "tag": "form",
+          "via": "input+select+button",
+          "path": "message/form[24]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[24]>/input[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[24]>/input[1]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[24]>/select[2]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[24]>/select[3]"
+        },
+        {
+          "tag": "forward",
+          "via": "p",
+          "path": "message/forward[25]"
+        },
+        {
+          "tag": "raw",
+          "via": "p",
+          "path": "message/raw[26]"
+        }
+      ],
+      "moved": [
+        {
+          "tag": "img",
+          "reason": "line-media-split",
+          "path": "message/p[2]/img[17]"
+        }
+      ],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "audio:voice.opus",
+          "reason": "line-audio-duration"
+        },
+        {
+          "what": "video:clip.mp4",
+          "reason": "line-video-poster"
+        },
+        {
+          "what": "input:title",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:agree",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:sel-size",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:tags",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  }
+]
