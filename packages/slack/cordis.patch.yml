@@ -1,0 +1,13 @@
+- insert:
+    - id: im-slack
+      name: '@im-more/dsh-slack'
+      disabled: true
+      inject: [im]
+      isolate:
+        http: im
+      config:
+        protocol: ws
+        selfId: !!js process.env.DSH_SLACK_SELF_ID
+        botToken: !!js process.env.DSH_SLACK_BOT_TOKEN
+        token: !!js process.env.DSH_SLACK_APP_TOKEN
+        signing: !!js process.env.DSH_SLACK_SIGNING_SECRET
