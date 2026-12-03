@@ -1,0 +1,1258 @@
+[
+  {
+    "name": "text",
+    "title": "plain text with CJK and emoji",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "Hello world, 你好，世界 🚀 — plain text stays plain.",
+        "html": "<p>Hello world, 你好，世界 🚀 — plain text stays plain.</p>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "inline-marks",
+    "title": "bold, italic, underline, strikethrough and inline code",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "plain bold italic underline strike const x = 1",
+        "html": "<p>plain <strong>bold</strong> <em>italic</em> <u>underline</u> <del>strike</del> <code>const x = 1</code></p>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "spoiler",
+    "title": "spoiler around hidden text (T2)",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "before [剧透] after",
+        "html": "<p>before <span data-mx-spoiler>hidden text</span> after</p>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "link",
+    "title": "a link with a readable label",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "see the documentation (https://example.com/docs) for details",
+        "html": "<p>see <a href=\"https://example.com/docs\">the documentation</a> for details</p>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-user",
+    "title": "mention of a user",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {
+          "user_ids": [
+            "u-alice"
+          ]
+        },
+        "body": "Alice please take a look",
+        "html": "<p><a href=\"https://matrix.to/#/u-alice\">Alice</a> please take a look</p>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-all",
+    "title": "mention of everyone",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {
+          "room": true
+        },
+        "body": "@room build is green again",
+        "html": "<p>@room build is green again</p>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-here",
+    "title": "mention of everyone online",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "@在线成员 standup in five minutes",
+        "html": "<p>@在线成员 standup in five minutes</p>"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "variant": "here",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "at-role",
+    "title": "mention of a role",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "@Admins please review",
+        "html": "<p>@Admins please review</p>"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "at",
+          "variant": "role",
+          "via": "text",
+          "path": "message/p[0]/at[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "channel",
+    "title": "channel reference (T2)",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "moved the discussion to general",
+        "html": "<p>moved the discussion to <a href=\"https://matrix.to/#/c-general\">general</a></p>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "emoji",
+    "title": "custom emoji (T2)",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "nice work :party:!",
+        "html": "<p>nice work :party:!</p>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "span-color",
+    "title": "colored span (T2, variant color)",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "status: failed",
+        "html": "<p>status: failed</p>"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "span",
+          "via": "text",
+          "path": "message/p[0]/span[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "line-break",
+    "title": "hard line break inside a paragraph",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "first line\nsecond line",
+        "html": "<p>first line<br/>second line</p>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "headings",
+    "title": "all six heading levels",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "Heading one\n\nHeading two\n\nHeading three\n\nHeading four\n\nHeading five\n\nHeading six",
+        "html": "<h1>Heading one</h1><h2>Heading two</h2><h3>Heading three</h3><h4>Heading four</h4><h5>Heading five</h5><h6>Heading six</h6>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-unordered",
+    "title": "unordered list",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "- first item\n\n\n- second item\n\n\n- third item",
+        "html": "<ul><li><p>first item</p></li><li><p>second item</p></li><li><p>third item</p></li></ul>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-ordered",
+    "title": "ordered list with a start offset",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "3. third item\n\n\n4. fourth item",
+        "html": "<ol start=\"3\"><li><p>third item</p></li><li><p>fourth item</p></li></ol>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-checked",
+    "title": "task list (variant li.checked)",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "- [x] done task\n\n\n- [ ] open task",
+        "html": "<ul><li>[x] <p>done task</p></li><li>[ ] <p>open task</p></li></ul>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "list-nested",
+    "title": "nested list (variant li.nested)",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "- parent item\n\n- child item\n\n\n- second child",
+        "html": "<ul><li><p>parent item</p><ul><li><p>child item</p></li><li><p>second child</p></li></ul></li></ul>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "blockquote",
+    "title": "quote block with a nested quote",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "> quoted line\n> second quoted line\n> \n> > deeper quote",
+        "html": "<blockquote><p>quoted line<br/>second quoted line</p><blockquote><p>deeper quote</p></blockquote></blockquote>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "code-block",
+    "title": "fenced code block with a language (variant pre.lang)",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "const answer = 42\nconsole.log(answer)",
+        "html": "<pre><code class=\"language-ts\">const answer = 42\nconsole.log(answer)</code></pre>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "code-block-plain",
+    "title": "code block without a language",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "no language here\nsecond line",
+        "html": "<pre>no language here\nsecond line</pre>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "divider",
+    "title": "horizontal rule between paragraphs",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "above the line\n\n\n---\nbelow the line",
+        "html": "<p>above the line</p><hr/><p>below the line</p>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "table",
+    "title": "table with a right-aligned column (variant table.align)",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "Name: apple | Qty: 3\nName: banana | Qty: 7 second paragraph",
+        "html": "<table><thead><tr><th><p>Name</p></th><th align=\"right\"><p>Qty</p></th></tr></thead><tbody><tr><td><p>apple</p></td><td><p>3</p></td></tr><tr><td><p>banana</p></td><td><p>7</p><p>second paragraph</p></td></tr></tbody></table>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "table-cells",
+    "title": "table cells holding blocks (variant td.block)",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "Section: first | Details: paragraph one paragraph two",
+        "html": "<table><thead><tr><th><p>Section</p></th><th><p>Details</p></th></tr></thead><tbody><tr><td><p>first</p></td><td><p>paragraph one</p><p>paragraph two</p></td></tr></tbody></table>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "details",
+    "title": "collapsible details with a summary",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "▸ More information\nhidden body text",
+        "html": "<details><summary>More information</summary><p>hidden body text</p></details>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "small",
+    "title": "small print",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "fine print note",
+        "html": "fine print note"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "image",
+    "title": "block image with alt text",
+    "payloads": [
+      {
+        "kind": "media",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "msgtype": "m.image",
+        "url": "matrix:image:https://example.com/media/block.png",
+        "body": "block image",
+        "info": {
+          "w": 320,
+          "h": 200
+        }
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "image-inline",
+    "title": "image inside a paragraph (variant img.inline)",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "text before  text after",
+        "html": "<p>text before  text after</p>"
+      },
+      {
+        "kind": "media",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "msgtype": "m.image",
+        "url": "matrix:image:https://example.com/media/inline.png",
+        "body": "inline image"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [
+        {
+          "tag": "img",
+          "reason": "matrix-media-split",
+          "path": "message/p[0]/img[1]"
+        }
+      ],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "media",
+    "title": "audio, video and file attachments",
+    "payloads": [
+      {
+        "kind": "media",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "msgtype": "m.audio",
+        "url": "matrix:audio:https://example.com/media/voice.opus",
+        "body": "voice.opus",
+        "info": {
+          "duration": 3000
+        }
+      },
+      {
+        "kind": "media",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "msgtype": "m.video",
+        "url": "matrix:video:https://example.com/media/clip.mp4",
+        "body": "clip.mp4",
+        "info": {
+          "duration": 12000
+        }
+      },
+      {
+        "kind": "media",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "msgtype": "m.file",
+        "url": "matrix:file:https://example.com/media/report.pdf",
+        "body": "report.pdf"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "buttons",
+    "title": "button group with action, link and input buttons",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "[Stop] Open (https://example.com/open) Compact /compact",
+        "html": "<p>[Stop] <a href=\"https://example.com/open\">Open</a> Compact <code>/compact</code></p>"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button-group",
+          "via": "p",
+          "path": "message/button-group[0]"
+        },
+        {
+          "tag": "button",
+          "via": "text",
+          "path": "message/button-group[0]>/p[0]/button[0]"
+        },
+        {
+          "tag": "button",
+          "via": "a",
+          "path": "message/button-group[0]>/p[0]/button[2]"
+        },
+        {
+          "tag": "button",
+          "via": "text+code",
+          "path": "message/button-group[0]>/p[0]/button[4]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "button:btn-stop",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "button-theme",
+    "title": "standalone action button with a theme (variant button.theme)",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "[Delete everything]",
+        "html": "<p>[Delete everything]</p>"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button",
+          "via": "p",
+          "path": "message/button[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "button:btn-danger",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "button-inline",
+    "title": "button inside a paragraph (variant button.inline)",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "run Status /status to check",
+        "html": "<p>run Status <code>/status</code> to check</p>"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "button",
+          "via": "text+code",
+          "path": "message/p[0]/button[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "form",
+    "title": "form with a text field, a checkbox, a select and a submit button",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "[Title]\n\n☑ I agree\n\n[Size: Small / Large]\n\n[选择: Alpha / Beta]\n\n[Send]",
+        "html": "<p>[Title]</p><p>☑ I agree</p><p>[Size: Small / Large]</p><p>[选择: Alpha / Beta]</p><p>[Send]</p>"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "form",
+          "via": "input+select+button",
+          "path": "message/form[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[0]>/input[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[0]>/input[1]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[0]>/select[2]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[0]>/select[3]"
+        },
+        {
+          "tag": "button",
+          "via": "p",
+          "path": "message/form[0]>/button[4]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "input:title",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:agree",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:sel-size",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:tags",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "button:btn-submit",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "title",
+    "title": "message title with a subtitle",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "Release notes\n\nsubtitle textbody of the titled message",
+        "html": "<p><strong>Release notes</strong></p>subtitle text<p>body of the titled message</p>"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "quote",
+    "title": "quote reply",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "relates": {
+          "m.in_reply_to": {
+            "event_id": "quote-1"
+          }
+        },
+        "body": "answer that quotes another message",
+        "html": "<p>answer that quotes another message</p>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "fallback",
+    "title": "ordered alternatives: the first one the platform renders natively",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "headline as a heading\n\nbody below the alternative",
+        "html": "<h3>headline as a heading</h3><p>body below the alternative</p>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "title-and-quote",
+    "title": "title and quote in one message",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "relates": {
+          "m.in_reply_to": {
+            "event_id": "quote-2"
+          }
+        },
+        "body": "Weekly digest\n\nsubtitle textboth envelope elements at once",
+        "html": "<p><strong>Weekly digest</strong></p>subtitle text<p>both envelope elements at once</p>"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[1]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "markdown-input",
+    "title": "markdown element rendered by its contribution",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "**bold** text\n\n- item one\n- item two\n\n```ts\nconst x = 1\n```",
+        "html": "<p>**bold** text\n\n- item one\n- item two\n\n```ts\nconst x = 1\n```</p>"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "markdown",
+          "via": "p",
+          "path": "message/markdown[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "forward",
+    "title": "merged-forward placeholder (inbound only)",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "[合并转发]\n\nmessage after the forward",
+        "html": "<p>[合并转发]</p><p>message after the forward</p>"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "forward",
+          "via": "p",
+          "path": "message/forward[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "raw",
+    "title": "raw platform payload with fallback text (inbound only)",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "raw fallback text",
+        "html": "<p>raw fallback text</p>"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "raw",
+          "via": "p",
+          "path": "message/raw[0]"
+        }
+      ],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "long-cjk",
+    "title": "long CJK text with punctuation and emoji",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "这是一段很长的中文内容，用来验证换行、标点符号（包括全角括号）以及 emoji 😀🎉 在处理过程中不会丢失。第二句话继续说明：表格、列表、代码块等元素在平台不支持时应当降级为文本，而不是被丢弃。",
+        "html": "<p>这是一段很长的中文内容，用来验证换行、标点符号（包括全角括号）以及 emoji 😀🎉 在处理过程中不会丢失。第二句话继续说明：表格、列表、代码块等元素在平台不支持时应当降级为文本，而不是被丢弃。</p>"
+      }
+    ],
+    "report": {
+      "degraded": [],
+      "moved": [],
+      "split": 0,
+      "folded": 0,
+      "dropped": [],
+      "fallbacks": []
+    }
+  },
+  {
+    "name": "everything",
+    "title": "every element of the vocabulary in one message",
+    "payloads": [
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {
+          "user_ids": [
+            "u-alice"
+          ],
+          "room": true
+        },
+        "relates": {
+          "m.in_reply_to": {
+            "event_id": "quote-everything"
+          }
+        },
+        "body": "Everything at once\n\nsubtitle textplain bolditalicunderstrike[剧透]inline-codelink-text (https://example.com/everything)Alice@room@在线成员@Adminsgeneral:party:green-text\nafter the break",
+        "html": "<p><strong>Everything at once</strong></p>subtitle text<p>plain <strong>bold</strong><em>italic</em><u>under</u><del>strike</del><span data-mx-spoiler>secret</span><code>inline-code</code><a href=\"https://example.com/everything\">link-text</a><a href=\"https://matrix.to/#/u-alice\">Alice</a>@room@在线成员@Admins<a href=\"https://matrix.to/#/c-general\">general</a>:party:green-text<br/>after the break</p>"
+      },
+      {
+        "kind": "media",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "msgtype": "m.image",
+        "url": "matrix:image:https://example.com/media/inline.png",
+        "body": "inline image"
+      },
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "Heading one\n\nHeading two\n\nHeading three\n\nHeading four\n\nHeading five\n\nHeading six\n\n- first item\n\n\n- [x] done task\n\n\n- parent item\n\n- child item\n\n\n\n3. third item\n\n\n4. fourth item\n\n\n> quoted line\n> \n> > deeper quote\n\nconst answer = 42\n\n\n---\nName: apple | Qty: 3 second paragraph\n▸ More information\nhidden body text\n\nfine print note",
+        "html": "<h1>Heading one</h1><h2>Heading two</h2><h3>Heading three</h3><h4>Heading four</h4><h5>Heading five</h5><h6>Heading six</h6><ul><li><p>first item</p></li><li>[x] <p>done task</p></li><li><p>parent item</p><ul><li><p>child item</p></li></ul></li></ul><ol start=\"3\"><li><p>third item</p></li><li><p>fourth item</p></li></ol><blockquote><p>quoted line</p><blockquote><p>deeper quote</p></blockquote></blockquote><pre><code class=\"language-ts\">const answer = 42</code></pre><hr/><table><thead><tr><th><p>Name</p></th><th align=\"right\"><p>Qty</p></th></tr></thead><tbody><tr><td><p>apple</p></td><td><p>3</p><p>second paragraph</p></td></tr></tbody></table><details><summary>More information</summary><p>hidden body text</p></details>fine print note"
+      },
+      {
+        "kind": "media",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "msgtype": "m.image",
+        "url": "matrix:image:https://example.com/media/block.png",
+        "body": "block image"
+      },
+      {
+        "kind": "media",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "msgtype": "m.audio",
+        "url": "matrix:audio:https://example.com/media/voice.opus",
+        "body": "voice.opus"
+      },
+      {
+        "kind": "media",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "msgtype": "m.video",
+        "url": "matrix:video:https://example.com/media/clip.mp4",
+        "body": "clip.mp4"
+      },
+      {
+        "kind": "media",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "msgtype": "m.file",
+        "url": "matrix:file:https://example.com/media/report.pdf",
+        "body": "report.pdf"
+      },
+      {
+        "kind": "text",
+        "roomId": "!room:matrix.test",
+        "mentions": {},
+        "body": "[Stop] Open (https://example.com/open) Compact /compact\n\nrun Status /status to check\n\n[Delete everything]\n\n[Title]\n\n☑ I agree\n\n[Size: Small / Large]\n\n[选择: Alpha / Beta]\n\n[Send]\n\n[合并转发]\n\nraw fallback text",
+        "html": "<p>[Stop] <a href=\"https://example.com/open\">Open</a> Compact <code>/compact</code></p><p>run Status <code>/status</code> to check</p><p>[Delete everything]</p><p>[Title]</p><p>☑ I agree</p><p>[Size: Small / Large]</p><p>[选择: Alpha / Beta]</p><p>[Send]</p><p>[合并转发]</p><p>raw fallback text</p>"
+      }
+    ],
+    "report": {
+      "degraded": [
+        {
+          "tag": "title",
+          "via": "p+small",
+          "path": "message/title[1]"
+        },
+        {
+          "tag": "at",
+          "variant": "here",
+          "via": "text",
+          "path": "message/p[2]/at[10]"
+        },
+        {
+          "tag": "at",
+          "variant": "role",
+          "via": "text",
+          "path": "message/p[2]/at[11]"
+        },
+        {
+          "tag": "span",
+          "via": "text",
+          "path": "message/p[2]/span[14]"
+        },
+        {
+          "tag": "button-group",
+          "via": "p",
+          "path": "message/button-group[21]"
+        },
+        {
+          "tag": "button",
+          "via": "text",
+          "path": "message/button-group[21]>/p[0]/button[0]"
+        },
+        {
+          "tag": "button",
+          "via": "a",
+          "path": "message/button-group[21]>/p[0]/button[2]"
+        },
+        {
+          "tag": "button",
+          "via": "text+code",
+          "path": "message/button-group[21]>/p[0]/button[4]"
+        },
+        {
+          "tag": "button",
+          "via": "text+code",
+          "path": "message/p[22]/button[1]"
+        },
+        {
+          "tag": "button",
+          "via": "p",
+          "path": "message/button[23]"
+        },
+        {
+          "tag": "form",
+          "via": "input+select+button",
+          "path": "message/form[24]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[24]>/input[0]"
+        },
+        {
+          "tag": "input",
+          "via": "p",
+          "path": "message/form[24]>/input[1]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[24]>/select[2]"
+        },
+        {
+          "tag": "select",
+          "via": "p",
+          "path": "message/form[24]>/select[3]"
+        },
+        {
+          "tag": "button",
+          "via": "p",
+          "path": "message/form[24]>/button[4]"
+        },
+        {
+          "tag": "forward",
+          "via": "p",
+          "path": "message/forward[25]"
+        },
+        {
+          "tag": "raw",
+          "via": "p",
+          "path": "message/raw[26]"
+        }
+      ],
+      "moved": [
+        {
+          "tag": "img",
+          "reason": "matrix-media-split",
+          "path": "message/p[2]/img[17]"
+        }
+      ],
+      "split": 0,
+      "folded": 0,
+      "dropped": [
+        {
+          "what": "button:btn-stop",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "button:btn-danger",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:title",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "input:agree",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:sel-size",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "select:tags",
+          "reason": "interaction-dropped"
+        },
+        {
+          "what": "button:btn-submit",
+          "reason": "interaction-dropped"
+        }
+      ],
+      "fallbacks": []
+    }
+  }
+]
