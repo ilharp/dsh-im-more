@@ -1,0 +1,11 @@
+- insert:
+    - id: im-dingtalk
+      name: '@im-more/dsh-dingtalk'
+      disabled: true
+      inject: [im]
+      isolate:
+        http: im
+      config:
+        protocol: ws
+        appkey: !!js process.env.DSH_DINGTALK_APPKEY
+        secret: !!js process.env.DSH_DINGTALK_SECRET
