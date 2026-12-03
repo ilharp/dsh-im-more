@@ -1,5 +1,5 @@
 import { createTransport, Transporter } from 'nodemailer'
-import { MailBot } from './bot'
+import type { Config } from './config.ts'
 
 export interface Attachment {
   filename?: string
@@ -11,16 +11,18 @@ export interface Attachment {
 export interface SendOptions {
   to: string
   html: string
+  text?: string
   attachments?: Attachment[]
   subject?: string
   inReplyTo?: string
+  references?: string[]
 }
 
 export class SMTP {
   transporter: Transporter
   from: string
 
-  constructor(config: MailBot.Config) {
+  constructor(config: Config) {
     this.transporter = createTransport({
       host: config.smtp.host,
       port: config.smtp.port,
