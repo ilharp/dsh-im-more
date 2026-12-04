@@ -30,7 +30,6 @@ import type {
   M_ROOM_MESSAGE,
   M_ROOM_NAME,
   M_VIDEO,
-  Relation,
 } from './types.ts'
 
 /** Adapter-private context carried through `Target.referrer`. */
