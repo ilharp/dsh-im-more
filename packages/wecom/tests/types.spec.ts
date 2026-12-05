@@ -36,10 +36,12 @@ describe('the migrated declarations', () => {
 
   it('keeps the message union and the passive-reply envelopes it never uses', () => {
     const source = readFileSync(SOURCE, 'utf8')
-    expect(source).toContain(
+    // A wrapped union starts its members with a bar, so flattening also drops that leading bar.
+    const flattened = source.replace(/\s+/g, ' ').replace(/=\s*\| /g, '= ')
+    expect(flattened).toContain(
       'export type Message = TextMessage | ImageMessage | VoiceMessage | VideoMessage | LocationMessage | EventMessage',
     )
-    expect(source).toContain(
+    expect(flattened).toContain(
       'export type SendMessage = TextSendMessage | ImageSendMessage',
     )
     expect(source).toContain('MediaId')

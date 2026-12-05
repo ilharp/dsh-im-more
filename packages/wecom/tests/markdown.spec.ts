@@ -1,6 +1,5 @@
 import { h } from '@deepseek-ai/satori-element'
 import { describe, expect, it } from 'vitest'
-import type { WecomPayload } from '../src/index.ts'
 import { bodiesOf, payloadsOf, renderMarkdown } from './mount.ts'
 
 /** The single markdown body of one render. */
