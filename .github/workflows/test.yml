@@ -14,8 +14,26 @@ permissions:
 
 jobs:
   test:
-    name: Test
+    name: Test ${{ matrix.package }}
     runs-on: ubuntu-26.04
+
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - telegram
+          - onebot
+          - milky
+          - slack
+          - discord
+          - dingtalk
+          - kook
+          - zulip
+          - mail
+          - matrix
+          - line
+          - whatsapp
+          - wecom
 
     steps:
       - name: Checkout
@@ -32,6 +50,6 @@ jobs:
       - name: Install
         run: pnpm install
 
-      # `--no-bail` keeps every package's result visible instead of stopping at the first failure.
       - name: Test
-        run: pnpm -r --no-bail run test
+        working-directory: packages/${{ matrix.package }}
+        run: pnpm run test
