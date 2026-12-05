@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import { Config, configError } from '../src/config.ts'
-import type { MatrixConfig } from '../src/config.ts'
 
 describe('Matrix adapter config', () => {
   it('defaults the route, autoJoin and the endpoint', () => {

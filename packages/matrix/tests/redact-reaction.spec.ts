@@ -9,6 +9,7 @@ import {
   jsonAnswer,
   mountMatrix,
 } from './mount.ts'
+import type { ApiCall } from './mount.ts'
 
 const contexts: Context[] = []
 
@@ -35,7 +36,7 @@ describe('redaction and reactions', () => {
     contexts.push(ctx)
     bot.txnBase = 7
     bot.txnCounter = 0
-    let call
+    let call: ApiCall | undefined
     hookApi(ctx, (request) => {
       call = request
       return jsonAnswer({ event_id: '$redaction' })
@@ -44,20 +45,20 @@ describe('redaction and reactions', () => {
     expect(call!.path).toBe(
       `/_matrix/client/v3/rooms/${GROUP_TARGET.chat.id}/redact/$m/7`,
     )
-    expect(bodyOf(call)).toEqual({})
+    expect(bodyOf(call!)).toEqual({})
   })
 
   it('sends an m.annotation reaction', async () => {
     const { ctx, bot } = await mountMatrix()
     contexts.push(ctx)
-    let call
+    let call: ApiCall | undefined
     hookApi(ctx, (request) => {
       call = request
       return jsonAnswer({ event_id: '$reaction' })
     })
     await bot.createReaction({ id: '$m', chat: GROUP_TARGET.chat }, '👍')
     expect(call!.path).toContain('/send/m.reaction/')
-    expect(bodyOf(call)).toEqual({
+    expect(bodyOf(call!)).toEqual({
       'm.relates_to': { rel_type: 'm.annotation', event_id: '$m', key: '👍' },
     })
   })
@@ -65,13 +66,13 @@ describe('redaction and reactions', () => {
   it('passes a shortcode key through unchanged', async () => {
     const { ctx, bot } = await mountMatrix()
     contexts.push(ctx)
-    let call
+    let call: ApiCall | undefined
     hookApi(ctx, (request) => {
       call = request
       return jsonAnswer({ event_id: '$reaction' })
     })
     await bot.createReaction({ id: '$m', chat: GROUP_TARGET.chat }, ':smile:')
-    expect(bodyOf(call)['m.relates_to']).toMatchObject({ key: ':smile:' })
+    expect(bodyOf(call!)['m.relates_to']).toMatchObject({ key: ':smile:' })
   })
 
   it('logs a refused deletion instead of failing the caller', async () => {
