@@ -1,0 +1,122 @@
+{
+  "name": "dsh-im-more",
+  "version": "0.1.0",
+  "description": "More adapters for official dsh-im, including OneBot, Milky, Telegram, Slack, Discord, DingTalk, KOOK, Zulip, Mail, Matrix, LINE, WhatsApp, WeCom",
+  "homepage": "https://github.com/ilharp/dsh-im-more",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ilharp/dsh-im-more.git",
+    "directory": "packages/core"
+  },
+  "author": {
+    "name": "Il Harper",
+    "email": "hi@ilharper.com",
+    "url": "https://ilharper.com"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./shared": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib",
+    "src",
+    "icon.svg",
+    "cordis.patch.yml"
+  ],
+  "icon": "./icon.svg",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsdown && tsdown --config tsdown.client.config.ts",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run"
+  },
+  "engines": {
+    "dsh": "0.2.3-alpha.3"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": ">=3.20.0-alpha.3"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": ">=4.2.0-alpha.3",
+    "@deepseek-ai/dsh-api-gateway": ">=0.2.3-alpha.4",
+    "@deepseek-ai/dsh-api-remotes": ">=0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-locale": ">=0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-store": ">=0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-ui-layout": ">=0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-ui-primitives": ">=0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-ui-renderer": ">=0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-ui-sidebar": ">=0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-ui-workspace": ">=0.2.3-alpha.4",
+    "@deepseek-ai/dsh-im-connector": ">=0.2.3-alpha.4",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.2.3-alpha.4",
+    "@deepseek-ai/dsh-util-code-language": ">=0.2.3-alpha.4",
+    "@deepseek-ai/dsh-util-file-drag": ">=0.2.3-alpha.4",
+    "@deepseek-ai/dsh-util-workspace-path": ">=0.2.3-alpha.4",
+    "@deepseek-ai/schemastery": ">=3.20.0-alpha.3",
+    "@shikijs/langs": "^4.4.3",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.20.1",
+    "@types/react": "~19.3.2",
+    "@types/react-dom": "~19.3.0",
+    "anser": "^2.3.5",
+    "clsx": "^2.1.1",
+    "diff": "^9.0.0",
+    "immer": "^10.1.1",
+    "jsdom": "29.1.1",
+    "katex": "^0.18.7",
+    "lightningcss": "^1.33.0",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-gfm": "^3.1.0",
+    "mdast-util-math": "^3.0.0",
+    "micromark-core-commonmark": "^2.0.3",
+    "micromark-extension-gfm": "^3.0.0",
+    "micromark-extension-math": "^3.1.0",
+    "micromark-factory-space": "^2.0.1",
+    "micromark-util-character": "^2.1.1",
+    "micromark-util-classify-character": "^2.0.1",
+    "micromark-util-decode-string": "^2.0.1",
+    "micromark-util-sanitize-uri": "^2.0.1",
+    "micromark-util-symbol": "^2.0.1",
+    "micromark-util-types": "^2.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shiki": "^4.4.3",
+    "simple-icons": "16.31.0",
+    "tsdown": "^0.22.2",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.11",
+    "zustand": "~4.5.7"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-primitives",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
