@@ -1,0 +1,330 @@
+/* The im-more bots page: one column of cards under a title row, following the
+   official connector page's layout metrics. */
+
+.page {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.pageScroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  --dsh-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --dsh-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+}
+
+.pageContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(720px, 100%);
+  margin: 0 auto;
+  padding: 24px 24px 32px;
+}
+
+.pageHeading {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px 16px;
+  display: flex;
+}
+
+.headingText {
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  display: flex;
+}
+
+.titleLine {
+  margin: 0;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-primary);
+  align-items: center;
+  gap: 10px;
+  display: flex;
+}
+
+.titleIcon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.intro {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.headerAction {
+  flex: none;
+}
+
+.notice {
+  margin: 0;
+  padding: 10px 14px;
+  border: 0.5px solid var(--dsw-alias-border-l3);
+  border-radius: var(--dsw-radius-lg);
+  background: var(--dsw-alias-bg-layer-2);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.noticeText {
+  margin: 0;
+}
+
+.cards {
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+
+.card {
+  box-sizing: border-box;
+  border-radius: var(--dsw-radius-xl);
+  min-width: 0;
+  margin: 0;
+  position: relative;
+
+  &:active {
+    background: var(--dsw-alias-interactive-bg-active);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--dsw-alias-interactive-bg-hover);
+    }
+  }
+}
+
+.cardHead {
+  align-items: center;
+  gap: 14px;
+  padding: 8px;
+  display: flex;
+}
+
+.cardIcon {
+  border: 0.5px solid var(--dsw-alias-border-l3);
+  border-radius: var(--dsw-radius-lg);
+  width: 48px;
+  height: 48px;
+  color: var(--dsw-alias-label-secondary);
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  display: block;
+}
+
+.cardMain {
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+  display: flex;
+}
+
+.titleRow {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  display: flex;
+}
+
+.cardOpen {
+  max-width: 100%;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    border-radius: var(--dsw-radius-xl);
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    outline: var(--dsw-focus-ring-width) solid
+      var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+    outline-offset: 2px;
+  }
+}
+
+.statusTag {
+  height: 18px;
+  padding: 0 7px;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.cardDesc {
+  min-width: 0;
+  color: var(--dsw-alias-label-tertiary);
+  white-space: nowrap;
+  align-items: center;
+  font-size: 13px;
+  line-height: 18px;
+  display: flex;
+  overflow: hidden;
+}
+
+.state {
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  display: inline-flex;
+}
+
+.metadata {
+  text-overflow: ellipsis;
+  min-width: 0;
+  overflow: hidden;
+
+  &::before {
+    content: '·';
+    padding: 0 6px;
+  }
+}
+
+.reason {
+  color: var(--dsw-alias-state-error-primary);
+  overflow-wrap: anywhere;
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: normal;
+}
+
+.cardEnd {
+  z-index: 1;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  display: inline-flex;
+  position: relative;
+}
+
+.moreButton {
+  border-radius: var(--dsw-radius-sm);
+  width: 28px;
+  height: 28px;
+  color: var(--dsw-alias-label-tertiary);
+  padding: 0;
+
+  &[aria-expanded='true'] {
+    background: var(--dsw-alias-interactive-bg-hover);
+  }
+}
+
+/* First-read placeholders in the row layout. */
+.skeletonFill {
+  background: var(--dsw-alias-bg-skeleton);
+  animation: 2s cubic-bezier(0.36, 0, 0.64, 1) infinite im-more-skeleton;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.skeletonText {
+  align-items: center;
+  height: 1lh;
+  display: flex;
+}
+.skeletonIcon {
+  border-color: transparent;
+}
+
+@keyframes im-more-skeleton {
+  0% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0.6;
+  }
+  80%,
+  to {
+    opacity: 1;
+  }
+}
+
+.empty {
+  text-align: center;
+  color: var(--dsw-alias-label-tertiary);
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 20px;
+  font-size: 14px;
+  display: flex;
+}
+
+.emptyTitle {
+  color: var(--dsw-alias-label-tertiary);
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.emptyText {
+  max-width: 360px;
+  color: var(--dsw-alias-label-tertiary);
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.emptyGlyph {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+  opacity: 0.6;
+}
+.emptyAction {
+  margin-top: 16px;
+}
+
+/* The sidebar entry's logo: the row box sizes it; the image only fills. */
+.sidebarIcon {
+  display: block;
+  object-fit: contain;
+}
