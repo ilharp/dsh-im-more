@@ -5,8 +5,8 @@ import { Satori } from '@deepseek-ai/cordis-plugin-im-core'
 import type { Session } from '@deepseek-ai/cordis-plugin-im-core'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { Readable } from 'node:stream'
-import { Config, KookBot } from '../src/index.ts'
-import type { KookConfig } from '../src/index.ts'
+import { Config, KookBot } from '../src/adapter.ts'
+import type { KookConfig } from '../src/adapter.ts'
 
 /** One recorded route of the fake web server. */
 export interface FakeRoute {

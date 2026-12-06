@@ -6,7 +6,7 @@ import {
   constantTimeEqual,
   matchesSignature,
   signatureOf,
-} from '../src/index.ts'
+} from '../src/adapter.ts'
 import {
   APP_SECRET,
   captureSessions,

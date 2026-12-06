@@ -1,7 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
-import { decodeMessage } from '../src/index.ts'
-import type { WecomCardReferrer } from '../src/index.ts'
+import { decodeMessage } from '../src/adapter.ts'
+import type { WecomCardReferrer } from '../src/adapter.ts'
 import {
   AGENT_ID,
   messageFields,

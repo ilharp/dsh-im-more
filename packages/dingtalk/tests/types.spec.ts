@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { Internal } from '../src/index.ts'
-import type { DingtalkDraft, DingtalkPayload } from '../src/index.ts'
+import { Internal } from '../src/adapter.ts'
+import type { DingtalkDraft, DingtalkPayload } from '../src/adapter.ts'
 import type { Message, SendMessageData } from '../src/types/index.ts'
 import {
   answering,

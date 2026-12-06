@@ -1,6 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { classifyZulipError, deletePart } from '../src/index.ts'
+import { classifyZulipError, deletePart } from '../src/adapter.ts'
 import { answering, hookApi, jsonAnswer, mountZulip, TARGET } from './mount.ts'
 
 const contexts: Context[] = []

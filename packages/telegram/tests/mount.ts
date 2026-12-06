@@ -1,7 +1,8 @@
 import { Context } from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
 import { Satori } from '@deepseek-ai/cordis-plugin-im-core'
-import { Config, TelegramBot, type TelegramConfig } from '../src/index.ts'
+import { Config, TelegramBot } from '../src/adapter.ts'
+import type { TelegramConfig } from '../src/adapter.ts'
 
 /** Mount one adapter on a fresh context without a transport (no network). */
 export async function mountTelegram(overrides: Partial<TelegramConfig> = {}) {

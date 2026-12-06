@@ -2,8 +2,8 @@ import type { Context } from '@deepseek-ai/cordis'
 import type { Session } from '@deepseek-ai/cordis-plugin-im-core'
 import { toText } from '@deepseek-ai/satori-element'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { decodeChange } from '../src/index.ts'
-import type { MessageBody, MessageValue } from '../src/index.ts'
+import { decodeChange } from '../src/adapter.ts'
+import type { MessageBody, MessageValue } from '../src/adapter.ts'
 import {
   changeOf,
   contactsMessage,

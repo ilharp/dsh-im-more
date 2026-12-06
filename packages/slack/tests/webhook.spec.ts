@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { matchesSignature, signatureOf, SlackWebhook } from '../src/index.ts'
+import { matchesSignature, signatureOf, SlackWebhook } from '../src/adapter.ts'
 import type { FakeWebServer } from './mount.ts'
 import {
   fakeRequest,

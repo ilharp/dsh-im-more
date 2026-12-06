@@ -1,6 +1,6 @@
 import { Status } from '@deepseek-ai/cordis-plugin-im-core'
 import { describe, expect, it } from 'vitest'
-import { DingtalkBot } from '../src/index.ts'
+import { DingtalkBot } from '../src/adapter.ts'
 import type { FakeWebServer } from './mount.ts'
 import {
   answering,

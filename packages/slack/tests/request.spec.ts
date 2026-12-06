@@ -9,8 +9,8 @@ import {
   putUploadBytes,
   retryAfterOf,
   SlackApiError,
-} from '../src/index.ts'
-import type { SlackApi } from '../src/index.ts'
+} from '../src/adapter.ts'
+import type { SlackApi } from '../src/adapter.ts'
 import { answering, hookApi, jsonAnswer } from './mount.ts'
 
 const contexts: Context[] = []

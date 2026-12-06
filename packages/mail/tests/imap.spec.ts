@@ -1,14 +1,14 @@
-import { Config } from '../src/index.ts'
-import type { MailConfig } from '../src/index.ts'
+import { Config } from '../src/adapter.ts'
+import type { MailConfig } from '../src/adapter.ts'
 import { ImapTransport, reconnectDelay } from '../src/transport/imap.ts'
 import { describe, expect, it, vi } from 'vitest'
 import type { ParsedMail } from 'mailparser'
 import { BASE_CONFIG } from './mount.ts'
-import { FakeImap } from './fake-imap.ts'
+import { FakeImap } from './fakeImap.ts'
 import { SECOND_MAIL, TEXT_MAIL } from './fixtures.ts'
 
 vi.mock('node-imap', async () => ({
-  default: (await import('./fake-imap.ts')).FakeImap,
+  default: (await import('./fakeImap.ts')).FakeImap,
 }))
 
 /** Wait until a condition holds (real timers). */

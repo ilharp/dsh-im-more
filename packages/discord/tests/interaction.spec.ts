@@ -6,8 +6,8 @@ import {
   failure,
   mountPlugin,
   waitFor,
-  type Mounted,
 } from './fixtures.ts'
+import type { Mounted } from './fixtures.ts'
 
 const contexts: Context[] = []
 

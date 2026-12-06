@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Config, OneBotBot, type OneBotConfig } from '../src/index.ts'
+import { Config, OneBotBot } from '../src/adapter.ts'
+import type { OneBotConfig } from '../src/adapter.ts'
 import { FakeWebServer, mountOneBot } from './mount.ts'
 
 /** A raw config as a profile row would write it. */

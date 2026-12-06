@@ -1,10 +1,12 @@
 import { Context, Service } from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
-import { Satori, type Session } from '@deepseek-ai/cordis-plugin-im-core'
+import { Satori } from '@deepseek-ai/cordis-plugin-im-core'
+import type { Session } from '@deepseek-ai/cordis-plugin-im-core'
 import type { Dict } from '@deepseek-ai/cosmokit'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { Duplex, Readable } from 'node:stream'
-import { Config, OneBotBot, type OneBotConfig } from '../src/index.ts'
+import { Config, OneBotBot } from '../src/adapter.ts'
+import type { OneBotConfig } from '../src/adapter.ts'
 import { normalizeSource } from '../src/send.ts'
 
 /** One recorded route of the fake web server. */

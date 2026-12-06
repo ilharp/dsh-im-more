@@ -2,7 +2,8 @@ import { Context } from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
 import { Satori, Status } from '@deepseek-ai/cordis-plugin-im-core'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Config, DiscordBot, type DiscordConfig } from '../src/index.ts'
+import { Config, DiscordBot } from '../src/adapter.ts'
+import type { DiscordConfig } from '../src/adapter.ts'
 import {
   API,
   SELF,

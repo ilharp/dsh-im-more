@@ -15,7 +15,7 @@ import {
   signatureOf,
   WhatsappBot,
   WhatsappWebhook,
-} from '../src/index.ts'
+} from '../src/adapter.ts'
 import type {
   Change,
   Entry,
@@ -36,7 +36,7 @@ import type {
   WebhookBody,
   WhatsappConfig,
   WhatsappPayload,
-} from '../src/index.ts'
+} from '../src/adapter.ts'
 
 /** The Graph id of the bot's own number in every fixture. */
 export const PHONE_NUMBER_ID = '123456789012345'

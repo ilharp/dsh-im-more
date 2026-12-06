@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { Internal, SUPPORTED_MEDIA } from '../src/index.ts'
-import type { SendMessage } from '../src/index.ts'
+import { Internal, SUPPORTED_MEDIA } from '../src/adapter.ts'
+import type { SendMessage } from '../src/adapter.ts'
 import { bodyOf, hookApi, jsonAnswer, mountWhatsapp } from './mount.ts'
 
 /** The methods the migrated platform map keeps. */

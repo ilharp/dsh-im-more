@@ -2,8 +2,8 @@ import { h, ResourceRef } from '@deepseek-ai/cordis-plugin-im-core'
 import type { Fragment, Target } from '@deepseek-ai/cordis-plugin-im-core'
 import type { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
-import { groupImages } from '../src/index.ts'
-import type { KookBot, KookImageDraft } from '../src/index.ts'
+import { groupImages } from '../src/adapter.ts'
+import type { KookBot, KookImageDraft } from '../src/adapter.ts'
 import { mountKook } from './mount.ts'
 
 const contexts: Context[] = []

@@ -4,8 +4,8 @@ import { Satori } from '@deepseek-ai/cordis-plugin-im-core'
 import type { Session } from '@deepseek-ai/cordis-plugin-im-core'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { Readable } from 'node:stream'
-import { Config, MatrixBot } from '../src/index.ts'
-import type { MatrixConfig } from '../src/index.ts'
+import { Config, MatrixBot } from '../src/adapter.ts'
+import type { MatrixConfig } from '../src/adapter.ts'
 import type { ClientEvent, Sync } from '../src/types.ts'
 
 /** The virtual user of the base configuration. */

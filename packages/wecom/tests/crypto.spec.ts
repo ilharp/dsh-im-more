@@ -8,7 +8,7 @@ import {
   PKCS7_BLOCK_BYTES,
   signatureOf,
   WecomCryptoError,
-} from '../src/index.ts'
+} from '../src/adapter.ts'
 import { AES_KEY, CORP_ID, encryptFor } from './mount.ts'
 
 /**

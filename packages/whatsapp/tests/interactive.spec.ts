@@ -1,7 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
-import { decodeChange } from '../src/index.ts'
-import type { MessageBody } from '../src/index.ts'
+import { decodeChange } from '../src/adapter.ts'
+import type { MessageBody } from '../src/adapter.ts'
 import {
   buttonReply,
   changeOf,

@@ -8,7 +8,7 @@ import {
   fenceFor,
   textNode,
   unescape,
-} from '../src/index.ts'
+} from '../src/adapter.ts'
 import { mountZulip, TARGET } from './mount.ts'
 
 const contexts: Context[] = []

@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { AES_KEY_CHARS, Config, configError, routePath } from '../src/index.ts'
-import type { WecomConfig } from '../src/index.ts'
+import {
+  AES_KEY_CHARS,
+  Config,
+  configError,
+  routePath,
+} from '../src/adapter.ts'
+import type { WecomConfig } from '../src/adapter.ts'
 
 /** A complete configuration. */
 function config(overrides: Partial<WecomConfig> = {}): WecomConfig {

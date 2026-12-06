@@ -1,7 +1,7 @@
 import type { Session } from '@deepseek-ai/cordis-plugin-im-core'
 import { describe, expect, it } from 'vitest'
-import { decodeEvent, decodeMessage } from '../src/index.ts'
-import type { SlackEnvelopeLike, SlackMessageLike } from '../src/index.ts'
+import { decodeEvent, decodeMessage } from '../src/adapter.ts'
+import type { SlackEnvelopeLike, SlackMessageLike } from '../src/adapter.ts'
 import { mountSlack } from './mount.ts'
 
 /** One event envelope around `event`. */

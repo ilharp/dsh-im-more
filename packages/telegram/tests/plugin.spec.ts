@@ -6,7 +6,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import { TelegramApiError } from '../src/errors.ts'
-import { Config, TelegramBot, type TelegramConfig } from '../src/index.ts'
+import { Config, TelegramBot } from '../src/adapter.ts'
+import type { TelegramConfig } from '../src/adapter.ts'
 
 /** Answer every Bot API call the polling startup makes. */
 function answer(url: URL): Response {

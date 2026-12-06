@@ -64,7 +64,9 @@ describe('polling transport', () => {
       calls += 1
       if (calls === 1) return [update]
       return await new Promise<Update[]>((_resolve, reject) => {
-        signal?.addEventListener('abort', () => reject(signal.reason))
+        signal?.addEventListener('abort', () => {
+          reject(signal.reason)
+        })
       })
     }
     const seen: string[] = []

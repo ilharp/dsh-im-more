@@ -4,7 +4,7 @@ import {
   LineApiError,
   LINE_API_ORIGIN,
   LINE_DATA_ORIGIN,
-} from '../src/index.ts'
+} from '../src/adapter.ts'
 import { downloadContent, invoke } from '../src/request.ts'
 import { answering, bodyOf, hookApi, jsonAnswer, mountLine } from './mount.ts'
 

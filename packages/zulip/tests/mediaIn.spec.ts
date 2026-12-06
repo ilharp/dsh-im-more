@@ -1,6 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
-import { decodeMessage, serveMedia, splitUploadPath } from '../src/index.ts'
+import { decodeMessage, serveMedia, splitUploadPath } from '../src/adapter.ts'
 import {
   answering,
   hookApi,

@@ -1,7 +1,7 @@
 import { Context } from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
 import { afterEach, describe, expect, it } from 'vitest'
-import { createKookRequest, invoke, KookApiError } from '../src/index.ts'
+import { createKookRequest, invoke, KookApiError } from '../src/adapter.ts'
 
 const contexts: Context[] = []
 const apiBaseUrl = 'https://kook.test/api/v3'

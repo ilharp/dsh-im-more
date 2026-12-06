@@ -1,8 +1,5 @@
-import {
-  PlatformError,
-  type SendContext,
-  type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
+import { PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
+import type { SendContext, Target } from '@deepseek-ai/cordis-plugin-im-core'
 import { describe, expect, it } from 'vitest'
 import type { TelegramPayload } from '../src/modes/shared.ts'
 import type { Message, SendMessagePayload } from '../src/types/index.ts'
@@ -199,7 +196,7 @@ describe('outbound payloads', () => {
           kind: 'media',
           chatId: '5',
           media: [{ kind: 'photo', key: 'k', name: '' }],
-        } as TelegramPayload,
+        },
         handle,
       ),
     ).rejects.toMatchObject({ kind: 'invalid', published: 'no' })
@@ -229,7 +226,7 @@ describe('outbound payloads', () => {
           chatId: '5',
           caption: 'new caption',
           media: [{ kind: 'photo', key: 'new', name: '' }],
-        } as TelegramPayload,
+        },
         handle,
       ),
     ).rejects.toMatchObject({ kind: 'invalid', published: 'no' })
@@ -254,7 +251,7 @@ describe('outbound payloads', () => {
         chatId: '5',
         caption: 'edited caption',
         media: [{ kind: 'photo', key: 'unknown', name: '' }],
-      } as TelegramPayload,
+      },
       handle,
     )
     expect(captions).toEqual(['edited caption'])
@@ -281,7 +278,7 @@ describe('outbound payloads', () => {
         kind: 'text',
         chatId: '5',
         text: 'edited',
-      } as TelegramPayload,
+      },
       handle,
     )
     await bot.deletePart(part, handle)

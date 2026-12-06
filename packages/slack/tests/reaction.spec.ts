@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { classifySlackError, SlackApiError } from '../src/index.ts'
+import { classifySlackError, SlackApiError } from '../src/adapter.ts'
 import { bodyOf, hookApi, jsonAnswer, mountSlack } from './mount.ts'
 
 const message = {

@@ -1,6 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
-import { LineApiError } from '../src/index.ts'
+import { LineApiError } from '../src/adapter.ts'
 import {
   answering,
   GROUP_ID,

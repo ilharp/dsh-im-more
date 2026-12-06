@@ -5,7 +5,7 @@ import type {
   InboundMessage,
 } from '@deepseek-ai/cordis-plugin-im-core'
 import { afterEach, describe, expect, it } from 'vitest'
-import { decodeMessage, decodeTokens, splitQuote } from '../src/index.ts'
+import { decodeMessage, decodeTokens, splitQuote } from '../src/adapter.ts'
 import {
   answering,
   hookApi,

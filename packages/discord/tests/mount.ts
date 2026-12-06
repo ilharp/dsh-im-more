@@ -1,7 +1,8 @@
 import { Context } from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
 import { Satori } from '@deepseek-ai/cordis-plugin-im-core'
-import { Config, DiscordBot, type DiscordConfig } from '../src/index.ts'
+import { Config, DiscordBot } from '../src/adapter.ts'
+import type { DiscordConfig } from '../src/adapter.ts'
 
 /** Mount one adapter on a fresh context without a transport (no network). */
 export async function mountDiscord(overrides: Partial<DiscordConfig> = {}) {

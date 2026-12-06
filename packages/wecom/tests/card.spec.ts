@@ -1,8 +1,8 @@
 import { INTERACTION_DROPPED } from '@deepseek-ai/cordis-plugin-im-core'
 import { h } from '@deepseek-ai/satori-element'
 import { describe, expect, it } from 'vitest'
-import { CARD_TITLE_FALLBACK, checkDraft } from '../src/index.ts'
-import type { WecomDraft, WecomPayload } from '../src/index.ts'
+import { CARD_TITLE_FALLBACK, checkDraft } from '../src/adapter.ts'
+import type { WecomDraft, WecomPayload } from '../src/adapter.ts'
 import { bodiesOf, payloadsOf, renderMarkdown } from './mount.ts'
 
 /** The card payload of one render. */

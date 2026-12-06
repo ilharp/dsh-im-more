@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { Config } from '../src/index.ts'
-import type { ZulipConfig } from '../src/index.ts'
+import { Config } from '../src/adapter.ts'
+import type { ZulipConfig } from '../src/adapter.ts'
 
 /** A complete configuration. */
 function config(overrides: Partial<ZulipConfig> = {}): ZulipConfig {

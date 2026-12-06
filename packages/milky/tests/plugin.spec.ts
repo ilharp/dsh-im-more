@@ -1,13 +1,10 @@
 import { Context } from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
-import {
-  Satori,
-  Status,
-  type WebSocket,
-} from '@deepseek-ai/cordis-plugin-im-core'
+import { Satori, Status } from '@deepseek-ai/cordis-plugin-im-core'
+import type { WebSocket } from '@deepseek-ai/cordis-plugin-im-core'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { MilkyConfigError, MilkyIdentityError } from '../src/errors.ts'
-import { Config, MilkyBot } from '../src/index.ts'
+import { Config, MilkyBot } from '../src/adapter.ts'
 import {
   identityAnswer,
   mountPlugin,
@@ -15,8 +12,8 @@ import {
   Socket,
   waitFor,
   waitForSocket,
-  type ApiAnswer,
 } from './fixtures.ts'
+import type { ApiAnswer } from './fixtures.ts'
 
 const contexts: Context[] = []
 

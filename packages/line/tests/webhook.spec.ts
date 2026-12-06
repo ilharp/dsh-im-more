@@ -3,7 +3,7 @@ import type { Session } from '@deepseek-ai/cordis-plugin-im-core'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { Readable } from 'node:stream'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { LineMediaRoute, LineWebhook } from '../src/index.ts'
+import { LineMediaRoute, LineWebhook } from '../src/adapter.ts'
 import type { SetWebhookEndpointRequest } from '../src/types/index.ts'
 import type { FakeWebServer } from './mount.ts'
 import {

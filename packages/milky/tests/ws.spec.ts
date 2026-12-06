@@ -1,5 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
-import { Status, type Session } from '@deepseek-ai/cordis-plugin-im-core'
+import { Status } from '@deepseek-ai/cordis-plugin-im-core'
+import type { Session } from '@deepseek-ai/cordis-plugin-im-core'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { MilkyIdentityError } from '../src/errors.ts'
 import {
@@ -12,8 +13,8 @@ import {
   seg,
   waitFor,
   waitForSocket,
-  type ApiAnswer,
 } from './fixtures.ts'
+import type { ApiAnswer } from './fixtures.ts'
 
 const contexts: Context[] = []
 

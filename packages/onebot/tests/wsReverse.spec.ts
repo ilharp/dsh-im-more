@@ -1,9 +1,8 @@
 import { Status } from '@deepseek-ai/cordis-plugin-im-core'
 import { describe, expect, it, vi } from 'vitest'
 import type { WebSocket as ServerSocket } from 'ws'
-import { OneBotWsServer } from '../src/transport/ws-reverse.ts'
+import { OneBotWsServer } from '../src/transport/wsReverse.ts'
 import {
-  type FakeUpgradeRoute,
   FakeServerSocket,
   FakeSocket,
   FakeWebServer,
@@ -11,6 +10,7 @@ import {
   mountOneBot,
   until,
 } from './mount.ts'
+import type { FakeUpgradeRoute } from './mount.ts'
 
 /** A transport mounted against a fake web server. */
 async function mountReverse(

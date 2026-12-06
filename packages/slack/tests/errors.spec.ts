@@ -4,7 +4,7 @@ import {
   classifyCode,
   classifySlackError,
   SlackApiError,
-} from '../src/index.ts'
+} from '../src/adapter.ts'
 
 /** The classification of one `ok: false` code. */
 function codeVerdict(code: string): [string, string] {

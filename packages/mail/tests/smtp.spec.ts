@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Config, SMTP } from '../src/index.ts'
-import type { MailConfig } from '../src/index.ts'
-import { lastTransporter, resetTransporter } from './nodemailer-mock.ts'
+import { Config, SMTP } from '../src/adapter.ts'
+import type { MailConfig } from '../src/adapter.ts'
+import { lastTransporter, resetTransporter } from './nodemailerMock.ts'
 import { BASE_CONFIG } from './mount.ts'
 
 vi.mock('nodemailer', async () => ({
-  createTransport: (await import('./nodemailer-mock.ts')).createTransport,
+  createTransport: (await import('./nodemailerMock.ts')).createTransport,
 }))
 
 afterEach(() => {

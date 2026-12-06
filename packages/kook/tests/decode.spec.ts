@@ -1,7 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import type { Element } from '@deepseek-ai/cordis-plugin-im-core'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { decodeEvent, decodeInboundMessage } from '../src/index.ts'
+import { decodeEvent, decodeInboundMessage } from '../src/adapter.ts'
 import {
   author,
   messageEvent,

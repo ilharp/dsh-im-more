@@ -1,7 +1,7 @@
 import { h, ResourceRef } from '@deepseek-ai/cordis-plugin-im-core'
 import type { PrepareContext, Target } from '@deepseek-ai/cordis-plugin-im-core'
 import { describe, expect, it } from 'vitest'
-import { classifySlackError, SlackApiError } from '../src/index.ts'
+import { classifySlackError, SlackApiError } from '../src/adapter.ts'
 import { answering, bodyOf, hookApi, jsonAnswer, mountSlack } from './mount.ts'
 import type { ApiAnswer } from './mount.ts'
 

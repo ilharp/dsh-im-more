@@ -1,7 +1,8 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
 import { encodeEmoji } from '../src/decode.ts'
-import { mountOnline, type Call, type Mounted } from './fixtures.ts'
+import { mountOnline } from './fixtures.ts'
+import type { Call, Mounted } from './fixtures.ts'
 
 const contexts: Context[] = []
 

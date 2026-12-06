@@ -1,7 +1,9 @@
 import type { Context } from '@deepseek-ai/cordis'
-import { h, type Target } from '@deepseek-ai/cordis-plugin-im-core'
+import { h } from '@deepseek-ai/cordis-plugin-im-core'
+import type { Target } from '@deepseek-ai/cordis-plugin-im-core'
 import { afterEach, describe, expect, it } from 'vitest'
-import { mountOnline, waitFor, type Call, type Mounted } from './fixtures.ts'
+import { mountOnline, waitFor } from './fixtures.ts'
+import type { Call, Mounted } from './fixtures.ts'
 
 const contexts: Context[] = []
 

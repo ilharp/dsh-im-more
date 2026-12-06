@@ -1,10 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
-import {
-  h,
-  ResourceRef,
-  type Fragment,
-  type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
+import { h, ResourceRef } from '@deepseek-ai/cordis-plugin-im-core'
+import type { Fragment, Target } from '@deepseek-ai/cordis-plugin-im-core'
 import { renderContent } from '@deepseek-ai/cordis-plugin-im-core/testing'
 import { afterEach, describe, expect, it } from 'vitest'
 import type { MilkyDraft } from '../src/modes/text.ts'

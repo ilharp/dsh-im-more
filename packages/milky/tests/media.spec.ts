@@ -1,9 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
-import {
-  ResourceRef,
-  type PrepareContext,
-  type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
+import { ResourceRef } from '@deepseek-ai/cordis-plugin-im-core'
+import type { PrepareContext, Target } from '@deepseek-ai/cordis-plugin-im-core'
 import { afterEach, describe, expect, it } from 'vitest'
 import { mountMilky } from './mount.ts'
 

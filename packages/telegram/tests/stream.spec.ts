@@ -20,8 +20,9 @@ describe('stream cancellation', () => {
       calls.push(url.pathname.split('/').pop() ?? '')
       return new Promise<Response>((_resolve, reject) => {
         const signal = init.signal
-        const cancelled = () =>
+        const cancelled = () => {
           reject(signal?.reason ?? new Error('request was cancelled'))
+        }
         if (signal?.aborted === true) {
           cancelled()
           return

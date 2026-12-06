@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Internal, TimeoutError } from '../src/index.ts'
+import { Internal, TimeoutError } from '../src/adapter.ts'
 import { mountOneBot, recordActions } from './mount.ts'
 
 describe('migrated action surface', () => {

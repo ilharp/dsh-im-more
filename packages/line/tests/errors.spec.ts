@@ -1,7 +1,7 @@
 import { PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
 import { describe, expect, it } from 'vitest'
-import { classifyLineError, LineApiError } from '../src/index.ts'
-import type { LineApiErrorInit } from '../src/index.ts'
+import { classifyLineError, LineApiError } from '../src/adapter.ts'
+import type { LineApiErrorInit } from '../src/adapter.ts'
 
 /** One failed call of a given status. */
 function refused(status: number, extra: Partial<LineApiErrorInit> = {}) {

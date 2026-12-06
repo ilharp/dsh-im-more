@@ -1,6 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
-import { WecomApiError } from '../src/index.ts'
+import { WecomApiError } from '../src/adapter.ts'
 import {
   answering,
   callsTo,

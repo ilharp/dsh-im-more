@@ -1,7 +1,8 @@
 import { Context } from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
 import { Satori } from '@deepseek-ai/cordis-plugin-im-core'
-import { Config, MilkyBot, type MilkyConfig } from '../src/index.ts'
+import { Config, MilkyBot } from '../src/adapter.ts'
+import type { MilkyConfig } from '../src/adapter.ts'
 
 /** Mount one adapter on a fresh context without a transport (no network). */
 export async function mountMilky(overrides: Partial<MilkyConfig> = {}) {

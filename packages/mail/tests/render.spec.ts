@@ -3,7 +3,7 @@ import type { RenderReport } from '@deepseek-ai/cordis-plugin-im-core'
 import { h } from '@deepseek-ai/satori-element'
 import type { Fragment } from '@deepseek-ai/satori-element'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { MailPayload } from '../src/index.ts'
+import type { MailPayload } from '../src/adapter.ts'
 import { mountMail, renderWith } from './mount.ts'
 
 const contexts: Context[] = []

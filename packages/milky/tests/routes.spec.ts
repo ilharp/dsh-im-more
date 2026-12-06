@@ -1,12 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  identityAnswer,
-  mountPlugin,
-  ok,
-  type ApiAnswer,
-  type ApiCall,
-} from './fixtures.ts'
+import { identityAnswer, mountPlugin, ok } from './fixtures.ts'
+import type { ApiAnswer, ApiCall } from './fixtures.ts'
 
 const contexts: Context[] = []
 

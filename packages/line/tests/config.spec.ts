@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { Config, configError, publicBase, routePath } from '../src/index.ts'
-import type { LineConfig } from '../src/index.ts'
+import { Config, configError, publicBase, routePath } from '../src/adapter.ts'
+import type { LineConfig } from '../src/adapter.ts'
 
 /** A complete configuration. */
 function config(overrides: Partial<LineConfig> = {}): LineConfig {

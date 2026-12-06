@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Internal, Slack } from '../src/index.ts'
+import { Internal, Slack } from '../src/adapter.ts'
 import { bodyOf, hookApi, jsonAnswer, mountSlack } from './mount.ts'
 
 /** A mounted bot whose migrated client is exercised directly. */

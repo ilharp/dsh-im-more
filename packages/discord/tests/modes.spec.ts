@@ -1,5 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
-import { h, type Target } from '@deepseek-ai/cordis-plugin-im-core'
+import { h } from '@deepseek-ai/cordis-plugin-im-core'
+import type { Target } from '@deepseek-ai/cordis-plugin-im-core'
 import { afterEach, describe, expect, it } from 'vitest'
 import { mountDiscord } from './mount.ts'
 

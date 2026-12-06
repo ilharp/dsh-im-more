@@ -1,6 +1,6 @@
 import { Status } from '@deepseek-ai/cordis-plugin-im-core'
 import { describe, expect, it, vi } from 'vitest'
-import { SlackFatalError, SlackSocketMode } from '../src/index.ts'
+import { SlackFatalError, SlackSocketMode } from '../src/adapter.ts'
 import {
   answering,
   eventsApi,
@@ -58,7 +58,7 @@ describe('connection lifecycle', () => {
     expect(sockets[0]!.closed).toBeUndefined()
     await transport.stop()
     await ctx.fiber.dispose()
-    void bot
+    bot
   })
 
   it('asks for a fresh URL before every dial', async () => {

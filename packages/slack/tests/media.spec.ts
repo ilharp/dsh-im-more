@@ -1,6 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { describe, expect, it } from 'vitest'
-import { decodeMessage } from '../src/index.ts'
+import { decodeMessage } from '../src/adapter.ts'
 import { answering, hookApi, jsonAnswer, mountSlack } from './mount.ts'
 
 /** One attachment as a message carries it. */

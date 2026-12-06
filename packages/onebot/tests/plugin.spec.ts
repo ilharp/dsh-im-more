@@ -2,7 +2,8 @@ import { Context } from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
 import { Satori, Status } from '@deepseek-ai/cordis-plugin-im-core'
 import { describe, expect, it, vi } from 'vitest'
-import { OneBotBot, type OneBotConfig } from '../src/index.ts'
+import { OneBotBot } from '../src/adapter.ts'
+import type { OneBotConfig } from '../src/adapter.ts'
 import { answerLogin, FakeWebServer, hookWebSocket, until } from './mount.ts'
 
 /** A raw config as a profile row writes it. */

@@ -10,8 +10,8 @@ import { renderContent } from '@deepseek-ai/cordis-plugin-im-core/testing'
 import type { RenderedContent } from '@deepseek-ai/cordis-plugin-im-core/testing'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { Readable } from 'node:stream'
-import { Config, LineBot } from '../src/index.ts'
-import type { LineConfig } from '../src/index.ts'
+import { Config, LineBot } from '../src/adapter.ts'
+import type { LineConfig } from '../src/adapter.ts'
 import { signatureOf } from '../src/signature.ts'
 import type {
   AudioEventMessage,

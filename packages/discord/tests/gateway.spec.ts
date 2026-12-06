@@ -1,5 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
-import { Status, type Session } from '@deepseek-ai/cordis-plugin-im-core'
+import { Status } from '@deepseek-ai/cordis-plugin-im-core'
+import type { Session } from '@deepseek-ai/cordis-plugin-im-core'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   fixRandom,
@@ -11,8 +12,8 @@ import {
   SELF,
   waitFor,
   waitForSocket,
-  type Mounted,
 } from './fixtures.ts'
+import type { Mounted } from './fixtures.ts'
 
 const contexts: Context[] = []
 

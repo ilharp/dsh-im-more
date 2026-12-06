@@ -12,8 +12,8 @@ import { createCipheriv } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { Readable } from 'node:stream'
 import { pinTaskIdSalt } from '../src/modes/shared.ts'
-import { Config, signatureOf, WecomBot, WecomWebhook } from '../src/index.ts'
-import type { WecomConfig, WecomPayload } from '../src/index.ts'
+import { Config, signatureOf, WecomBot, WecomWebhook } from '../src/adapter.ts'
+import type { WecomConfig, WecomPayload } from '../src/adapter.ts'
 
 // Every payload a test serializes carries a deterministic `task_id` (`dsh-test-<n>`): the production segment is seeded
 // from process entropy, which would make a golden and any payload equality depend on that random value.

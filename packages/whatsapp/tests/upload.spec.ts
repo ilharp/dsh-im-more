@@ -5,7 +5,7 @@ import {
 } from '@deepseek-ai/cordis-plugin-im-core'
 import type { PrepareContext } from '@deepseek-ai/cordis-plugin-im-core'
 import { afterEach, describe, expect, it } from 'vitest'
-import { WhatsappApiError } from '../src/index.ts'
+import { WhatsappApiError } from '../src/adapter.ts'
 import { mountWhatsapp, TARGET } from './mount.ts'
 
 const contexts: Context[] = []

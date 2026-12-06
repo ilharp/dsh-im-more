@@ -2,8 +2,8 @@ import { Context } from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
 import { Satori, Status } from '@deepseek-ai/cordis-plugin-im-core'
 import { describe, expect, it, vi } from 'vitest'
-import { Config, KookBot, KookIdentityError } from '../src/index.ts'
-import type { KookConfig } from '../src/index.ts'
+import { Config, KookBot, KookIdentityError } from '../src/adapter.ts'
+import type { KookConfig } from '../src/adapter.ts'
 import {
   answering,
   envelope,

@@ -129,7 +129,7 @@ describe('a refused recall', () => {
           ),
       }),
     )
-    const { deletePart } = await import('../src/index.ts')
+    const { deletePart } = await import('../src/adapter.ts')
     const failure = await deletePart(
       { internal: bot.internal, config: bot.config },
       part,

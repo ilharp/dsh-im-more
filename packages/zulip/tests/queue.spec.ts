@@ -1,7 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { Status } from '@deepseek-ai/cordis-plugin-im-core'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { ZulipBot, ZulipConfig, ZulipEvent } from '../src/index.ts'
+import type { ZulipBot, ZulipConfig, ZulipEvent } from '../src/adapter.ts'
 import {
   hookApi,
   jsonAnswer,

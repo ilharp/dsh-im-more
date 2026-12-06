@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { Config, configError, KookBot, routePath } from '../src/index.ts'
-import type { KookConfig } from '../src/index.ts'
+import { Config, configError, KookBot, routePath } from '../src/adapter.ts'
+import type { KookConfig } from '../src/adapter.ts'
 import { mountKook } from './mount.ts'
 
 describe('KOOK adapter config', () => {

@@ -7,7 +7,7 @@ import {
   createKookRequest,
   invoke,
   KookApiError,
-} from '../src/index.ts'
+} from '../src/adapter.ts'
 
 const contexts: Context[] = []
 

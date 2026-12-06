@@ -5,14 +5,13 @@
 
 import { Context } from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
-import {
-  Satori,
-  Status,
-  type WebSocket,
-} from '@deepseek-ai/cordis-plugin-im-core'
+import { Satori, Status } from '@deepseek-ai/cordis-plugin-im-core'
+import type { WebSocket } from '@deepseek-ai/cordis-plugin-im-core'
 import { vi } from 'vitest'
-import { Config, DiscordBot, type DiscordConfig } from '../src/index.ts'
-import { createDiscordRequest, type DiscordRequest } from '../src/request.ts'
+import { Config, DiscordBot } from '../src/adapter.ts'
+import type { DiscordConfig } from '../src/adapter.ts'
+import { createDiscordRequest } from '../src/request.ts'
+import type { DiscordRequest } from '../src/request.ts'
 import type { Interaction, Message, User } from '../src/types/index.ts'
 
 /**
@@ -310,9 +309,7 @@ export async function mountPlugin(
     ...options.config,
   } as DiscordConfig)
   await ctx.plugin(DiscordBot, config)
-  const bot = ctx.bots.find(
-    (candidate) => candidate instanceof DiscordBot,
-  ) as DiscordBot
+  const bot = ctx.bots.find((candidate) => candidate instanceof DiscordBot)!
   return { ctx, bot, config, sockets, calls }
 }
 

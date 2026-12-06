@@ -2,7 +2,7 @@ import { h } from '@deepseek-ai/cordis-plugin-im-core'
 import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { OneBotBot } from '../src/index.ts'
+import { OneBotBot } from '../src/adapter.ts'
 import { mountOneBot, recordActions } from './mount.ts'
 
 /** A group target. */

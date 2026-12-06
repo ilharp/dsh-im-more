@@ -1,6 +1,6 @@
 import type { MessageHandle } from '@deepseek-ai/cordis-plugin-im-core'
 import { describe, expect, it, vi } from 'vitest'
-import { classifySlackError, SlackApiError } from '../src/index.ts'
+import { classifySlackError, SlackApiError } from '../src/adapter.ts'
 import { bodyOf, hookApi, jsonAnswer, mountSlack } from './mount.ts'
 
 describe('message deletion', () => {

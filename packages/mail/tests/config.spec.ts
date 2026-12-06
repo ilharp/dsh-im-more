@@ -1,7 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Config } from '../src/index.ts'
-import type { MailConfig } from '../src/index.ts'
+import { Config } from '../src/adapter.ts'
+import type { MailConfig } from '../src/adapter.ts'
 import { BASE_CONFIG, mountMail } from './mount.ts'
 
 const contexts: Context[] = []

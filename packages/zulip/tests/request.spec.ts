@@ -5,7 +5,7 @@ import {
   retryAfterOf,
   uploadBytes,
   ZulipApiError,
-} from '../src/index.ts'
+} from '../src/adapter.ts'
 import { answering, hookApi, jsonAnswer, mountZulip } from './mount.ts'
 
 const contexts: Context[] = []

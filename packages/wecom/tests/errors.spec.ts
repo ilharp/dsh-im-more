@@ -1,6 +1,6 @@
 import { PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
 import { describe, expect, it } from 'vitest'
-import { classifyWecomError, WecomApiError } from '../src/index.ts'
+import { classifyWecomError, WecomApiError } from '../src/adapter.ts'
 
 /** Classify one failed call. */
 function classify(init: ConstructorParameters<typeof WecomApiError>[1]) {

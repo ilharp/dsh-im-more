@@ -4,8 +4,8 @@ import {
   CALLBACK_TOPIC,
   CLIENT_USER_AGENT,
   DingtalkStream,
-} from '../src/index.ts'
-import type { DingtalkAck } from '../src/index.ts'
+} from '../src/adapter.ts'
+import type { DingtalkAck } from '../src/adapter.ts'
 import {
   answering,
   callbackFrame,

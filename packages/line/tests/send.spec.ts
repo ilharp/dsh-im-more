@@ -2,7 +2,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import type { SendContext, Target } from '@deepseek-ai/cordis-plugin-im-core'
 import { h } from '@deepseek-ai/satori-element'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { LinePayload } from '../src/index.ts'
+import type { LinePayload } from '../src/adapter.ts'
 import type { PushMessageRequest } from '../src/types/index.ts'
 import { mountLine, TARGET } from './mount.ts'
 

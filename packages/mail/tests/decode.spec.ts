@@ -6,7 +6,7 @@ import { simpleParser } from 'mailparser'
 import { afterEach, describe, expect, it } from 'vitest'
 import { decodeMessage } from '../src/decode.ts'
 import type { MailReferrer } from '../src/decode.ts'
-import type { MailBot } from '../src/index.ts'
+import type { MailBot } from '../src/adapter.ts'
 import * as fixtures from './fixtures.ts'
 import { mountMail } from './mount.ts'
 

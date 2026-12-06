@@ -1,7 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { describe, expect, it } from 'vitest'
-import { decodeMessage } from '../src/index.ts'
-import type { DingtalkBot } from '../src/index.ts'
+import { decodeMessage } from '../src/adapter.ts'
+import type { DingtalkBot } from '../src/adapter.ts'
 import {
   answering,
   groupBody,

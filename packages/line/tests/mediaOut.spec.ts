@@ -1,7 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { h } from '@deepseek-ai/satori-element'
 import { afterEach, describe, expect, it } from 'vitest'
-import { LineMediaRoute, MediaStaging } from '../src/index.ts'
+import { LineMediaRoute, MediaStaging } from '../src/adapter.ts'
 import type { PushMessageRequest } from '../src/types/index.ts'
 import type { FakeWebServer } from './mount.ts'
 import { mountLine, PUBLIC_URL, TARGET } from './mount.ts'

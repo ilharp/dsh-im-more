@@ -1,6 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { decodeMessage } from '../src/index.ts'
+import { decodeMessage } from '../src/adapter.ts'
 import { messageFields, mountWecom } from './mount.ts'
 
 const contexts: Context[] = []

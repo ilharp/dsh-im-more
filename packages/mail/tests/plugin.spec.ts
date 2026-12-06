@@ -1,17 +1,17 @@
 import { Context } from '@deepseek-ai/cordis'
 import { Satori, Status } from '@deepseek-ai/cordis-plugin-im-core'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Config, MailBot } from '../src/index.ts'
-import type { MailConfig } from '../src/index.ts'
-import { FakeImap } from './fake-imap.ts'
+import { Config, MailBot } from '../src/adapter.ts'
+import type { MailConfig } from '../src/adapter.ts'
+import { FakeImap } from './fakeImap.ts'
 import { BASE_CONFIG, mountMail } from './mount.ts'
-import { resetTransporter, setVerifyFailure } from './nodemailer-mock.ts'
+import { resetTransporter, setVerifyFailure } from './nodemailerMock.ts'
 
 vi.mock('node-imap', async () => ({
-  default: (await import('./fake-imap.ts')).FakeImap,
+  default: (await import('./fakeImap.ts')).FakeImap,
 }))
 vi.mock('nodemailer', async () => ({
-  createTransport: (await import('./nodemailer-mock.ts')).createTransport,
+  createTransport: (await import('./nodemailerMock.ts')).createTransport,
 }))
 
 const contexts: Context[] = []

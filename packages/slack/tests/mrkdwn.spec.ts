@@ -1,7 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { describe, expect, it } from 'vitest'
-import { escape, parseMrkdwn, unescape } from '../src/index.ts'
-import type { SlackRun } from '../src/index.ts'
+import { escape, parseMrkdwn, unescape } from '../src/adapter.ts'
+import type { SlackRun } from '../src/adapter.ts'
 import {
   assembleDraft,
   renderRuns,

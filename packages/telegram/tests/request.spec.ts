@@ -2,11 +2,8 @@ import { Context } from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
 import { afterEach, describe, expect, it } from 'vitest'
 import { classifyTelegramError, TelegramApiError } from '../src/errors.ts'
-import {
-  createTelegramRequest,
-  invoke,
-  type TelegramRequest,
-} from '../src/request.ts'
+import { createTelegramRequest, invoke } from '../src/request.ts'
+import type { TelegramRequest } from '../src/request.ts'
 
 /** One request the fake transport answered. */
 interface Call {

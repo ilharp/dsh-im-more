@@ -6,7 +6,7 @@ import {
   isAuthRefusal,
   isCredentialRefusal,
   verdictOfCode,
-} from '../src/index.ts'
+} from '../src/adapter.ts'
 
 /** The classification of one platform code. */
 function codeVerdict(code: string): [string, string] {

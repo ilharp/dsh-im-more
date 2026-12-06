@@ -3,8 +3,8 @@ import { PartialSendError } from '@deepseek-ai/cordis-plugin-im-core'
 import type { SendContext } from '@deepseek-ai/cordis-plugin-im-core'
 import { h } from '@deepseek-ai/satori-element'
 import { afterEach, describe, expect, it } from 'vitest'
-import { WhatsappApiError } from '../src/index.ts'
-import type { SendMessage } from '../src/index.ts'
+import { WhatsappApiError } from '../src/adapter.ts'
+import type { SendMessage } from '../src/adapter.ts'
 import { mountWhatsapp, TARGET, WA_ID } from './mount.ts'
 
 const contexts: Context[] = []

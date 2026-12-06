@@ -1,7 +1,7 @@
 import { h } from '@deepseek-ai/cordis-plugin-im-core'
 import type { Fragment } from '@deepseek-ai/cordis-plugin-im-core'
 import { describe, expect, it } from 'vitest'
-import { escape, titleOf, unescape, ZERO_WIDTH } from '../src/index.ts'
+import { escape, titleOf, unescape, ZERO_WIDTH } from '../src/adapter.ts'
 import { msgParamsOf, renderMarkdown } from './mount.ts'
 
 /** The single text body of a rendered tree. */

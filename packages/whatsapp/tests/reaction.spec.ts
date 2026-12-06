@@ -1,7 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { MessageRef } from '@deepseek-ai/cordis-plugin-im-core'
-import { WhatsappApiError } from '../src/index.ts'
+import { WhatsappApiError } from '../src/adapter.ts'
 import {
   bodyOf,
   hookApi,

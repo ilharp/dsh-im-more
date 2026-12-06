@@ -1,6 +1,6 @@
 import { h } from '@deepseek-ai/satori-element'
 import { describe, expect, it } from 'vitest'
-import { splitText, WHATSAPP_LIMITS } from '../src/index.ts'
+import { splitText, WHATSAPP_LIMITS } from '../src/adapter.ts'
 import { mountWhatsapp, payloadsOf, renderText } from './mount.ts'
 
 describe('text splitting', () => {

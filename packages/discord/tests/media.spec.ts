@@ -3,16 +3,11 @@ import {
   h,
   MemoryResourceCache,
   ResourceRef,
-  type Target,
 } from '@deepseek-ai/cordis-plugin-im-core'
+import type { Target } from '@deepseek-ai/cordis-plugin-im-core'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  json,
-  message,
-  mountOnline,
-  type Call,
-  type Mounted,
-} from './fixtures.ts'
+import { json, message, mountOnline } from './fixtures.ts'
+import type { Call, Mounted } from './fixtures.ts'
 
 const contexts: Context[] = []
 

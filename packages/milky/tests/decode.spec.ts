@@ -117,7 +117,7 @@ describe('inbound quotes', () => {
     )
     expect(message.quote?.id).toBe('g:123456:7000')
     expect(message.quote?.sender).toEqual({ id: '50005', name: 'Carol' })
-    expect(toText(message.quote!.content!)).toBe('quoted text')
+    expect(toText(message.quote!.content)).toBe('quoted text')
     expect(toText(message.content)).toBe('answer')
   })
 
@@ -215,7 +215,7 @@ describe('inbound media', () => {
     expect(message.content.children[1]!.attrs).toEqual({
       src: 'https://cdn.example/face.png',
     })
-    expect(toText(message.content.children[2]!)).toBe('[表情]')
+    expect(toText(message.content.children[2])).toBe('[表情]')
   })
 })
 

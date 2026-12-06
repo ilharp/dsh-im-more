@@ -1,7 +1,7 @@
 import { h, ResourceRef } from '@deepseek-ai/cordis-plugin-im-core'
 import type { PrepareContext, Target } from '@deepseek-ai/cordis-plugin-im-core'
 import { describe, expect, it } from 'vitest'
-import { mediaTypeOf, uploadMedia } from '../src/index.ts'
+import { mediaTypeOf, uploadMedia } from '../src/adapter.ts'
 import {
   answering,
   hookApi,

@@ -2,8 +2,8 @@ import type { Context } from '@deepseek-ai/cordis'
 import { describe, expect, it } from 'vitest'
 import { Config } from '../src/config.ts'
 import { MilkyConfigError } from '../src/errors.ts'
-import type { MilkyConfig } from '../src/index.ts'
-import { MilkyBot } from '../src/index.ts'
+import type { MilkyConfig } from '../src/adapter.ts'
+import { MilkyBot } from '../src/adapter.ts'
 import {
   createMilkyRequest,
   eventUrl,

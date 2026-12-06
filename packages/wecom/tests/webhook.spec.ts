@@ -2,8 +2,8 @@ import type { Context } from '@deepseek-ai/cordis'
 import { Status } from '@deepseek-ai/cordis-plugin-im-core'
 import { toText } from '@deepseek-ai/satori-element'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { WecomBot } from '../src/index.ts'
-import { configError } from '../src/index.ts'
+import type { WecomBot } from '../src/adapter.ts'
+import { configError } from '../src/adapter.ts'
 import {
   AES_KEY,
   AGENT_ID,

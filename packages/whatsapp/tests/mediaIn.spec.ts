@@ -1,6 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
-import { decodeChange, serveMedia } from '../src/index.ts'
+import { decodeChange, serveMedia } from '../src/adapter.ts'
 import {
   changeOf,
   hookApi,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { AccessTokenCache, endpointOf, invoke } from '../src/index.ts'
-import type { Config as DingtalkConfig } from '../src/index.ts'
+import { AccessTokenCache, endpointOf, invoke } from '../src/adapter.ts'
+import type { Config as DingtalkConfig } from '../src/adapter.ts'
 import {
   answering,
   bodyOf,

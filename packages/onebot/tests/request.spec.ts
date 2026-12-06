@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ActionRequests, type ActionFrame } from '../src/request.ts'
+import { ActionRequests } from '../src/request.ts'
+import type { ActionFrame } from '../src/request.ts'
 import { TimeoutError } from '../src/types.ts'
 
 /** A request table whose frames are recorded instead of sent. */

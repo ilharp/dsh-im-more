@@ -8,8 +8,8 @@ import {
   fakeRequest,
   fakeResponse,
   mountOneBot,
-  type FakeRoute,
 } from './mount.ts'
+import type { FakeRoute } from './mount.ts'
 
 /** One event report body. */
 const report = {

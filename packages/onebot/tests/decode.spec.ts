@@ -1,4 +1,5 @@
-import { type Element, toText } from '@deepseek-ai/cordis-plugin-im-core'
+import { toText } from '@deepseek-ai/cordis-plugin-im-core'
+import type { Element } from '@deepseek-ai/cordis-plugin-im-core'
 import { describe, expect, it } from 'vitest'
 import { decodeMessage, decodePayload } from '../src/decode.ts'
 import type { Payload } from '../src/types.ts'

@@ -2,8 +2,8 @@ import { Context } from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
 import { Satori } from '@deepseek-ai/cordis-plugin-im-core'
 import type { Session } from '@deepseek-ai/cordis-plugin-im-core'
-import { Config, ZulipBot } from '../src/index.ts'
-import type { ZulipConfig, ZulipEvent } from '../src/index.ts'
+import { Config, ZulipBot } from '../src/adapter.ts'
+import type { ZulipConfig, ZulipEvent } from '../src/adapter.ts'
 import type { MessagesEvent } from '../src/types/api.ts'
 
 /** The target every render test publishes into: a stream chat with a topic. */

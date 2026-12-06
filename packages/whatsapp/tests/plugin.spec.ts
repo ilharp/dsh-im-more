@@ -2,8 +2,8 @@ import { Context } from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
 import { Satori, Status } from '@deepseek-ai/cordis-plugin-im-core'
 import { describe, expect, it, vi } from 'vitest'
-import { Config, WhatsappBot } from '../src/index.ts'
-import type { WhatsappConfig } from '../src/index.ts'
+import { Config, WhatsappBot } from '../src/adapter.ts'
+import type { WhatsappConfig } from '../src/adapter.ts'
 import { FakeWebServer, PHONE_NUMBER_ID, whatsappConfig } from './mount.ts'
 
 /** One recorded platform call. */

@@ -1,10 +1,9 @@
 import type { Context } from '@deepseek-ai/cordis'
-import {
-  h,
-  PlatformError,
-  type MessageHandle,
-  type SentPart,
-  type Target,
+import { h, PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
+import type {
+  MessageHandle,
+  SentPart,
+  Target,
 } from '@deepseek-ai/cordis-plugin-im-core'
 import { afterEach, describe, expect, it } from 'vitest'
 import { mountMilky } from './mount.ts'

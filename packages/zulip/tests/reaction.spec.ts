@@ -5,8 +5,8 @@ import {
   createReaction,
   decodeEvent,
   deleteReaction,
-} from '../src/index.ts'
-import type { ZulipEvent } from '../src/index.ts'
+} from '../src/adapter.ts'
+import type { ZulipEvent } from '../src/adapter.ts'
 import { answering, formOf, hookApi, jsonAnswer, mountZulip } from './mount.ts'
 
 const contexts: Context[] = []

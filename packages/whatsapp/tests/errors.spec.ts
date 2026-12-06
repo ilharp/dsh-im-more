@@ -1,6 +1,6 @@
 import { PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
 import { describe, expect, it } from 'vitest'
-import { classifyWhatsappError, WhatsappApiError } from '../src/index.ts'
+import { classifyWhatsappError, WhatsappApiError } from '../src/adapter.ts'
 
 /** One failed call of a given status and Graph code. */
 function refused(

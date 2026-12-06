@@ -1,6 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { KookWebhook } from '../src/index.ts'
+import { KookWebhook } from '../src/adapter.ts'
 import type { FakeWebServer } from './mount.ts'
 import { fakeRequest, fakeResponse, messageEvent, mountKook } from './mount.ts'
 

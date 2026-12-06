@@ -11,7 +11,7 @@ import type {
 } from '@deepseek-ai/cordis-plugin-im-core'
 import { renderContent } from '@deepseek-ai/cordis-plugin-im-core/testing'
 import { afterEach, describe, expect, it } from 'vitest'
-import { classifyZulipError, mediaLabel, uploadMedia } from '../src/index.ts'
+import { classifyZulipError, mediaLabel, uploadMedia } from '../src/adapter.ts'
 import { answering, hookApi, jsonAnswer, mountZulip, TARGET } from './mount.ts'
 import type { ApiCall } from './mount.ts'
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { Config, configError, routePath } from '../src/index.ts'
-import type { DingtalkConfig } from '../src/index.ts'
+import { Config, configError, routePath } from '../src/adapter.ts'
+import type { DingtalkConfig } from '../src/adapter.ts'
 
 /** A complete configuration of the Stream Mode transport. */
 function config(overrides: Partial<DingtalkConfig> = {}): DingtalkConfig {

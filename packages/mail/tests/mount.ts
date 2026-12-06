@@ -3,8 +3,8 @@ import { Satori } from '@deepseek-ai/cordis-plugin-im-core'
 import { renderContent } from '@deepseek-ai/cordis-plugin-im-core/testing'
 import type { RenderedContent } from '@deepseek-ai/cordis-plugin-im-core/testing'
 import type { Fragment } from '@deepseek-ai/satori-element'
-import { Config, MailBot } from '../src/index.ts'
-import type { MailConfig } from '../src/index.ts'
+import { Config, MailBot } from '../src/adapter.ts'
+import type { MailConfig } from '../src/adapter.ts'
 
 /** The smallest valid configuration; schemastery fills the rest. */
 export const BASE_CONFIG = {

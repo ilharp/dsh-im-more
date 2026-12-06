@@ -1,7 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { Status } from '@deepseek-ai/cordis-plugin-im-core'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { WecomApiError, WecomBot } from '../src/index.ts'
+import { WecomApiError, WecomBot } from '../src/adapter.ts'
 import type { FakeWebServer } from './mount.ts'
 import {
   AGENT_ID,

@@ -6,7 +6,7 @@ import {
   isQueueExpired,
   verdictOfCode,
   ZulipApiError,
-} from '../src/index.ts'
+} from '../src/adapter.ts'
 
 /** Classify one call failure as `{ kind, published }`. */
 function verdict(error: unknown): Pick<PlatformError, 'kind' | 'published'> {

@@ -6,7 +6,7 @@ import {
   matchesSign,
   signOf,
   TIMESTAMP_WINDOW_MS,
-} from '../src/index.ts'
+} from '../src/adapter.ts'
 import type { FakeWebServer, FakeRoute } from './mount.ts'
 import {
   answering,
@@ -17,7 +17,7 @@ import {
   hookApi,
   mountDingtalk,
 } from './mount.ts'
-import type { DingtalkConfig } from '../src/index.ts'
+import type { DingtalkConfig } from '../src/adapter.ts'
 
 /** Mount the HTTP transport behind a fake web server. */
 async function mountWebhook(overrides: Partial<DingtalkConfig> = {}) {

@@ -6,7 +6,7 @@ import {
 import type { PrepareContext } from '@deepseek-ai/cordis-plugin-im-core'
 import { h } from '@deepseek-ai/satori-element'
 import { afterEach, describe, expect, it } from 'vitest'
-import { MEDIA_LIFETIME_MS, mediaTypeOf, uploadMedia } from '../src/index.ts'
+import { MEDIA_LIFETIME_MS, mediaTypeOf, uploadMedia } from '../src/adapter.ts'
 import {
   answering,
   bodyOf,

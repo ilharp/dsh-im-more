@@ -1,6 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { renderContent } from '@deepseek-ai/cordis-plugin-im-core/testing'
-import { type Element, type Fragment, h } from '@deepseek-ai/satori-element'
+import { h } from '@deepseek-ai/satori-element'
+import type { Element, Fragment } from '@deepseek-ai/satori-element'
 import { afterEach, describe, expect, it } from 'vitest'
 import { mountTelegram } from './mount.ts'
 

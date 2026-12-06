@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Internal } from '../src/index.ts'
+import { Internal } from '../src/adapter.ts'
 import type { PushMessageRequest, WebhookEvent } from '../src/types/index.ts'
 import { answering, bodyOf, hookApi, jsonAnswer, mountLine } from './mount.ts'
 

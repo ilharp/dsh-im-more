@@ -4,8 +4,8 @@ import { Satori } from '@deepseek-ai/cordis-plugin-im-core'
 import type { Session } from '@deepseek-ai/cordis-plugin-im-core'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { Readable } from 'node:stream'
-import { Config, SlackBot } from '../src/index.ts'
-import type { SlackConfig } from '../src/index.ts'
+import { Config, SlackBot } from '../src/adapter.ts'
+import type { SlackConfig } from '../src/adapter.ts'
 
 /** One recorded route of the fake web server. */
 export interface FakeRoute {

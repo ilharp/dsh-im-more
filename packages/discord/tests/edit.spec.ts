@@ -1,18 +1,10 @@
 import type { Context } from '@deepseek-ai/cordis'
-import {
-  h,
-  type MessageHandle,
-  type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
+import { h } from '@deepseek-ai/cordis-plugin-im-core'
+import type { MessageHandle, Target } from '@deepseek-ai/cordis-plugin-im-core'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createMarkdownMode } from '../src/modes/markdown.ts'
-import {
-  failure,
-  mountOnline,
-  waitFor,
-  type Call,
-  type Mounted,
-} from './fixtures.ts'
+import { failure, mountOnline, waitFor } from './fixtures.ts'
+import type { Call, Mounted } from './fixtures.ts'
 
 const contexts: Context[] = []
 

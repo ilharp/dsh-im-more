@@ -5,12 +5,10 @@
 
 import { Context } from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
-import {
-  Satori,
-  Status,
-  type WebSocket,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import { Config, MilkyBot, type MilkyConfig } from '../src/index.ts'
+import { Satori, Status } from '@deepseek-ai/cordis-plugin-im-core'
+import type { WebSocket } from '@deepseek-ai/cordis-plugin-im-core'
+import { Config, MilkyBot } from '../src/adapter.ts'
+import type { MilkyConfig } from '../src/adapter.ts'
 import type {
   FriendEntity,
   IncomingFriendMessage,
@@ -30,8 +28,7 @@ export interface ApiCall {
 
 /** What the fake endpoint answers for one API call. */
 export type ApiAnswer =
-  | Response
-  | ((call: ApiCall) => Response | Promise<Response>)
+  Response | ((call: ApiCall) => Response | Promise<Response>)
 
 /** A `status: 'ok'` envelope. */
 export function ok(data: unknown = {}): Response {
@@ -381,9 +378,7 @@ export async function mountPlugin(
     ...overrides,
   } as MilkyConfig)
   await ctx.plugin(MilkyBot, config)
-  const bot = ctx.bots.find(
-    (candidate) => candidate instanceof MilkyBot,
-  ) as MilkyBot
+  const bot = ctx.bots.find((candidate) => candidate instanceof MilkyBot)!
   return { ctx, bot, config, sockets, calls }
 }
 

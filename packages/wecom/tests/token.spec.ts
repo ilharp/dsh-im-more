@@ -1,7 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { AccessTokenCache, WecomApiError } from '../src/index.ts'
-import type { WecomPayload } from '../src/index.ts'
+import { AccessTokenCache, WecomApiError } from '../src/adapter.ts'
+import type { WecomPayload } from '../src/adapter.ts'
 import {
   answering,
   callsTo,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { SlackBot } from '../src/index.ts'
+import { SlackBot } from '../src/adapter.ts'
 import {
   answering,
   hookApi,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { decodeCard, decodeInboundMessage } from '../src/index.ts'
+import { decodeCard, decodeInboundMessage } from '../src/adapter.ts'
 import { messageEvent, mountKook } from './mount.ts'
 
 /** One card body holding the given modules. */

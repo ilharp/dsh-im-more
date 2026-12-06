@@ -1,9 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
-import {
-  h,
-  PlatformError,
-  type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
+import { h, PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
+import type { Target } from '@deepseek-ai/cordis-plugin-im-core'
 import { afterEach, describe, expect, it } from 'vitest'
 import { mountMilky } from './mount.ts'
 

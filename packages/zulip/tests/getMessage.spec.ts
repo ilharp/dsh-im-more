@@ -1,7 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { toText } from '@deepseek-ai/cordis-plugin-im-core'
 import { afterEach, describe, expect, it } from 'vitest'
-import { getMessage } from '../src/index.ts'
+import { getMessage } from '../src/adapter.ts'
 import {
   answering,
   hookApi,

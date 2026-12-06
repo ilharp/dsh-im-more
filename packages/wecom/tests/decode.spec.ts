@@ -3,7 +3,7 @@ import type { Session } from '@deepseek-ai/cordis-plugin-im-core'
 import { toText } from '@deepseek-ai/satori-element'
 import type { Element } from '@deepseek-ai/satori-element'
 import { afterEach, describe, expect, it } from 'vitest'
-import { decodeMessage } from '../src/index.ts'
+import { decodeMessage } from '../src/adapter.ts'
 import {
   AGENT_ID,
   CORP_ID,

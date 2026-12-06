@@ -5,7 +5,7 @@ import {
   splitKMarkdown,
   unescapeKMarkdown,
   visibleLength,
-} from '../src/index.ts'
+} from '../src/adapter.ts'
 
 describe('kmarkdown escaping', () => {
   it('escapes the six metacharacters and nothing else', () => {

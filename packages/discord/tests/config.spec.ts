@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { Config, defaultIntents, type DiscordConfig } from '../src/index.ts'
+import { Config, defaultIntents } from '../src/adapter.ts'
+import type { DiscordConfig } from '../src/adapter.ts'
 import { Gateway } from '../src/types/index.ts'
 
 describe('configuration', () => {

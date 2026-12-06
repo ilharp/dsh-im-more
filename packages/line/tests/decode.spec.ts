@@ -1,6 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
-import { decodeEvent } from '../src/index.ts'
+import { decodeEvent } from '../src/adapter.ts'
 import type { EventMessage } from '../src/types/index.ts'
 import {
   audioMessage,

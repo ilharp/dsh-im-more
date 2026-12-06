@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { Config, configError, routePath } from '../src/index.ts'
-import type { SlackConfig } from '../src/index.ts'
+import { Config, configError, routePath } from '../src/adapter.ts'
+import type { SlackConfig } from '../src/adapter.ts'
 
 /** A complete configuration of the Socket Mode transport. */
 function config(overrides: Partial<SlackConfig> = {}): SlackConfig {
