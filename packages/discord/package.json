@@ -1,6 +1,6 @@
 {
   "name": "@im-more/dsh-discord",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Discord adapter for official dsh-im of DeepSeek Harness",
   "homepage": "https://github.com/ilharp/dsh-im-more",
   "repository": {
@@ -47,7 +47,7 @@
     "@deepseek-ai/cordis-plugin-im-core": ">=5.0.1-alpha.3",
     "@deepseek-ai/satori-element": ">=4.0.1-alpha.3",
     "@deepseek-ai/schemastery": ">=3.20.0-alpha.3",
-    "dsh-im-more": ">=0.1.0"
+    "dsh-im-more": ">=0.1.1"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": ">=4.2.0-alpha.3",

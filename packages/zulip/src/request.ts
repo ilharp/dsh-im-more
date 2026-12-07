@@ -105,7 +105,7 @@ export function createZulipRequest(
     base: `${config.baseUrl.replace(/\/+$/, '')}/api/v1`,
     email: config.email,
     key: config.key,
-    userAgent: 'dsh-im-zulip/0.1.0',
+    userAgent: 'dsh-im-zulip/0.1.1',
   }
 }
 

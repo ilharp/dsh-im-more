@@ -27,7 +27,7 @@ export interface DiscordRequest {
  * Discord refuses requests that look like a generic HTTP client (`40333`), so the user agent names this adapter.
  * The version is the package version; it is a constant rather than a configuration field.
  */
-const USER_AGENT = 'DiscordBot (https://github.com/ilharp/dsh-im-more, 0.1.0)'
+const USER_AGENT = 'DiscordBot (https://github.com/ilharp/dsh-im-more, 0.1.1)'
 
 /**
  * Normalize and validate the configured API base URL.

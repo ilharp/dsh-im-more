@@ -28,7 +28,7 @@ const DISCONNECT_TOPIC = 'disconnect'
 /**
  * The `ua` of the connection registration (`name-sdk-lang/version`). Keep the version in step with `package.json`.
  */
-export const CLIENT_USER_AGENT = 'dsh-im-more/dingtalk/0.1.0'
+export const CLIENT_USER_AGENT = 'dsh-im-more/dingtalk/0.1.1'
 
 /** The code of a protocol acknowledgement. */
 export type AckCode = 200 | 404 | 500

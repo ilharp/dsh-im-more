@@ -44,7 +44,7 @@ describe('request transport', () => {
     await invoke(bot.request, 'GET', 'users/me')
     const expected = Buffer.from('bot@example.test:test-key').toString('base64')
     expect(calls[0]!.headers.get('authorization')).toBe(`Basic ${expected}`)
-    expect(calls[0]!.headers.get('user-agent')).toBe('dsh-im-zulip/0.1.0')
+    expect(calls[0]!.headers.get('user-agent')).toBe('dsh-im-zulip/0.1.1')
   })
 
   it('encodes GET parameters as the query string', async () => {
