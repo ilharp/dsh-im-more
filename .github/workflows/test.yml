@@ -34,6 +34,7 @@ jobs:
           - line
           - whatsapp
           - wecom
+          - core
 
     steps:
       - name: Checkout
@@ -49,6 +50,10 @@ jobs:
 
       - name: Install
         run: pnpm install
+
+      - name: Build
+        working-directory: packages/${{ matrix.package }}
+        run: pnpm run build
 
       - name: Test
         working-directory: packages/${{ matrix.package }}

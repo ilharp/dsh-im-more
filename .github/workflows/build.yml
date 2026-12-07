@@ -34,7 +34,7 @@ jobs:
           - line
           - whatsapp
           - wecom
-          - im-more
+          - core
 
     steps:
       - name: Checkout
@@ -52,7 +52,6 @@ jobs:
         run: pnpm install
 
       - name: Build
-        if: matrix.package != 'im-more'
         working-directory: packages/${{ matrix.package }}
         run: pnpm run build
 
