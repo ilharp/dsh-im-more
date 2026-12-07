@@ -57,39 +57,45 @@ export const Config: z<Config> = z.object({
     .string()
     .role('secret')
     .required()
-    .description('机器人用户令牌，取自 Discord 应用设置的 Bot 页。'),
+    .description(
+      'The bot user token from the Bot page of the application settings.',
+    ),
   selfId: z
     .string()
     .pattern(/^\d+$/)
     .required()
-    .description('机器人账号的雪花 id；用于 bot.id 与 Ready 事件的校验。'),
+    .description(
+      'Snowflake id of the bot user; checked against `bot.id` and the Ready event.',
+    ),
   intents: z
     .bitset(Gateway.Intent)
     .default(defaultIntents())
     .description(
-      '需要订阅的 Gateway 事件位集；默认 46592，含特权 intent MESSAGE_CONTENT。',
+      'Gateway event bitset to subscribe to; the default 46592 includes the privileged `MESSAGE_CONTENT` intent.',
     ),
   apiBaseUrl: z
     .string()
     .role('url')
     .default('https://discord.com/api/v10')
-    .description('REST API 基地址；生产环境必须使用 https。'),
+    .description('REST API base URL; production must use https.'),
   ws: z
     .object({
       retryTimes: z
         .natural()
         .default(6)
-        .description('快重试预算；用完后改用惰性间隔，但永不放弃。'),
+        .description(
+          'Quick retries before the lazy interval takes over; the client never gives up.',
+        ),
       retryInterval: z
         .natural()
         .role('ms')
         .default(5_000)
-        .description('快重试间隔。'),
+        .description('Interval of the quick retries.'),
       retryLazy: z
         .natural()
         .role('ms')
         .default(60_000)
-        .description('快重试预算用完后的惰性间隔。'),
+        .description('Lazy interval once the quick-retry budget is spent.'),
     })
     .default({}),
   stream: z
@@ -99,12 +105,14 @@ export const Config: z<Config> = z.object({
         .role('ms')
         .default(1_000)
         .description(
-          '流式编辑的最小间隔；平台没有公布配额，这是客户端礼貌值。',
+          'Minimum interval between streaming edits; Discord publishes no quota, so this is a courtesy value.',
         ),
     })
     .default({}),
   linkPreview: z
     .boolean()
     .default(true)
-    .description('是否允许 Discord 生成链接预览；关闭时链接地址用尖括号包裹。'),
+    .description(
+      'Whether Discord may render link previews; when off, a link URL is wrapped in angle brackets.',
+    ),
 })
