@@ -26,7 +26,10 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
+    "lightningcss": "^1.33.0",
     "prettier": "^3.10.1",
+    "sass-embedded": "^1.108.2",
+    "tsdown": "^0.22.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0"
   }
