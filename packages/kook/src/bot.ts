@@ -136,8 +136,8 @@ export class KookBot extends Adapter<Config, KookModes> {
   /**
    * Upload one outbound attachment to `/asset/create`.
    *
-   * The platform requires card images to be uploaded by the bot itself ("图片必须由你的机器人上传"), so every media
-   * element is uploaded and the returned URL is what the card carries; an external link is never used.
+   * The platform requires card images to be uploaded by the bot itself, so every media element is uploaded and the
+   * returned URL is what the card carries; an external link is never used.
    */
   override async upload(
     ref: ResourceRef,

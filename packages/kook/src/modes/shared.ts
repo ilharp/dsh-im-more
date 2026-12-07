@@ -22,7 +22,7 @@ import { inlineKMarkdown, splitKMarkdown } from '../kmarkdown.ts'
 
 /** KOOK's documented bounds; nothing else is a limit. */
 export const KOOK_LIMITS = {
-  /** `content` of one message ("请不要超过 8000 字符"). */
+  /** Characters of one message's `content`; the platform caps it at 8000. */
   textChars: 8_000,
   /** kmarkdown text of one section/context module. */
   sectionChars: 5_000,
