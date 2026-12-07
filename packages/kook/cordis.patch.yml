@@ -1,12 +1,5 @@
 - insert:
-    - id: im-kook
+    - id: im-more-kook
       name: '@im-more/dsh-kook'
-      disabled: true
-      inject: [im]
       isolate:
         http: im
-      config:
-        protocol: ws
-        token: !!js process.env.DSH_KOOK_TOKEN
-        selfId: !!js process.env.DSH_KOOK_SELF_ID
-        verifyToken: !!js process.env.DSH_KOOK_VERIFY_TOKEN

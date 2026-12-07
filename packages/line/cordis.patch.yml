@@ -1,12 +1,5 @@
 - insert:
-    - id: im-line
+    - id: im-more-line
       name: '@im-more/dsh-line'
-      disabled: true
-      inject: [im]
       isolate:
         http: im
-      config:
-        token: !!js process.env.DSH_LINE_TOKEN
-        secret: !!js process.env.DSH_LINE_SECRET
-        selfId: !!js process.env.DSH_LINE_SELF_ID
-        publicUrl: !!js process.env.DSH_LINE_PUBLIC_URL

@@ -1,14 +1,5 @@
 - insert:
-    - id: im-matrix
+    - id: im-more-matrix
       name: '@im-more/dsh-matrix'
-      disabled: true
-      inject: [im]
       isolate:
         http: im
-      config:
-        host: !!js process.env.DSH_MATRIX_HOST
-        id: !!js process.env.DSH_MATRIX_ID
-        path: /matrix
-        autoJoin: true
-        asToken: !!js process.env.DSH_MATRIX_AS_TOKEN
-        hsToken: !!js process.env.DSH_MATRIX_HS_TOKEN

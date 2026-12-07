@@ -1,14 +1,5 @@
 - insert:
-    - id: im-mail
+    - id: im-more-mail
       name: '@im-more/dsh-mail'
-      disabled: true
-      inject: [im]
       isolate:
         http: im
-      config:
-        username: !!js process.env.DSH_MAIL_USERNAME
-        password: !!js process.env.DSH_MAIL_PASSWORD
-        imap:
-          host: !!js process.env.DSH_MAIL_IMAP_HOST
-        smtp:
-          host: !!js process.env.DSH_MAIL_SMTP_HOST

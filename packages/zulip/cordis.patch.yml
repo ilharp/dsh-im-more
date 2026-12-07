@@ -1,11 +1,5 @@
 - insert:
-    - id: im-zulip
+    - id: im-more-zulip
       name: '@im-more/dsh-zulip'
-      disabled: true
-      inject: [im]
       isolate:
         http: im
-      config:
-        baseUrl: !!js process.env.DSH_ZULIP_BASE_URL
-        email: !!js process.env.DSH_ZULIP_EMAIL
-        key: !!js process.env.DSH_ZULIP_API_KEY
