@@ -137,3 +137,6 @@ dist/
 
 # Temp files
 tmp/
+
+# Plugin index generator cache
+.plugin-market-cache/
