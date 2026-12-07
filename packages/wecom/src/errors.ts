@@ -57,7 +57,7 @@ const INVALID: Verdict = { kind: 'invalid', published: 'no' }
 const RETRYABLE: Verdict = { kind: 'retryable', published: 'unknown' }
 
 /**
- * The codes of 全局错误码 this adapter actually meets.
+ * The codes of the WeCom global error table this adapter actually meets.
  *
  * A refusal the platform names is a request it rejected before publishing anything, so every entry is `published: 'no'`.
  */

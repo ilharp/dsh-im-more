@@ -2,7 +2,7 @@ import z from '@deepseek-ai/schemastery'
 
 /**
  * One WeCom self-built application: the `AgentID` of the application page, its secret, and the callback credentials of
- * 「接收消息 → 设置API接收」.
+ * the app's receive-message page.
  *
  * There is no transport switch: a self-built application can only be reached through the encrypted XML callback, so a
  * profile without `webServer` cannot use this adapter at all.
@@ -67,7 +67,7 @@ export function routePath(path: string): string {
 export function configError(config: Config): Error | undefined {
   if (config.corpId === '') {
     return new Error(
-      'wecom: corpId is required (the enterprise id "ww…" of 我的企业 → 企业信息)',
+      'wecom: corpId is required (the enterprise id "ww…" from the admin console\'s enterprise information page)',
     )
   }
   if (config.agentId === '') {
@@ -87,7 +87,7 @@ export function configError(config: Config): Error | undefined {
   }
   if (config.token === '') {
     return new Error(
-      'wecom: token is required (the callback Token of 接收消息 → 设置API接收)',
+      "wecom: token is required (the callback Token from the app's receive-message page)",
     )
   }
   if (config.token.length > TOKEN_MAX_CHARS) {
@@ -97,7 +97,7 @@ export function configError(config: Config): Error | undefined {
   }
   if (config.aesKey === '') {
     return new Error(
-      'wecom: aesKey is required (the EncodingAESKey of 接收消息 → 设置API接收)',
+      "wecom: aesKey is required (the EncodingAESKey from the app's receive-message page)",
     )
   }
   if (

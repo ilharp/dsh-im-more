@@ -2,9 +2,9 @@
  * The callback transport.
  *
  * A self-built application has exactly one inbound path: the platform POSTs an encrypted XML envelope to the URL saved
- * in 接收消息 → 设置API接收, and verifies that URL by a GET to the same address when the configuration is saved. Both
- * methods are answered by one handler because a `WebRoute` does not match on the method, and splitting them into two
- * routes of the same path would make the registration order decide which one sees the GET.
+ * on the app's receive-message page, and verifies that URL by a GET to the same address when the configuration is
+ * saved. Both methods are answered by one handler because a `WebRoute` does not match on the method, and splitting them
+ * into two routes of the same path would make the registration order decide which one sees the GET.
  *
  * The handler answers `200` only after `bot.receive` stored the message, so a platform that retries a timed-out delivery
  * finds the repeat deduplicated by `${bot.id}|${event.id}`; an intake failure answers `500` instead of pretending.
