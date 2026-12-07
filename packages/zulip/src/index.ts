@@ -1,116 +1,98 @@
 /**
- * `@im-more/dsh-zulip`: a Zulip bot for the DeepSeek Harness IM subsystem.
+ * `@im-more/dsh-zulip` — the Zulip platform of the im-more bots page.
  *
- * Mounting this plugin adds one `satori` bot (`zulip:<email>`) with the event-queue transport and the single `markdown`
- * mode. See `docs/platforms/zulip.md` for the bot setup and the platform's limits.
+ * The package root is the platform plugin the enabled Loader instance loads: a
+ * connector (Host plugin) that registers `zulip` with the official IM
+ * connector. The adapter modules stay available at `@im-more/dsh-zulip/adapter`
+ * for direct, unmanaged use. Each bot starts one Zulip adapter instance
+ * (`zulip:<appId>`); the WebUI of `dsh-im-more` manages its bots.
+ *
+ * Contract:
+ * - **Options.** The bot carries the server root (`baseUrl`, required) and the
+ *   public-stream switch (`allPublicStreams`) beside its `appId` (the bot
+ *   email); the adapter's event-queue transport and reconnect budget keep
+ *   their defaults.
+ * - **Secret.** The bot's JSON secret holds the bot account's API key.
+ * - **Readiness.** `check` calls `GET /api/v1/users/me` with HTTP basic auth;
+ *   a rejected key answers `credentials`, an unreachable server an `unknown`
+ *   report. The request uses the global fetch — the adapter's own traffic
+ *   keeps going through the IM-isolated `http` service.
  */
+import type { Context } from '@deepseek-ai/cordis'
+import type {} from '@deepseek-ai/dsh-im-connector'
+import {
+  assertPrimaryMatchesAppId,
+  defineImMorePlatform,
+  fetchJson,
+  ISSUE_CREDENTIALS,
+  readinessIncomplete,
+  readinessIssue,
+  readinessReady,
+  readinessUnknown,
+  requiredSecretValue,
+} from 'dsh-im-more/shared'
+import { descriptor } from './descriptor.ts'
+import { ZulipBot } from './bot.ts'
 
-import * as Zulip from './types/index.ts'
+/** The platform registration `ctx.imConnector.registerPlatform()` accepts. */
+export const platform = defineImMorePlatform(descriptor, {
+  adapter: ZulipBot,
+  satoriId: (appId) => `zulip:${appId}`,
+  buildConfig({ bot, options, secret }) {
+    assertPrimaryMatchesAppId(descriptor, bot, options)
+    return {
+      baseUrl: String(options.baseUrl),
+      email: bot.appId,
+      key: requiredSecretValue(secret, descriptor, 'apiKey'),
+      allPublicStreams: options.allPublicStreams === true,
+    }
+  },
+  async check({ bot, options, secret, signal }) {
+    const email = bot.appId
+    const apiKey = requiredSecretValue(secret, descriptor, 'apiKey')
+    const baseUrl = String(options.baseUrl)
+    let answer: { status: number; json: unknown }
+    try {
+      answer = await fetchJson(
+        `${baseUrl.replace(/\/+$/, '')}/api/v1/users/me`,
+        {
+          headers: { Authorization: `Basic ${btoa(`${email}:${apiKey}`)}` },
+          signal,
+        },
+      )
+    } catch (error) {
+      return readinessUnknown(
+        `Cannot reach the Zulip server: ${error instanceof Error ? error.message : String(error)}`,
+      )
+    }
+    if (answer.status === 401) {
+      return readinessIncomplete([
+        readinessIssue(
+          ISSUE_CREDENTIALS,
+          'Zulip rejected the bot email or API key (HTTP 401).',
+        ),
+      ])
+    }
+    if (answer.status !== 200) {
+      return readinessUnknown(
+        `The Zulip server answered HTTP ${answer.status} instead of the bot account.`,
+      )
+    }
+    return readinessReady()
+  },
+})
 
-export {
-  Config,
-  type Config as ZulipConfig,
-  type ZulipProtocol,
-} from './config.ts'
-export {
-  StreamDirectory,
-  ZulipBot,
-  ZulipBot as default,
-  type ZulipModes,
-} from './bot.ts'
-export {
-  classifyZulipError,
-  isPermanentRefusal,
-  isQueueExpired,
-  verdictOfCode,
-  type ZulipVerdict,
-} from './errors.ts'
-export {
-  botIdFromEmail,
-  verifyIdentity,
-  ZulipIdentityError,
-  type ZulipIdentity,
-} from './identity.ts'
-export {
-  chatOf,
-  decodeEvent,
-  decodeMessage,
-  internalMediaSource,
-  uploadPathId,
-  type ZulipEvent,
-  type ZulipReferrer,
-} from './decode.ts'
-export {
-  decodeTokens,
-  isImageName,
-  splitQuote,
-  type MarkdownDecodeOptions,
-  type QuoteSplit,
-} from './markdown.ts'
-export {
-  serveMedia,
-  splitUploadPath,
-  uploadMedia,
-  type ZulipMediaDeps,
-} from './media.ts'
-export {
-  assembleDraft,
-  BREAK,
-  byStreamTopicUrl,
-  dmChatId,
-  encodeHashComponent,
-  escape,
-  fenceFor,
-  longestBacktickRun,
-  mediaLabel,
-  mediaNode,
-  parseDmChatId,
-  parseStreamChatId,
-  quoteLines,
-  renderUnits,
-  serializeDraft,
-  splitUnits,
-  streamChatId,
-  textNode,
-  trimUnits,
-  unescape,
-  unitsOf,
-  withMark,
-  withoutLeadingBreaks,
-  withoutTrailingBreaks,
-  type StreamChat,
-  type ZulipDraft,
-  type ZulipMark,
-  type ZulipModeOptions,
-  type ZulipModeTypes,
-  type ZulipNode,
-  type ZulipPayload,
-  type ZulipRun,
-  type ZulipUnit,
-} from './modes/shared.ts'
-export { createMarkdownMode } from './modes/markdown.ts'
-export {
-  createZulipRequest,
-  downloadTemporary,
-  encodeForm,
-  invoke,
-  isAbortError,
-  retryAfterOf,
-  stringField,
-  uploadBytes,
-  ZulipApiError,
-  type ZulipApiErrorInit,
-  type ZulipRequest,
-  type ZulipRequestConfig,
-} from './request.ts'
-export { EVENT_TYPES, ZulipQueue } from './queue.ts'
-export {
-  createReaction,
-  deletePart,
-  deleteReaction,
-  getMessage,
-  members,
-  sendPayload,
-} from './send.ts'
-export { Internal } from './types/internal.ts'
-export { Zulip }
+export const name = 'im-more-zulip-connector'
+export const inject = ['imConnector']
+
+/**
+ * Register the `zulip` platform with the IM connector until the plugin is
+ * disposed. With no bot of the platform stored, nothing starts.
+ * @param ctx - the plugin context.
+ */
+export function apply(ctx: Context): void {
+  ctx.effect(
+    () => ctx.imConnector.registerPlatform(platform),
+    'imConnector.registerPlatform(zulip)',
+  )
+}
