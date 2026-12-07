@@ -11,10 +11,10 @@ export default defineConfig({
   clean: false,
   sourcemap: true,
   deps: {
-    neverBundle: (specifier) =>
-      specifier === '@slack/types' ||
+    neverBundle: (specifier: string) =>
       specifier.startsWith('node:') ||
-      specifier.startsWith('@deepseek-ai/'),
+      specifier.startsWith('@deepseek-ai/') ||
+      specifier === 'dsh-im-more',
     alwaysBundle: () => false,
   },
 })

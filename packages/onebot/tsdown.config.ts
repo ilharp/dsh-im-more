@@ -11,10 +11,11 @@ export default defineConfig({
   clean: false,
   sourcemap: true,
   deps: {
-    neverBundle: (specifier) =>
+    neverBundle: (specifier: string) =>
       specifier === 'ws' ||
       specifier.startsWith('node:') ||
-      specifier.startsWith('@deepseek-ai/'),
+      specifier.startsWith('@deepseek-ai/') ||
+      specifier === 'dsh-im-more',
     alwaysBundle: () => false,
   },
 })
