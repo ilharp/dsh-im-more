@@ -1,0 +1,75 @@
+import type { PlatformDescriptor } from 'dsh-im-more/shared'
+
+export const descriptor: PlatformDescriptor = {
+  id: 'mail',
+  name: '邮件',
+  intro: '通过 IMAP 收信、SMTP 发信，用邮箱账号接入。',
+  fields: [
+    {
+      key: 'username',
+      label: '邮箱账号',
+      kind: 'text',
+      required: true,
+      primary: true,
+      help: '登录名，通常是邮箱地址；发件人地址默认也是它。',
+    },
+    {
+      key: 'password',
+      label: '密码',
+      kind: 'text',
+      required: true,
+      secret: true,
+      help: '邮箱密码或应用专用密码（Gmail、QQ 邮箱等建议用应用专用密码）。',
+    },
+    {
+      key: 'imapHost',
+      label: 'IMAP 服务器',
+      kind: 'text',
+      required: true,
+      placeholder: 'imap.example.com',
+    },
+    {
+      key: 'imapPort',
+      label: 'IMAP 端口',
+      kind: 'number',
+      required: false,
+      default: 993,
+    },
+    {
+      key: 'imapTls',
+      label: 'IMAP 使用 TLS',
+      kind: 'boolean',
+      required: false,
+      default: true,
+    },
+    {
+      key: 'smtpHost',
+      label: 'SMTP 服务器',
+      kind: 'text',
+      required: true,
+      placeholder: 'smtp.example.com',
+    },
+    {
+      key: 'smtpPort',
+      label: 'SMTP 端口',
+      kind: 'number',
+      required: false,
+      default: 465,
+    },
+    {
+      key: 'smtpTls',
+      label: 'SMTP 使用 TLS',
+      kind: 'boolean',
+      required: false,
+      default: true,
+    },
+    {
+      key: 'mailbox',
+      label: '收件箱',
+      kind: 'text',
+      required: false,
+      default: 'INBOX',
+      help: '监听的 IMAP 邮箱。',
+    },
+  ],
+}
