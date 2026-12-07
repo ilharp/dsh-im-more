@@ -7,13 +7,8 @@
  */
 import { Checkbox } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useCallback, useMemo, useState } from 'react'
-import type { PlatformDescriptor, PlatformField } from '../shared/fields.ts'
-import {
-  needsWebServer,
-  optionFieldsOf,
-  primaryFieldOf,
-  secretFieldsOf,
-} from '../shared/fields.ts'
+import type { PlatformDescriptor } from '../shared/fields.ts'
+import { needsWebServer, primaryFieldOf } from '../shared/fields.ts'
 import { encodeSecretJson } from '../shared/secret.ts'
 import type { ImMoreActions } from './actions.ts'
 import type { Translate } from './copy.ts'
@@ -35,15 +30,20 @@ import {
   dispatchOf,
   dispatchProblem,
 } from './DispatchFields.tsx'
+import type { FieldValues } from './formValues.ts'
+import {
+  fieldProblem,
+  fieldProblemText,
+  optionsOf,
+  secretsOf,
+  textOf,
+} from './formValues.ts'
 import { ImMoreIcon } from './ImMoreIcon.tsx'
 import { Readiness, useReadinessCheck } from './Readiness.tsx'
-import type { ImBotOptions, ImBotView } from './types.ts'
+import type { ImBotView } from './types.ts'
 
 /** The wizard's steps, in order. */
 type Step = 'platform' | 'basics' | 'done'
-
-/** Every field's draft value; booleans keep their kind, the rest are strings. */
-type FieldValues = Readonly<Record<string, string | boolean>>
 
 /** Props of {@link AddBotDialog}. */
 export interface AddBotDialogProps {
@@ -54,69 +54,6 @@ export interface AddBotDialogProps {
   readonly workspaces: readonly WorkspaceChoice[]
   /** Close the dialog. */
   readonly onClose: () => void
-}
-
-/** Non-boolean draft value as text. */
-function textOf(value: string | boolean | undefined): string {
-  return typeof value === 'string' ? value : ''
-}
-
-/** Whether a field's draft satisfies its requiredness, kind and pattern. */
-function fieldProblem(
-  field: PlatformField,
-  values: FieldValues,
-): string | undefined {
-  if (field.kind === 'boolean') return undefined
-  const text = textOf(values[field.key]).trim()
-  if (text === '') return field.required ? `请填写${field.label}` : undefined
-  if (field.kind === 'number') {
-    const number = Number(text)
-    if (!Number.isSafeInteger(number) || number < 0)
-      return `${field.label} 必须是不小于 0 的整数`
-    return undefined
-  }
-  if (field.kind === 'url') {
-    if (!/^https?:\/\/.+/.test(text))
-      return `${field.label} 必须是 http(s) 地址`
-    return undefined
-  }
-  if (
-    field.pattern !== undefined &&
-    !new RegExp(field.pattern.regexp).test(text)
-  )
-    return field.pattern.message
-  return undefined
-}
-
-/** The options record a filled form sends: non-empty scalars only, booleans always. */
-function optionsOf(
-  descriptor: PlatformDescriptor,
-  values: FieldValues,
-): ImBotOptions {
-  const options: Record<string, string | number | boolean> = {}
-  for (const field of optionFieldsOf(descriptor)) {
-    const value = values[field.key]
-    if (field.kind === 'boolean') {
-      options[field.key] = value === true
-    } else {
-      const text = textOf(value).trim()
-      if (text === '') continue
-      options[field.key] = field.kind === 'number' ? Number(text) : text
-    }
-  }
-  return options
-}
-
-/** The secret values a filled form sends, keyed by field key; empty strings encode as absent. */
-function secretsOf(
-  descriptor: PlatformDescriptor,
-  values: FieldValues,
-): Readonly<Record<string, string>> {
-  const secret: Record<string, string> = {}
-  for (const field of secretFieldsOf(descriptor)) {
-    secret[field.key] = textOf(values[field.key])
-  }
-  return secret
 }
 
 /**
@@ -152,10 +89,11 @@ export function AddBotDialog({
     const found: Record<string, string> = {}
     for (const field of descriptor.fields) {
       const problem = fieldProblem(field, values)
-      if (problem !== undefined) found[field.key] = problem
+      if (problem !== undefined)
+        found[field.key] = fieldProblemText(problem, field, t)
     }
     return found
-  }, [descriptor, values])
+  }, [descriptor, t, values])
   const valid =
     descriptor !== undefined &&
     Object.keys(problems).length === 0 &&

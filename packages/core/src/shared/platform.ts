@@ -87,7 +87,7 @@ export function assertPrimaryMatchesAppId(
   const value = String(options[primary.key] ?? '')
   if (value !== bot.appId) {
     throw new Error(
-      `${descriptor.name} 的「${primary.label}」与创建机器人时填写的不一致；请在页面上改回原值，或删除后重新添加机器人`,
+      `The ${descriptor.name} "${primary.label}" no longer matches the appId the bot was created with; restore that value on the page, or remove the bot and add it again`,
     )
   }
 }

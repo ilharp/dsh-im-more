@@ -3,7 +3,7 @@
  * store: `{ v: 1, secret: { <field>: value, … } }`. The official Remote never
  * returns a secret, so the WebUI always edits the full field set and replaces
  * the whole JSON; decoding is strict so a bot whose secret drifted fails loud
- * with an actionable Chinese message instead of a cryptic adapter error.
+ * with an actionable message instead of a cryptic adapter error.
  */
 import type { PlatformDescriptor, PlatformField } from './fields.ts'
 import { fieldOf, secretFieldsOf } from './fields.ts'
@@ -14,7 +14,7 @@ export const SECRET_JSON_VERSION = 1
 /** Decoded values of one bot's secret fields, keyed by field key. */
 export type SecretValues = Readonly<Record<string, string>>
 
-/** A secret the connector cannot decode; the message is user-facing Chinese. */
+/** A secret the connector cannot decode; the message says what is wrong with it. */
 export class SecretFormatError extends Error {
   constructor(message: string) {
     super(message)
@@ -60,16 +60,18 @@ export function decodeSecretJson(
     parsed = JSON.parse(secret)
   } catch (error) {
     throw new SecretFormatError(
-      `${name} 的密钥不是合法的 JSON：${error instanceof Error ? error.message : String(error)}`,
+      `The ${name} secret is not valid JSON: ${error instanceof Error ? error.message : String(error)}`,
     )
   }
   if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
-    throw new SecretFormatError(`${name} 的密钥格式不正确：应为一个 JSON 对象`)
+    throw new SecretFormatError(
+      `The ${name} secret is malformed: it must be a JSON object`,
+    )
   }
   const record = parsed as Record<string, unknown>
   if (record.v !== SECRET_JSON_VERSION) {
     throw new SecretFormatError(
-      `${name} 的密钥版本不受支持（期望 v=${SECRET_JSON_VERSION}，实际 ${JSON.stringify(record.v)}）；请在本页重新保存密钥`,
+      `The ${name} secret has an unsupported version (expected v=${SECRET_JSON_VERSION}, found ${JSON.stringify(record.v)}); save the secret again on this page`,
     )
   }
   if (
@@ -78,7 +80,7 @@ export function decodeSecretJson(
     Array.isArray(record.secret)
   ) {
     throw new SecretFormatError(
-      `${name} 的密钥缺少 secret 字段；请在本页重新保存密钥`,
+      `The ${name} secret has no "secret" field; save the secret again on this page`,
     )
   }
   const values = record.secret as Record<string, unknown>
@@ -89,18 +91,18 @@ export function decodeSecretJson(
     if (value === undefined) {
       if (field.required)
         throw new SecretFormatError(
-          `${name} 的密钥缺少「${field.label}」；请在本页重新保存密钥`,
+          `The ${name} secret is missing "${field.label}"; save the secret again on this page`,
         )
       continue
     }
     if (typeof value !== 'string') {
       throw new SecretFormatError(
-        `${name} 的密钥字段「${field.label}」不是字符串；请在本页重新保存密钥`,
+        `The ${name} secret field "${field.label}" is not a string; save the secret again on this page`,
       )
     }
     if (value === '') {
       throw new SecretFormatError(
-        `${name} 的密钥字段「${field.label}」不能为空；请在本页重新保存密钥`,
+        `The ${name} secret field "${field.label}" is empty; save the secret again on this page`,
       )
     }
     decoded[field.key] = value
@@ -109,7 +111,7 @@ export function decodeSecretJson(
   for (const key of Object.keys(values)) {
     if (!known.has(key))
       throw new SecretFormatError(
-        `${name} 的密钥包含无法识别的字段「${key}」；请在本页重新保存密钥`,
+        `The ${name} secret carries an unknown field "${key}"; save the secret again on this page`,
       )
   }
   return decoded
@@ -143,7 +145,7 @@ export function requiredSecretValue(
   if (value === undefined) {
     const field = fieldOf(descriptor, key)
     throw new SecretFormatError(
-      `${descriptor.name} 的密钥缺少「${field?.label ?? key}」；请在本页重新保存密钥`,
+      `The ${descriptor.name} secret is missing "${field?.label ?? key}"; save the secret again on this page`,
     )
   }
   return value

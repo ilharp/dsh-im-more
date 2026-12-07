@@ -67,6 +67,11 @@ export const zh = {
   choose: '请选择',
   name: '机器人名称',
   namePlaceholder: '在列表里显示的名字',
+  // Field checks shared by the add wizard and the row dialogs
+  validationRequired: '请填写{label}',
+  validationNumber: '{label} 必须是不小于 0 的整数',
+  validationUrl: '{label} 必须是 http(s) 地址',
+  optionalLabel: '{label}（可留空）',
   // Add wizard
   addTitle: '添加机器人',
   addDescription: '选择平台，填写凭据与配置，然后与它对话。',

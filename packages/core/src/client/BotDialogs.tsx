@@ -40,108 +40,24 @@ import {
   dispatchOf,
   dispatchProblem,
 } from './DispatchFields.tsx'
+import type { FieldValues } from './formValues.ts'
+import {
+  fieldProblem,
+  fieldProblemText,
+  initialValuesOf,
+  optionsOf,
+  secretsOf,
+  textOf,
+} from './formValues.ts'
 import type { ReadinessCheck } from './Readiness.tsx'
 import { Readiness } from './Readiness.tsx'
 import type { ImBotOptions, ImBotUpdateRequest, ImBotView } from './types.ts'
-
-/** Every field's draft value; booleans keep their kind, the rest are strings. */
-type FieldValues = Readonly<Record<string, string | boolean>>
 
 /** Props shared by the row dialogs. */
 interface RowDialogProps {
   readonly t: Translate
   readonly bot: ImBotView
   readonly onClose: () => void
-}
-
-/** Non-boolean draft value as text. */
-function textOf(value: string | boolean | undefined): string {
-  return typeof value === 'string' ? value : ''
-}
-
-/** Whether a field's draft satisfies its requiredness, kind and pattern (the add wizard's rule). */
-function fieldProblem(
-  field: PlatformField,
-  values: FieldValues,
-): string | undefined {
-  if (field.kind === 'boolean') return undefined
-  const text = textOf(values[field.key]).trim()
-  if (text === '') return field.required ? `请填写${field.label}` : undefined
-  if (field.kind === 'number') {
-    const number = Number(text)
-    if (!Number.isSafeInteger(number) || number < 0)
-      return `${field.label} 必须是不小于 0 的整数`
-    return undefined
-  }
-  if (field.kind === 'url') {
-    if (!/^https?:\/\/.+/.test(text))
-      return `${field.label} 必须是 http(s) 地址`
-    return undefined
-  }
-  if (
-    field.pattern !== undefined &&
-    !new RegExp(field.pattern.regexp).test(text)
-  )
-    return field.pattern.message
-  return undefined
-}
-
-/** The options record a filled form sends: non-empty scalars only, booleans always. */
-function optionsOf(
-  descriptor: PlatformDescriptor,
-  values: FieldValues,
-): ImBotOptions {
-  const options: Record<string, string | number | boolean> = {}
-  for (const field of optionFieldsOf(descriptor)) {
-    const value = values[field.key]
-    if (field.kind === 'boolean') {
-      options[field.key] = value === true
-    } else {
-      const text = textOf(value).trim()
-      if (text === '') continue
-      options[field.key] = field.kind === 'number' ? Number(text) : text
-    }
-  }
-  return options
-}
-
-/** The secret values a filled form sends, keyed by field key; empty strings encode as absent. */
-function secretsOf(
-  descriptor: PlatformDescriptor,
-  values: FieldValues,
-): Readonly<Record<string, string>> {
-  const secret: Record<string, string> = {}
-  for (const field of secretFieldsOf(descriptor)) {
-    secret[field.key] = textOf(values[field.key])
-  }
-  return secret
-}
-
-/**
- * Draft values of one bot's option fields, as the edit dialog starts them.
- * @param descriptor - the platform.
- * @param bot - the bot whose stored options seed the draft.
- */
-function initialValuesOf(
-  descriptor: PlatformDescriptor,
-  bot: ImBotView,
-): FieldValues {
-  const values: Record<string, string | boolean> = {}
-  for (const field of optionFieldsOf(descriptor)) {
-    const stored = bot.options[field.key]
-    if (field.kind === 'boolean') {
-      values[field.key] =
-        typeof stored === 'boolean' ? stored : field.default === true
-    } else {
-      values[field.key] =
-        typeof stored === 'string' || typeof stored === 'number'
-          ? String(stored)
-          : field.default === undefined
-            ? ''
-            : String(field.default)
-    }
-  }
-  return values
 }
 
 /**
@@ -361,10 +277,11 @@ export function EditBotDialog({
     // Only the option fields are editable here; the primary id is shown locked and secrets live in their own dialog.
     for (const field of optionFieldsOf(descriptor)) {
       const problem = fieldProblem(field, values)
-      if (problem !== undefined) found[field.key] = problem
+      if (problem !== undefined)
+        found[field.key] = fieldProblemText(problem, field, t)
     }
     return found
-  }, [descriptor, values])
+  }, [descriptor, t, values])
   const valid = descriptor === undefined || Object.keys(problems).length === 0
   const closeUnlessSaving = useCallback((): void => {
     if (!saving) onClose()
@@ -528,10 +445,11 @@ export function SecretDialog({
     const found: Record<string, string> = {}
     for (const field of fields) {
       const problem = fieldProblem(field, values)
-      if (problem !== undefined) found[field.key] = problem
+      if (problem !== undefined)
+        found[field.key] = fieldProblemText(problem, field, t)
     }
     return found
-  }, [fields, values])
+  }, [fields, t, values])
   const valid = fields.every(
     (field) => fieldProblem(field, values) === undefined,
   )
@@ -582,7 +500,11 @@ export function SecretDialog({
         return (
           <TextField
             key={field.key}
-            label={`${field.label}${field.required ? '' : '（可留空）'}`}
+            label={
+              field.required
+                ? field.label
+                : t('optionalLabel', { label: field.label })
+            }
             value={textOf(value)}
             onChange={(next) => {
               setValues((current) => ({ ...current, [field.key]: next }))
