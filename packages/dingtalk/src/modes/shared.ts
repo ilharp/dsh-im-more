@@ -89,8 +89,8 @@ export interface DingtalkModeTypes extends ModeTypes {
 /** The two bounds the platform documents, and nothing else. */
 export const DINGTALK_LIMITS = {
   /**
-   * `msgParam` is capped at 15000 bytes ("长度限制 15000 字节以内"). The adapter measures the UTF-8 bytes of the JSON
-   * body it sends; a platform that counted characters instead would only make an accepted body shorter.
+   * `msgParam` is capped at 15000 bytes. The adapter measures the UTF-8 bytes of the JSON body it sends; a platform
+   * that counted characters instead would only make an accepted body shorter.
    */
   payloadBytes: 15_000,
   /** A single-chat message can be recalled within 24 hours; the group endpoint documents no other window. */
