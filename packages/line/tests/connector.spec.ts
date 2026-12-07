@@ -71,7 +71,7 @@ describe('line platform registration', () => {
     ).toThrow()
     expect(() =>
       platform.adapterConfig(bot, options, '{"v":1,"secret":{}}'),
-    ).toThrow(/密钥/)
+    ).toThrow(/secret/)
   })
 
   it('answers ready when bot/info confirms the channel token and the bot user id', async () => {

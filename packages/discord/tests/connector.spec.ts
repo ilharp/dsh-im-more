@@ -73,7 +73,7 @@ describe('discord platform registration', () => {
         platform.options(bot.options),
         encodeSecretJson(descriptor, { token: TOKEN }),
       ),
-    ).toThrow(/不一致/)
+    ).toThrow(/no longer matches the appId/)
   })
 
   it('answers ready when /users/@me confirms the token and the account', async () => {
@@ -110,7 +110,7 @@ describe('discord platform registration', () => {
     expect(malformed).toEqual({
       kind: 'incomplete',
       issues: [
-        { code: 'credentials', message: expect.stringContaining('密钥') },
+        { code: 'credentials', message: expect.stringContaining('secret') },
       ],
     })
     expect(fetcher).not.toHaveBeenCalled()

@@ -73,7 +73,7 @@ describe('kook platform registration', () => {
         platform.options(bot.options),
         encodeSecretJson(descriptor, { token: TOKEN }),
       ),
-    ).toThrow(/不一致/)
+    ).toThrow(/no longer matches the appId/)
   })
 
   it('answers ready when /user/me reports the bot', async () => {
@@ -176,7 +176,7 @@ describe('kook platform registration', () => {
     expect(readiness).toEqual({
       kind: 'incomplete',
       issues: [
-        { code: 'credentials', message: expect.stringContaining('密钥') },
+        { code: 'credentials', message: expect.stringContaining('secret') },
       ],
     })
   })

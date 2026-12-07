@@ -72,7 +72,7 @@ describe('telegram platform registration', () => {
         platform.options(bot.options),
         encodeSecretJson(descriptor, { token: TOKEN }),
       ),
-    ).toThrow(/不一致/)
+    ).toThrow(/belongs to bot/)
   })
 
   it('refuses a malformed token', () => {
@@ -83,7 +83,7 @@ describe('telegram platform registration', () => {
         platform.options(bot.options),
         encodeSecretJson(descriptor, { token: 'no-separator' }),
       ),
-    ).toThrow(/不合法/)
+    ).toThrow(/must be/)
   })
 
   it('answers ready when getMe confirms the token and the bot id', async () => {
@@ -208,7 +208,7 @@ describe('telegram platform registration', () => {
     expect(readiness).toEqual({
       kind: 'incomplete',
       issues: [
-        { code: 'credentials', message: expect.stringContaining('密钥') },
+        { code: 'credentials', message: expect.stringContaining('secret') },
       ],
     })
   })

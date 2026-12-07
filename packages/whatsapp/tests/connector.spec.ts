@@ -71,7 +71,7 @@ describe('whatsapp platform registration', () => {
     ).toThrow()
     expect(() =>
       platform.adapterConfig(bot, options, '{"v":1,"secret":{}}'),
-    ).toThrow(/密钥/)
+    ).toThrow(/secret/)
   })
 
   it('answers ready when the Graph confirms the phone number with the system token', async () => {
@@ -176,7 +176,7 @@ describe('whatsapp platform registration', () => {
     expect(readiness).toEqual({
       kind: 'incomplete',
       issues: [
-        { code: 'credentials', message: expect.stringContaining('密钥') },
+        { code: 'credentials', message: expect.stringContaining('secret') },
       ],
     })
   })

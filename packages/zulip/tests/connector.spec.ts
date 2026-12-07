@@ -80,7 +80,7 @@ describe('zulip platform registration', () => {
         platform.options(bot.options),
         '{"v":1,"secret":{}}',
       ),
-    ).toThrow(/缺少/)
+    ).toThrow(/is missing/)
   })
 
   it('refuses options whose primary field disagrees with the bot id, at construction time', () => {
@@ -91,7 +91,7 @@ describe('zulip platform registration', () => {
         platform.options(bot.options),
         encodeSecretJson(descriptor, { apiKey: API_KEY }),
       ),
-    ).toThrow(/不一致/)
+    ).toThrow(/no longer matches the appId/)
   })
 
   it('answers ready when users/me accepts the credentials, stripping the root path', async () => {
@@ -172,7 +172,7 @@ describe('zulip platform registration', () => {
     )
     expect(unreachable).toEqual({
       kind: 'unknown',
-      error: expect.stringContaining('无法连接 Zulip 服务器'),
+      error: expect.stringContaining('Cannot reach the Zulip server'),
     })
     vi.stubGlobal(
       'fetch',
@@ -201,7 +201,7 @@ describe('zulip platform registration', () => {
     expect(readiness).toEqual({
       kind: 'incomplete',
       issues: [
-        { code: 'credentials', message: expect.stringContaining('密钥') },
+        { code: 'credentials', message: expect.stringContaining('secret') },
       ],
     })
   })

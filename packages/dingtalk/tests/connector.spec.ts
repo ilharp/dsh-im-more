@@ -73,7 +73,7 @@ describe('dingtalk platform registration', () => {
         platform.options(bot.options),
         encodeSecretJson(descriptor, { secret: SECRET }),
       ),
-    ).toThrow(/不一致/)
+    ).toThrow(/no longer matches the appId/)
   })
 
   it('answers ready when the accessToken request succeeds', async () => {
@@ -174,7 +174,7 @@ describe('dingtalk platform registration', () => {
     expect(readiness).toEqual({
       kind: 'incomplete',
       issues: [
-        { code: 'credentials', message: expect.stringContaining('密钥') },
+        { code: 'credentials', message: expect.stringContaining('secret') },
       ],
     })
   })

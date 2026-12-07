@@ -82,7 +82,7 @@ describe('milky platform registration', () => {
         platform.options(bot.options),
         encodeSecretJson(descriptor, { token: 'tok' }),
       ),
-    ).toThrow(/不一致/)
+    ).toThrow(/no longer matches the appId/)
   })
 
   it('answers unknown without probing the network', async () => {
@@ -114,7 +114,7 @@ describe('milky platform registration', () => {
     expect(readiness).toEqual({
       kind: 'incomplete',
       issues: [
-        { code: 'credentials', message: expect.stringContaining('密钥') },
+        { code: 'credentials', message: expect.stringContaining('secret') },
       ],
     })
   })

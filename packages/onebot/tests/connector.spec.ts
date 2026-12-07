@@ -118,7 +118,7 @@ describe('onebot platform registration', () => {
         platform.options(other.options),
         encodeSecretJson(descriptor, {}),
       ),
-    ).toThrow(/不一致/)
+    ).toThrow(/no longer matches the appId/)
   })
 
   it('always answers unknown without calling the API', async () => {
@@ -150,7 +150,7 @@ describe('onebot platform registration', () => {
     expect(readiness).toEqual({
       kind: 'incomplete',
       issues: [
-        { code: 'credentials', message: expect.stringContaining('密钥') },
+        { code: 'credentials', message: expect.stringContaining('secret') },
       ],
     })
   })

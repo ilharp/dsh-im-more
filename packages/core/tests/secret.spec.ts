@@ -63,13 +63,13 @@ describe('secret JSON', () => {
     )
     expect(() =>
       decodeSecretJson(telegram, '{"v":1,"secret":{"token":"t","extra":"x"}}'),
-    ).toThrow(/无法识别/)
+    ).toThrow(/unknown field/)
     expect(() =>
       decodeSecretJson(telegram, '{"v":1,"secret":{"token":5}}'),
-    ).toThrow(/不是字符串/)
+    ).toThrow(/is not a string/)
     expect(() =>
       decodeSecretJson(telegram, '{"v":1,"secret":{"token":""}}'),
-    ).toThrow(/不能为空/)
+    ).toThrow(/is empty/)
   })
 
   it('accepts an empty secret object when every secret field is optional', () => {

@@ -70,14 +70,14 @@ describe('slack platform registration', () => {
         platform.options(bot.options),
         '{"v":1,"secret":{}}',
       ),
-    ).toThrow(/缺少/)
+    ).toThrow(/is missing/)
     expect(() =>
       platform.adapterConfig(
         bot,
         platform.options(bot.options),
         encodeSecretJson(descriptor, { botToken: BOT_TOKEN }),
       ),
-    ).toThrow(/缺少/)
+    ).toThrow(/is missing/)
   })
 
   it('refuses options whose primary field disagrees with the bot id, at construction time', () => {
@@ -91,7 +91,7 @@ describe('slack platform registration', () => {
           appToken: APP_TOKEN,
         }),
       ),
-    ).toThrow(/不一致/)
+    ).toThrow(/no longer matches the appId/)
   })
 
   it('answers ready when auth.test confirms the bot token, presenting it as the bearer', async () => {
@@ -191,7 +191,7 @@ describe('slack platform registration', () => {
     )
     expect(unreachable).toEqual({
       kind: 'unknown',
-      error: expect.stringContaining('无法连接 Slack API'),
+      error: expect.stringContaining('Cannot reach the Slack API'),
     })
     vi.stubGlobal(
       'fetch',
@@ -217,7 +217,7 @@ describe('slack platform registration', () => {
     expect(readiness).toEqual({
       kind: 'incomplete',
       issues: [
-        { code: 'credentials', message: expect.stringContaining('密钥') },
+        { code: 'credentials', message: expect.stringContaining('secret') },
       ],
     })
   })

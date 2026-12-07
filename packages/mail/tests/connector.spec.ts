@@ -102,7 +102,7 @@ describe('mail platform registration', () => {
         platform.options(bot.options),
         '{"v":1,"secret":{}}',
       ),
-    ).toThrow(/缺少/)
+    ).toThrow(/is missing/)
   })
 
   it('refuses options whose primary field disagrees with the bot id, at construction time', () => {
@@ -113,7 +113,7 @@ describe('mail platform registration', () => {
         platform.options(bot.options),
         encodeSecretJson(descriptor, { password: 'pw' }),
       ),
-    ).toThrow(/不一致/)
+    ).toThrow(/no longer matches the appId/)
   })
 
   it('answers unknown without probing the network', async () => {
@@ -128,7 +128,8 @@ describe('mail platform registration', () => {
     )
     expect(readiness).toEqual({
       kind: 'unknown',
-      error: '邮件平台无法在连接前确认凭据；请启用机器人后查看连接状态',
+      error:
+        'Mail credentials can only be confirmed once the bot is running; check its state in the list.',
     })
     expect(fetcher).not.toHaveBeenCalled()
   })
@@ -144,7 +145,7 @@ describe('mail platform registration', () => {
     expect(readiness).toEqual({
       kind: 'incomplete',
       issues: [
-        { code: 'credentials', message: expect.stringContaining('密钥') },
+        { code: 'credentials', message: expect.stringContaining('secret') },
       ],
     })
   })

@@ -68,14 +68,14 @@ describe('matrix platform registration', () => {
     ).toThrow()
     expect(() =>
       platform.adapterConfig(bot, options, '{"v":1,"secret":{}}'),
-    ).toThrow(/密钥/)
+    ).toThrow(/secret/)
   })
 
   it('refuses a user ID that is not @localpart:server, at construction time', () => {
     const bot = botOf('plain-id')
     const options = platform.options(bot.options)
     expect(() => platform.adapterConfig(bot, options, secretOf())).toThrow(
-      /不合法/,
+      /must be/,
     )
   })
 
@@ -91,7 +91,7 @@ describe('matrix platform registration', () => {
     )
     expect(readiness).toEqual({
       kind: 'unknown',
-      error: expect.stringContaining('Homeserver 回调'),
+      error: expect.stringContaining('homeserver callback'),
     })
     expect(fetcher).not.toHaveBeenCalled()
   })

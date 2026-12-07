@@ -73,7 +73,7 @@ describe('wecom platform registration', () => {
     ).toThrow()
     expect(() =>
       platform.adapterConfig(bot, options, '{"v":1,"secret":{}}'),
-    ).toThrow(/密钥/)
+    ).toThrow(/secret/)
   })
 
   it('answers ready when gettoken and agent/get both accept the credentials', async () => {
@@ -214,7 +214,7 @@ describe('wecom platform registration', () => {
     expect(readiness).toEqual({
       kind: 'incomplete',
       issues: [
-        { code: 'credentials', message: expect.stringContaining('密钥') },
+        { code: 'credentials', message: expect.stringContaining('secret') },
       ],
     })
   })
