@@ -14,27 +14,27 @@ permissions:
 
 jobs:
   test:
-    name: Test ${{ matrix.package }}
+    name: Test ${{ matrix.dir }}
     runs-on: ubuntu-26.04
 
     strategy:
       fail-fast: false
       matrix:
-        package:
-          - telegram
-          - onebot
-          - milky
-          - slack
-          - discord
-          - dingtalk
-          - kook
-          - zulip
-          - mail
-          - matrix
-          - line
-          - whatsapp
-          - wecom
-          - core
+        include:
+          - { dir: telegram, pkg: '@im-more/dsh-telegram' }
+          - { dir: onebot, pkg: '@im-more/dsh-onebot' }
+          - { dir: milky, pkg: '@im-more/dsh-milky' }
+          - { dir: slack, pkg: '@im-more/dsh-slack' }
+          - { dir: discord, pkg: '@im-more/dsh-discord' }
+          - { dir: dingtalk, pkg: '@im-more/dsh-dingtalk' }
+          - { dir: kook, pkg: '@im-more/dsh-kook' }
+          - { dir: zulip, pkg: '@im-more/dsh-zulip' }
+          - { dir: mail, pkg: '@im-more/dsh-mail' }
+          - { dir: matrix, pkg: '@im-more/dsh-matrix' }
+          - { dir: line, pkg: '@im-more/dsh-line' }
+          - { dir: whatsapp, pkg: '@im-more/dsh-whatsapp' }
+          - { dir: wecom, pkg: '@im-more/dsh-wecom' }
+          - { dir: core, pkg: dsh-im-more }
 
     steps:
       - name: Checkout
@@ -52,9 +52,8 @@ jobs:
         run: pnpm install
 
       - name: Build
-        working-directory: packages/${{ matrix.package }}
-        run: pnpm run build
+        run: pnpm --filter "${{ matrix.pkg }}..." run build
 
       - name: Test
-        working-directory: packages/${{ matrix.package }}
+        working-directory: packages/${{ matrix.dir }}
         run: pnpm run test
