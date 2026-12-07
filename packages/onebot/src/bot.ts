@@ -1,25 +1,25 @@
 import type { Context } from '@deepseek-ai/cordis'
-import {
-  Adapter,
-  PlatformError,
-  type ChatRef,
-  type InboundMessage,
-  type MembersPage,
-  type MessageRef,
-  type Mode,
-  type PrepareContext,
-  type ResolvedResource,
-  type ResourceKind,
-  type ResourceRef,
-  type SendContext,
-  type SentPart,
-  type Target,
+import type {
+  ChatRef,
+  InboundMessage,
+  MembersPage,
+  MessageRef,
+  Mode,
+  PrepareContext,
+  ResolvedResource,
+  ResourceKind,
+  ResourceRef,
+  SendContext,
+  SentPart,
+  Target,
 } from '@deepseek-ai/cordis-plugin-im-core'
+import { Adapter, PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
 import { fileURLToPath } from 'node:url'
 import { Config } from './config.ts'
 import { classifyOneBotError } from './errors.ts'
 import { createSegmentMode } from './modes/segment.ts'
 import type { OneBotModeTypes, OneBotPayload } from './modes/shared.ts'
+import type { OneBotSendDeps } from './send.ts'
 import {
   createReaction,
   deletePart,
@@ -28,11 +28,10 @@ import {
   members,
   normalizeSource,
   sendPayload,
-  type OneBotSendDeps,
 } from './send.ts'
 import { OneBotHttp } from './transport/http.ts'
-import { OneBotWsServer } from './transport/ws-reverse.ts'
 import { OneBotWsClient } from './transport/ws.ts'
+import { OneBotWsServer } from './transport/wsReverse.ts'
 import { Internal } from './types.ts'
 
 /** The single mode this adapter always registers. */

@@ -9,7 +9,8 @@
 import { Status } from '@deepseek-ai/cordis-plugin-im-core'
 import type { IncomingMessage } from 'node:http'
 import type { Duplex } from 'node:stream'
-import { WebSocketServer, type WebSocket as Socket } from 'ws'
+import type { WebSocket as Socket } from 'ws'
+import { WebSocketServer } from 'ws'
 import type { OneBotBot } from '../bot.ts'
 import { routePath } from '../config.ts'
 import { decodePayload, isPayload } from '../decode.ts'
@@ -84,7 +85,11 @@ export class OneBotWsServer {
     const server = this.server
     this.server = undefined
     if (server !== undefined) {
-      await new Promise<void>((resolve) => server.close(() => resolve()))
+      await new Promise<void>((resolve) => {
+        server.close(() => {
+          resolve()
+        })
+      })
     }
   }
 
@@ -139,10 +144,9 @@ export class OneBotWsServer {
   accept(socket: Socket): void {
     this.closeConnection(1008, 'replaced by a new connection')
     this.connection = socket
-    const requests = new ActionRequests(
-      (frame) => socket.send(JSON.stringify(frame)),
-      this.bot.config.ws.responseTimeout,
-    )
+    const requests = new ActionRequests((frame) => {
+      socket.send(JSON.stringify(frame))
+    }, this.bot.config.ws.responseTimeout)
     this.requests = requests
     installRequest(this.bot, requests.request)
     socket.on('message', (raw) => {
