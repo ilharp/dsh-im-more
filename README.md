@@ -7,16 +7,12 @@
 
 </div>
 
-## 功能矩阵
-
-![功能矩阵](packages/docs/public/features.svg)
-
 ## 安装
 
 > [!TIP]
 > 不想自己装？把下面这句话交给你的 agent：
 >
-> 读 https://im-more.ilharper.com/llms.txt 并安装所有插件，然后告诉我怎么添加机器人。
+> 读 <https://im-more.ilharper.com/llms.txt> 并安装所有插件，然后告诉我怎么添加机器人。
 
 由于 dsh-im-more 是在官方 dsh-im 套件基础上添加功能，安装 dsh-im-more 前，你需要先：
 
@@ -63,6 +59,10 @@ dsh plugin --profile web add @deepseek-ai/dsh-im-bundle dsh-im-more <平台插�
 [在线文档](https://im-more.ilharper.com) 查看各个平台的对应指南。
 
 填写完成后点击「添加机器人」并在成功页点击「完成」，一切正常的话，你就可以开始和你的 Bot 聊天了。
+
+## 功能矩阵
+
+![功能矩阵](packages/docs/public/features.svg)
 
 ## 支持矩阵
 

@@ -7,16 +7,12 @@
 
 </div>
 
-## Feature Matrix
-
-![Feature matrix](packages/docs/public/features.svg)
-
 ## Install
 
 > [!TIP]
 > Rather not install it yourself? Hand it to your agent:
 >
-> Read https://im-more.ilharper.com/llms.txt and install all the plugins, then tell me how to add a bot.
+> Read <https://im-more.ilharper.com/llms.txt> and install all the plugins, then tell me how to add a bot.
 
 dsh-im-more adds features on top of the official dsh-im suite, so before installing it:
 
@@ -62,6 +58,10 @@ Available platform plugins:
 Select **im-more** in the left sidebar, then select **Add bot** in the top right, choose a platform, and fill in what it asks for along with Agent preset and model. Each platform's guide is in the [online documentation](https://im-more.ilharper.com).
 
 When you are done, select **Add bot** and then **Done** on the success page. If everything checks out, you can start chatting with your bot.
+
+## Feature Matrix
+
+![Feature matrix](packages/docs/public/features.svg)
 
 ## Support Matrix
 
