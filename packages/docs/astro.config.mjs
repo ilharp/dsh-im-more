@@ -1,6 +1,8 @@
 // @ts-check
 import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
+import starlightLlmsTxt from 'starlight-llms-txt'
+import starlightMdTxt from 'starlight-md-txt'
 
 const platforms = [
   { id: 'telegram', zh: 'Telegram', en: 'Telegram' },
@@ -39,6 +41,27 @@ export default defineConfig({
         en: { label: 'English' },
       },
       customCss: ['./src/styles/sidebar.css'],
+      plugins: [
+        starlightLlmsTxt({
+          projectName: 'dsh-im-more',
+          description:
+            'More adapters for official dsh-im, including OneBot, Milky, Telegram, Slack, Discord, DingTalk, KOOK, Zulip, Mail, Matrix, LINE, WhatsApp, WeCom',
+          optionalLinks: [
+            {
+              label: 'English documentation',
+              url: 'https://im-more.ilharper.com/en/',
+            },
+            {
+              label: 'GitHub repository',
+              url: 'https://github.com/ilharp/dsh-im-more',
+            },
+          ],
+          // Drop the heading anchor links Starlight renders, whose screen-reader
+          // text would otherwise become "Section titled …" in the output.
+          customSelectors: { all: ['a.sl-anchor-link'] },
+        }),
+        starlightMdTxt({ alternateLink: true, absoluteLinks: true }),
+      ],
       sidebar: [
         { label: '起步', translations: { en: 'Get started' }, link: '/' },
         ...platforms.map((platform) => ({
