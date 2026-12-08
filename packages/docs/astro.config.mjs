@@ -76,6 +76,18 @@ export default defineConfig({
             },
           ],
         })),
+        {
+          label: '更多',
+          translations: { en: 'More' },
+          collapsed: true,
+          items: [
+            {
+              label: '支持矩阵',
+              translations: { en: 'Support matrix' },
+              slug: 'support',
+            },
+          ],
+        },
       ],
     }),
   ],
