@@ -27,6 +27,16 @@
       },
       "versions": [
         {
+          "version": "0.1.2",
+          "publishTimestamp": 1796752427,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-alpha.3"
+          }
+        },
+        {
           "version": "0.1.1",
           "publishTimestamp": 1796667693,
           "source": {
@@ -39,7 +49,7 @@
       ],
       "metadata": {
         "sortKeys": {
-          "npm_weekly_downloads": 63
+          "npm_weekly_downloads": 295
         }
       }
     },
@@ -55,6 +65,16 @@
         "directory": "packages/telegram"
       },
       "versions": [
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1796752438,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-alpha.3"
+          }
+        },
         {
           "version": "0.1.1",
           "publishTimestamp": 1796667795,
@@ -78,7 +98,7 @@
       ],
       "metadata": {
         "sortKeys": {
-          "npm_weekly_downloads": 301
+          "npm_weekly_downloads": 476
         }
       }
     },
@@ -94,6 +114,16 @@
         "directory": "packages/onebot"
       },
       "versions": [
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1796752422,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-alpha.3"
+          }
+        },
         {
           "version": "0.1.1",
           "publishTimestamp": 1796667844,
@@ -117,7 +147,7 @@
       ],
       "metadata": {
         "sortKeys": {
-          "npm_weekly_downloads": 183
+          "npm_weekly_downloads": 395
         }
       }
     },
@@ -133,6 +163,16 @@
         "directory": "packages/milky"
       },
       "versions": [
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1796752506,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-alpha.3"
+          }
+        },
         {
           "version": "0.1.1",
           "publishTimestamp": 1796667809,
@@ -156,7 +196,7 @@
       ],
       "metadata": {
         "sortKeys": {
-          "npm_weekly_downloads": 222
+          "npm_weekly_downloads": 413
         }
       }
     },
@@ -195,7 +235,7 @@
       ],
       "metadata": {
         "sortKeys": {
-          "npm_weekly_downloads": 181
+          "npm_weekly_downloads": 395
         }
       }
     },
@@ -211,6 +251,16 @@
         "directory": "packages/discord"
       },
       "versions": [
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1796752478,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-alpha.3"
+          }
+        },
         {
           "version": "0.1.1",
           "publishTimestamp": 1796667770,
@@ -234,7 +284,7 @@
       ],
       "metadata": {
         "sortKeys": {
-          "npm_weekly_downloads": 197
+          "npm_weekly_downloads": 415
         }
       }
     },
@@ -250,6 +300,16 @@
         "directory": "packages/dingtalk"
       },
       "versions": [
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1796752533,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-alpha.3"
+          }
+        },
         {
           "version": "0.1.1",
           "publishTimestamp": 1796667731,
@@ -273,7 +333,7 @@
       ],
       "metadata": {
         "sortKeys": {
-          "npm_weekly_downloads": 192
+          "npm_weekly_downloads": 396
         }
       }
     },
@@ -289,6 +349,16 @@
         "directory": "packages/kook"
       },
       "versions": [
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1796752373,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-alpha.3"
+          }
+        },
         {
           "version": "0.1.1",
           "publishTimestamp": 1796667713,
@@ -312,7 +382,7 @@
       ],
       "metadata": {
         "sortKeys": {
-          "npm_weekly_downloads": 178
+          "npm_weekly_downloads": 385
         }
       }
     },
@@ -328,6 +398,16 @@
         "directory": "packages/zulip"
       },
       "versions": [
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1796752484,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-alpha.3"
+          }
+        },
         {
           "version": "0.1.1",
           "publishTimestamp": 1796667872,
@@ -351,7 +431,7 @@
       ],
       "metadata": {
         "sortKeys": {
-          "npm_weekly_downloads": 203
+          "npm_weekly_downloads": 415
         }
       }
     },
@@ -367,6 +447,16 @@
         "directory": "packages/mail"
       },
       "versions": [
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1796752382,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-alpha.3"
+          }
+        },
         {
           "version": "0.1.1",
           "publishTimestamp": 1796667798,
@@ -390,7 +480,7 @@
       ],
       "metadata": {
         "sortKeys": {
-          "npm_weekly_downloads": 202
+          "npm_weekly_downloads": 406
         }
       }
     },
@@ -406,6 +496,16 @@
         "directory": "packages/matrix"
       },
       "versions": [
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1796752469,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-alpha.3"
+          }
+        },
         {
           "version": "0.1.1",
           "publishTimestamp": 1796667834,
@@ -429,7 +529,7 @@
       ],
       "metadata": {
         "sortKeys": {
-          "npm_weekly_downloads": 197
+          "npm_weekly_downloads": 409
         }
       }
     },
@@ -468,7 +568,7 @@
       ],
       "metadata": {
         "sortKeys": {
-          "npm_weekly_downloads": 168
+          "npm_weekly_downloads": 393
         }
       }
     },
@@ -507,7 +607,7 @@
       ],
       "metadata": {
         "sortKeys": {
-          "npm_weekly_downloads": 189
+          "npm_weekly_downloads": 400
         }
       }
     },
@@ -523,6 +623,16 @@
         "directory": "packages/wecom"
       },
       "versions": [
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1796752421,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-alpha.3"
+          }
+        },
         {
           "version": "0.1.1",
           "publishTimestamp": 1796667952,
@@ -546,7 +656,7 @@
       ],
       "metadata": {
         "sortKeys": {
-          "npm_weekly_downloads": 187
+          "npm_weekly_downloads": 407
         }
       }
     }
