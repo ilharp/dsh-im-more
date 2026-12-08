@@ -1,0 +1,128 @@
+/* Platform icons in the sidebar.
+   Starlight renders a sidebar group's label as text and rejects attributes on
+   groups, so the icon is drawn by CSS on the group that holds a platform page:
+   `:has()` finds the group from its child link, and `::before` paints the icon
+   without adding markup. A browser without `:has()` shows the sidebar as
+   usual, only without icons. */
+
+ul.top-level
+  > li
+  > details:has(> ul > li > a[href*='/platforms/'])
+  > summary
+  .large::before {
+  content: '';
+  display: inline-block;
+  inline-size: 1.2em;
+  block-size: 1.2em;
+  margin-inline-end: 0.4em;
+  vertical-align: middle;
+  position: relative;
+  top: -2px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+ul.top-level
+  > li
+  > details:has(> ul > li > a[href$='/platforms/telegram/'])
+  > summary
+  .large::before {
+  background-image: url('/telegram.svg');
+}
+
+ul.top-level
+  > li
+  > details:has(> ul > li > a[href$='/platforms/discord/'])
+  > summary
+  .large::before {
+  background-image: url('/discord.svg');
+}
+
+ul.top-level
+  > li
+  > details:has(> ul > li > a[href$='/platforms/dingtalk/'])
+  > summary
+  .large::before {
+  background-image: url('/dingtalk.png');
+}
+
+ul.top-level
+  > li
+  > details:has(> ul > li > a[href$='/platforms/kook/'])
+  > summary
+  .large::before {
+  background-image: url('/kook.png');
+}
+
+ul.top-level
+  > li
+  > details:has(> ul > li > a[href$='/platforms/onebot/'])
+  > summary
+  .large::before {
+  background-image: url('/onebot.svg');
+}
+
+ul.top-level
+  > li
+  > details:has(> ul > li > a[href$='/platforms/milky/'])
+  > summary
+  .large::before {
+  background-image: url('/milky.png');
+}
+
+ul.top-level
+  > li
+  > details:has(> ul > li > a[href$='/platforms/slack/'])
+  > summary
+  .large::before {
+  background-image: url('/slack.svg');
+}
+
+ul.top-level
+  > li
+  > details:has(> ul > li > a[href$='/platforms/zulip/'])
+  > summary
+  .large::before {
+  background-image: url('/zulip.svg');
+}
+
+ul.top-level
+  > li
+  > details:has(> ul > li > a[href$='/platforms/mail/'])
+  > summary
+  .large::before {
+  background-image: url('/mail.svg');
+}
+
+ul.top-level
+  > li
+  > details:has(> ul > li > a[href$='/platforms/matrix/'])
+  > summary
+  .large::before {
+  background-image: url('/matrix.svg');
+}
+
+ul.top-level
+  > li
+  > details:has(> ul > li > a[href$='/platforms/line/'])
+  > summary
+  .large::before {
+  background-image: url('/line.svg');
+}
+
+ul.top-level
+  > li
+  > details:has(> ul > li > a[href$='/platforms/whatsapp/'])
+  > summary
+  .large::before {
+  background-image: url('/whatsapp.svg');
+}
+
+ul.top-level
+  > li
+  > details:has(> ul > li > a[href$='/platforms/wecom/'])
+  > summary
+  .large::before {
+  background-image: url('/wecom.svg');
+}

@@ -2,6 +2,22 @@
 import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
 
+const platforms = [
+  { id: 'telegram', zh: 'Telegram', en: 'Telegram' },
+  { id: 'discord', zh: 'Discord', en: 'Discord' },
+  { id: 'dingtalk', zh: '钉钉', en: 'DingTalk' },
+  { id: 'kook', zh: 'KOOK', en: 'KOOK' },
+  { id: 'onebot', zh: 'OneBot 11', en: 'OneBot 11' },
+  { id: 'milky', zh: 'Milky', en: 'Milky' },
+  { id: 'slack', zh: 'Slack', en: 'Slack' },
+  { id: 'zulip', zh: 'Zulip', en: 'Zulip' },
+  { id: 'mail', zh: '邮件', en: 'Mail' },
+  { id: 'matrix', zh: 'Matrix', en: 'Matrix' },
+  { id: 'line', zh: 'LINE', en: 'LINE' },
+  { id: 'whatsapp', zh: 'WhatsApp', en: 'WhatsApp' },
+  { id: 'wecom', zh: '企业微信', en: 'WeCom' },
+]
+
 export default defineConfig({
   site: 'https://im-more.ilharper.com',
   integrations: [
@@ -17,7 +33,27 @@ export default defineConfig({
           href: 'https://github.com/ilharp/dsh-im-more',
         },
       ],
-      sidebar: [],
+      defaultLocale: 'root',
+      locales: {
+        root: { label: '简体中文', lang: 'zh-CN' },
+        en: { label: 'English' },
+      },
+      customCss: ['./src/styles/sidebar.css'],
+      sidebar: [
+        { label: '起步', translations: { en: 'Get started' }, link: '/' },
+        ...platforms.map((platform) => ({
+          label: platform.zh,
+          translations: { en: platform.en },
+          collapsed: true,
+          items: [
+            {
+              label: '起步',
+              translations: { en: 'Get started' },
+              slug: `platforms/${platform.id}`,
+            },
+          ],
+        })),
+      ],
     }),
   ],
 })
