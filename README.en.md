@@ -9,7 +9,7 @@
 
 ## Feature Matrix
 
-<!-- TODO -->
+![Feature matrix](packages/docs/public/features.svg)
 
 ## Install
 

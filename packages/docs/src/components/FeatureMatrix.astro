@@ -1,0 +1,280 @@
+---
+/**
+ * Renders the platform feature matrix from `src/data/features.yaml`.
+ *
+ * The table is wider than the content column and its rows are grouped, so it
+ * cannot be Markdown: a group row spans every column, the header and the first
+ * column stay in place while the rest scrolls horizontally, and each platform
+ * column carries its provider mark plus its own icon.
+ */
+import { load } from 'js-yaml'
+import raw from '../data/features.yaml?raw'
+
+type Lang = 'zh' | 'en'
+type Status = 'tested' | 'yes' | 'warn' | 'planned' | 'no'
+type Localized = Record<Lang, string>
+type Cell =
+  Status | { status: Status; note?: Localized } | string | number | null
+
+interface Platform {
+  id: string
+  name: Localized
+  icon: string
+  origin: 'dsh' | 'more'
+}
+
+interface Item {
+  id: string
+  label: Localized
+  default?: Cell
+  values?: Record<string, Cell>
+}
+
+interface Group {
+  id: string
+  label: Localized
+  items: Item[]
+}
+
+const data = load(raw) as { platforms: Platform[]; groups: Group[] }
+
+interface Props {
+  /** Locale of the labels; each translated page passes its own. */
+  lang?: Lang
+}
+
+const locale: Lang = Astro.props.lang ?? 'zh'
+
+const marks: Record<Status, string> = {
+  tested: '✅',
+  yes: '✔️',
+  warn: '⚠️',
+  planned: '🚧',
+  no: '➖',
+}
+
+const legend: { status: Status; zh: string; en: string }[] = [
+  { status: 'tested', zh: '已实测', en: 'Verified' },
+  { status: 'yes', zh: '支持', en: 'Supported' },
+  { status: 'warn', zh: '需要注意', en: 'Caveats' },
+  { status: 'planned', zh: '规划中', en: 'Planned' },
+  { status: 'no', zh: '平台不支持', en: 'Not available' },
+]
+
+const text = (value: Localized | undefined) => (value ? value[locale] : '')
+
+/** One cell's mark and note. */
+function cellOf(
+  item: Item,
+  platformId: string,
+): { mark: string; note: string } {
+  const raw =
+    item.values && platformId in item.values
+      ? item.values[platformId]
+      : item.default
+  if (raw === null || raw === undefined || raw === '')
+    return { mark: '', note: '' }
+  // A plain string that is not a status is literal cell text: a transport name
+  // or a documented limit.
+  if (typeof raw !== 'object') {
+    if (typeof raw === 'string' && raw in marks)
+      return { mark: marks[raw as Status], note: '' }
+    return { mark: '', note: String(raw) }
+  }
+  return { mark: marks[raw.status], note: text(raw.note) }
+}
+---
+
+<div class="matrix-legend">
+  {legend.map((entry) => (
+    <span class="matrix-legend__item">
+      <span class="matrix-legend__mark">{marks[entry.status]}</span>
+      {locale === 'en' ? entry.en : entry.zh}
+    </span>
+  ))}
+</div>
+
+<div class="matrix-scroll">
+  <table class="matrix">
+    <thead>
+      <tr>
+        <th class="matrix__corner" scope="col"></th>
+        {data.platforms.map((platform) => (
+          <th scope="col" class="matrix__platform">
+            <span class="matrix__icons">
+              {platform.origin === 'dsh' ? (
+                <span
+                  class="matrix__origin matrix__origin--dsh"
+                  aria-hidden="true"
+                ></span>
+              ) : (
+                <img class="matrix__origin" src="/icon.svg" alt="" />
+              )}
+              <img src={platform.icon} alt="" />
+            </span>
+            <span class="matrix__name">{text(platform.name)}</span>
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {data.groups.map((group) => (
+        <>
+          <tr class="matrix__group">
+            <th colspan={data.platforms.length + 1} scope="colgroup">
+              {text(group.label)}
+            </th>
+          </tr>
+          {group.items.map((item) => (
+            <tr>
+              <th scope="row" class="matrix__item">
+                {text(item.label)}
+              </th>
+              {data.platforms.map((platform) => {
+                const cell = cellOf(item, platform.id)
+                return (
+                  <td class="matrix__cell">
+                    {cell.mark}
+                    {cell.note && <span class="matrix__note">{cell.note}</span>}
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
+        </>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .matrix-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin-block: 1rem 1.5rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+  }
+
+  .matrix-legend__mark {
+    margin-inline-end: 0.25rem;
+  }
+
+  .matrix-scroll {
+    overflow-x: auto;
+    margin-block: 1rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+  }
+
+  .matrix {
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--sl-text-sm);
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .matrix th,
+  .matrix td {
+    padding: 0.45rem 0.6rem;
+    border-block-end: 1px solid var(--sl-color-hairline);
+    text-align: start;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .matrix thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: var(--sl-color-bg-nav);
+    border-block-end: 1px solid var(--sl-color-hairline);
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .matrix__corner {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 3;
+    background-color: var(--sl-color-bg-nav);
+  }
+
+  .matrix__icons {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    margin-block-end: 0.25rem;
+  }
+
+  .matrix__icons img {
+    flex: 0 0 auto;
+    /* Starlight's prose styles give every `img` a top margin; icons must not get it. */
+    margin: 0;
+    width: 1.2rem;
+    height: 1.2rem;
+    object-fit: contain;
+  }
+
+  /* The DSH mark is a single-colour asset, so it is painted as a mask and
+     takes the surrounding text colour in either theme. */
+  .matrix__origin--dsh {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 1.4rem;
+    height: 1rem;
+    background-color: currentColor;
+    mask: url('/dsh.svg') center / contain no-repeat;
+    -webkit-mask: url('/dsh.svg') center / contain no-repeat;
+  }
+
+  /* The im-more logo colours itself, so it is painted with its own art. */
+  .matrix__icons img.matrix__origin {
+    margin: 0;
+    width: 1.4rem;
+    height: 1rem;
+  }
+
+  .matrix__name {
+    display: block;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-white);
+  }
+
+  .matrix__group th {
+    background-color: var(--sl-color-bg-sidebar);
+    font-size: var(--sl-text-base);
+    font-weight: 700;
+    color: var(--sl-color-white);
+    padding-block: 0.6rem;
+  }
+
+  .matrix__item {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background-color: var(--sl-color-bg);
+    font-weight: 400;
+    color: var(--sl-color-white);
+  }
+
+  .matrix__group th,
+  .matrix__item {
+    white-space: nowrap;
+  }
+
+  .matrix__cell {
+    text-align: center;
+    color: var(--sl-color-gray-2);
+  }
+
+  .matrix__note {
+    margin-inline-start: 0.3rem;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+  }
+</style>

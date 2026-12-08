@@ -1,0 +1,649 @@
+#   tested  ✅ 已实测
+#   yes     ✔️ 支持
+#   warn    ⚠️ 需要注意，`note` 里写一句短语
+#   planned 🚧 规划中
+#   no      ➖ 平台不支持
+
+platforms:
+  - id: lark
+    name: { zh: Lark, en: Lark }
+    icon: /lark.svg
+    origin: dsh
+  - id: qq
+    name: { zh: QQ, en: QQ }
+    icon: /qq.svg
+    origin: dsh
+  - id: tg
+    name: { zh: Telegram, en: Telegram }
+    icon: /telegram.svg
+    origin: dsh
+  - id: telegram
+    name: { zh: Telegram, en: Telegram }
+    icon: /telegram.svg
+    origin: more
+  - id: discord
+    name: { zh: Discord, en: Discord }
+    icon: /discord.svg
+    origin: more
+  - id: dingtalk
+    name: { zh: 钉钉, en: DingTalk }
+    icon: /dingtalk.png
+    origin: more
+  - id: kook
+    name: { zh: KOOK, en: KOOK }
+    icon: /kook.png
+    origin: more
+  - id: onebot
+    name: { zh: OneBot 11, en: OneBot 11 }
+    icon: /onebot.svg
+    origin: more
+  - id: milky
+    name: { zh: Milky, en: Milky }
+    icon: /milky.png
+    origin: more
+  - id: slack
+    name: { zh: Slack, en: Slack }
+    icon: /slack.svg
+    origin: more
+  - id: zulip
+    name: { zh: Zulip, en: Zulip }
+    icon: /zulip.svg
+    origin: more
+  - id: mail
+    name: { zh: 邮件, en: Mail }
+    icon: /mail.svg
+    origin: more
+  - id: matrix
+    name: { zh: Matrix, en: Matrix }
+    icon: /matrix.svg
+    origin: more
+  - id: line
+    name: { zh: LINE, en: LINE }
+    icon: /line.svg
+    origin: more
+  - id: whatsapp
+    name: { zh: WhatsApp, en: WhatsApp }
+    icon: /whatsapp.svg
+    origin: more
+  - id: wecom
+    name: { zh: 企业微信, en: WeCom }
+    icon: /wecom.svg
+    origin: more
+
+groups:
+  - id: receive
+    label: { zh: 接收, en: Receive }
+    items:
+      - id: text
+        label: { zh: 文本, en: Text }
+        default: yes
+      - id: rich
+        label: { zh: 富文本标记, en: Rich text marks }
+        default: warn
+        values:
+          lark: yes
+          qq:
+            {
+              status: warn,
+              note: { zh: 仅 markdown 消息, en: markdown messages only },
+            }
+          tg: yes
+          telegram: yes
+          discord: yes
+          dingtalk:
+            {
+              status: warn,
+              note:
+                {
+                  zh: 无下划线、删除线、剧透,
+                  en: no underline,
+                  strike or spoiler,
+                },
+            }
+          kook: yes
+          onebot: { status: no, note: { zh: 纯文本, en: plain text } }
+          milky: { status: no, note: { zh: 纯文本, en: plain text } }
+          slack:
+            {
+              status: warn,
+              note: { zh: 无下划线、剧透, en: no underline or spoiler },
+            }
+          zulip: yes
+          mail: yes
+          matrix: yes
+          line: { status: no, note: { zh: 纯文本, en: plain text } }
+          whatsapp:
+            {
+              status: warn,
+              note: { zh: 仅 * _ ~ 反引号, en: only * _ ~ and backticks },
+            }
+          wecom: { status: no, note: { zh: 纯文本, en: plain text } }
+      - id: code
+        label: { zh: 代码块, en: Code blocks }
+        default: warn
+        values:
+          lark: yes
+          qq: no
+          tg: yes
+          telegram: yes
+          discord: yes
+          dingtalk: yes
+          kook: yes
+          onebot: no
+          milky: no
+          slack: yes
+          zulip: yes
+          mail: yes
+          matrix: yes
+          line: no
+          whatsapp:
+            { status: warn, note: { zh: 三个反引号, en: triple backticks } }
+          wecom: no
+      - id: quote
+        label: { zh: 引用消息, en: Quoted message }
+        default: yes
+        values:
+          qq: null
+          telegram: { status: warn, note: { zh: 只保留消息 id, en: id only } }
+          dingtalk: null
+          matrix: { status: warn, note: { zh: 只保留消息 id, en: id only } }
+          whatsapp: { status: warn, note: { zh: 只保留消息 id, en: id only } }
+          wecom:
+            {
+              status: no,
+              note: { zh: 回调不带引用, en: callback carries none },
+            }
+      - id: link
+        label: { zh: 链接, en: Links }
+        default: yes
+      - id: img
+        label: { zh: 图片, en: Images }
+        default: yes
+      - id: voice
+        label: { zh: 语音, en: Voice }
+        default: yes
+        values:
+          zulip: no
+          mail: no
+      - id: audio
+        label: { zh: 音频, en: Audio }
+        default: yes
+        values:
+          onebot: yes
+      - id: video
+        label: { zh: 视频, en: Video }
+        default: yes
+      - id: file
+        label: { zh: 文件, en: Files }
+        default: yes
+      - id: sticker
+        label: { zh: 贴纸、表情包, en: Stickers }
+        default: no
+        values:
+          line:
+            {
+              status: warn,
+              note: { zh: 解码成表情元素, en: decoded as an emoji },
+            }
+          whatsapp:
+            { status: warn, note: { zh: 解码成图片, en: decoded as an image } }
+          telegram:
+            { status: warn, note: { zh: 解码成表情, en: decoded as an emoji } }
+          tg: null
+          lark: null
+          qq: null
+      - id: location
+        label: { zh: 位置, en: Locations }
+        default: no
+        values:
+          line: { status: warn, note: { zh: 变成文本, en: as text } }
+          whatsapp: { status: warn, note: { zh: 变成文本, en: as text } }
+          wecom: { status: warn, note: { zh: 变成文本, en: as text } }
+          telegram: { status: warn, note: { zh: 变成文本, en: as text } }
+      - id: contact
+        label: { zh: 名片、联系人, en: Contacts }
+        default: no
+        values:
+          whatsapp: { status: warn, note: { zh: 名称摘要, en: name summary } }
+      - id: mention
+        label: { zh: '@提及', en: Mentions }
+        default: yes
+        values:
+          wecom: { status: no, note: { zh: 回调无提及, en: none in callbacks } }
+          whatsapp:
+            {
+              status: warn,
+              note: { zh: 私聊无提及语法, en: no mention syntax },
+            }
+          mail:
+            { status: warn, note: { zh: To、Cc 算提及, en: To and Cc count } }
+      - id: reaction
+        label: { zh: 表情回应, en: Reactions }
+        default: no
+        values:
+          lark: yes
+          tg: yes
+          discord: yes
+          kook: yes
+          onebot: yes
+          milky: { status: warn, note: { zh: 仅群聊, en: groups only } }
+          slack: yes
+          zulip: yes
+          matrix: yes
+          whatsapp: yes
+
+  - id: send
+    label: { zh: 发送, en: Send }
+    items:
+      - id: send-text
+        label: { zh: 文本, en: Text }
+        default: yes
+      - id: send-rich
+        label: { zh: 富文本标记, en: Rich text marks }
+        default: warn
+        values:
+          lark: yes
+          qq:
+            { status: warn, note: { zh: markdown 消息, en: markdown messages } }
+          tg: yes
+          telegram: yes
+          discord: yes
+          dingtalk:
+            {
+              status: warn,
+              note:
+                {
+                  zh: 无下划线、删除线、剧透,
+                  en: no underline,
+                  strike or spoiler,
+                },
+            }
+          kook: yes
+          onebot: { status: no, note: { zh: 纯文本, en: plain text } }
+          milky: { status: no, note: { zh: 纯文本, en: plain text } }
+          slack:
+            {
+              status: warn,
+              note: { zh: 无下划线、剧透, en: no underline or spoiler },
+            }
+          zulip: yes
+          mail: yes
+          matrix: yes
+          line: { status: no, note: { zh: 纯文本, en: plain text } }
+          whatsapp:
+            {
+              status: warn,
+              note: { zh: 仅 * _ ~ 反引号, en: only * _ ~ and backticks },
+            }
+          wecom:
+            {
+              status: warn,
+              note: { zh: 仅粗体、链接, en: bold and links only },
+            }
+      - id: send-code
+        label: { zh: 代码块, en: Code blocks }
+        default: warn
+        values:
+          lark: yes
+          qq: no
+          tg: yes
+          telegram: yes
+          discord: yes
+          dingtalk: yes
+          kook: yes
+          onebot: no
+          milky: no
+          slack: yes
+          zulip: yes
+          mail: yes
+          matrix: yes
+          line: no
+          whatsapp:
+            { status: warn, note: { zh: 三个反引号, en: triple backticks } }
+          wecom: { status: warn, note: { zh: 行内代码, en: inline code } }
+      - id: send-img
+        label: { zh: 图片, en: Images }
+        default: yes
+        values:
+          telegram:
+            {
+              status: warn,
+              note:
+                {
+                  zh: 段落内的图片单独成条,
+                  en: inline images become their own message,
+                },
+            }
+      - id: send-voice
+        label: { zh: 语音, en: Voice }
+        default: yes
+        values:
+          zulip: no
+          mail: no
+          wecom: { status: warn, note: { zh: 仅 AMR, en: AMR only } }
+      - id: send-audio
+        label: { zh: 音频, en: Audio }
+        default: yes
+      - id: send-video
+        label: { zh: 视频, en: Video }
+        default: yes
+        values:
+          line:
+            {
+              status: warn,
+              note: { zh: 需要封面和时长, en: needs a poster and duration },
+            }
+      - id: send-file
+        label: { zh: 文件, en: Files }
+        default: yes
+        values:
+          line: { status: no, note: { zh: 只能发链接, en: a link instead } }
+      - id: send-album
+        label: { zh: 相册合并, en: Albums }
+        default: no
+        values:
+          tg: yes
+          telegram:
+            {
+              status: warn,
+              note:
+                { zh: 2–10 张, 相册不能带按钮, en: 2–10 items, no keyboard },
+            }
+      - id: send-quote
+        label: { zh: 引用回复, en: Quoted replies }
+        default: yes
+        values:
+          wecom:
+            {
+              status: no,
+              note: { zh: 发送接口不支持引用, en: no reply parameter },
+            }
+          whatsapp: { status: warn, note: { zh: 只带消息 id, en: id only } }
+          telegram:
+            {
+              status: warn,
+              note: { zh: 只有第一条带引用, en: first message only },
+            }
+      - id: send-mention
+        label: { zh: '@提及', en: Mentions }
+        default: yes
+        values:
+          dingtalk: { status: no, note: { zh: 变成纯文本, en: as plain text } }
+          line:
+            {
+              status: no,
+              note: { zh: 机器人不能提及用户, en: no bot mentions },
+            }
+          whatsapp:
+            { status: no, note: { zh: 没有提及语法, en: no mention syntax } }
+          wecom: { status: no, note: { zh: 变成纯文本, en: as plain text } }
+
+  - id: operate
+    label: { zh: 消息操作, en: Message operations }
+    items:
+      - id: edit-inplace
+        label: { zh: 原地编辑, en: Edit in place }
+        default: no
+        values:
+          lark: yes
+          qq: null
+          tg: yes
+          telegram: yes
+          discord: yes
+      - id: edit-recall
+        label: { zh: 编辑（撤回后重发）, en: Edit by recall and resend }
+        default: no
+        values:
+          dingtalk: yes
+          kook: yes
+          onebot: yes
+          milky: yes
+          slack: yes
+          zulip: yes
+          matrix: yes
+          wecom: yes
+      - id: delete
+        label: { zh: 撤回消息, en: Delete messages }
+        default: yes
+        values:
+          mail: no
+          line: no
+          whatsapp: no
+          telegram:
+            { status: warn, note: { zh: 48 小时内, en: within 48 hours } }
+          dingtalk:
+            { status: warn, note: { zh: 24 小时内, en: within 24 hours } }
+          wecom: { status: warn, note: { zh: 24 小时内, en: within 24 hours } }
+          milky:
+            {
+              status: warn,
+              note: { zh: 私聊文件删不掉, en: not private-chat files },
+            }
+      - id: stream
+        label: { zh: 流式输出, en: Streaming output }
+        default: no
+        values:
+          lark: yes
+          qq: yes
+          tg: yes
+          telegram: planned
+          discord: yes
+      - id: read-one
+        label: { zh: 读单条消息, en: Read one message }
+        default: no
+        values:
+          lark: yes
+          tg: yes
+          discord: yes
+          kook: yes
+          onebot: yes
+          slack: yes
+          zulip: yes
+          telegram: planned
+      - id: read-list
+        label: { zh: 读消息列表, en: Read a message list }
+        default: no
+        values:
+          lark: yes
+
+  - id: interact
+    label: { zh: 交互, en: Interaction }
+    items:
+      - id: buttons
+        label: { zh: 按钮、键盘, en: Buttons and keyboards }
+        default: no
+        values:
+          lark: yes
+          qq: yes
+          tg: yes
+          telegram: yes
+          discord: yes
+          kook: yes
+          line: { status: warn, note: { zh: 快捷回复, en: quick replies } }
+          whatsapp: { status: warn, note: { zh: 最多 3 个, en: at most 3 } }
+          wecom: { status: warn, note: { zh: 模板卡片, en: template card } }
+          dingtalk:
+            { status: warn, note: { zh: 取文本回退, en: text fallback } }
+      - id: select
+        label: { zh: 下拉选择, en: Select menus }
+        default: no
+        values:
+          discord: yes
+          whatsapp: { status: warn, note: { zh: 列表消息, en: list messages } }
+      - id: form
+        label: { zh: 表单输入, en: Forms }
+        default: no
+      - id: card
+        label: { zh: 卡片消息, en: Card messages }
+        default: no
+        values:
+          lark: yes
+          kook: yes
+          wecom: yes
+      - id: slash
+        label: { zh: 斜杠命令, en: Slash commands }
+        default: yes
+
+  - id: conversation
+    label: { zh: 会话, en: Conversations }
+    items:
+      - id: direct
+        label: { zh: 私聊, en: Direct chats }
+        default: yes
+      - id: group
+        label: { zh: 群聊, en: Group chats }
+        default: yes
+        values:
+          mail: no
+          whatsapp: no
+          wecom: { status: warn, note: { zh: 只认单聊, en: direct only } }
+      - id: thread
+        label: { zh: 话题、子区, en: Threads }
+        default: no
+        values:
+          tg: yes
+          telegram: yes
+          discord:
+            {
+              status: warn,
+              note: { zh: 子区就是频道, en: a thread is a channel },
+            }
+          slack: yes
+          zulip:
+            {
+              status: warn,
+              note: { zh: 主题写进会话 id, en: topic is part of the chat id },
+            }
+          matrix: yes
+      - id: forward
+        label: { zh: 转发、合并转发, en: Forwarding }
+        default: no
+        values:
+          qq: yes
+          onebot: yes
+      - id: e2ee
+        label: { zh: 端到端加密, en: End-to-end encryption }
+        default: no
+        values:
+          matrix:
+            {
+              status: no,
+              note: { zh: 加密房间不可用, en: encrypted rooms unusable },
+            }
+
+  - id: members
+    label: { zh: 成员, en: Members }
+    items:
+      - id: member-list
+        label: { zh: 成员列表, en: Member list }
+        default: no
+        values:
+          lark: yes
+          discord: yes
+          kook: yes
+          onebot: yes
+          milky: yes
+          slack: { status: warn, note: { zh: 工作区级, en: workspace level } }
+          zulip:
+            { status: warn, note: { zh: 整个组织, en: whole organization } }
+          matrix: yes
+          line: { status: warn, note: { zh: 只有 id, en: ids only } }
+          wecom: { status: warn, note: { zh: 只有对方一个, en: the peer only } }
+      - id: profile
+        label: { zh: 昵称、头像, en: Names and avatars }
+        default: yes
+        values:
+          wecom: { status: no, note: { zh: 只有 userid, en: userid only } }
+          mail: { status: warn, note: { zh: 只有邮件地址, en: address only } }
+      - id: moderate
+        label: { zh: 踢人、禁言, en: Kick and mute }
+        default: no
+      - id: roles
+        label: { zh: 角色、权限, en: Roles and permissions }
+        default: no
+
+  - id: transport
+    label: { zh: 接入与限制, en: Transport and limits }
+    items:
+      - id: link
+        label: { zh: 接入方式, en: Transport }
+        values:
+          lark: 长连接
+          qq: WebSocket
+          tg: MTProto
+          telegram: 长轮询
+          discord: Gateway
+          dingtalk: Stream
+          kook: WebSocket
+          onebot: WS / HTTP
+          milky: WebSocket
+          slack: Socket Mode
+          zulip: 队列轮询
+          mail: IMAP / SMTP
+          matrix: AS 推送
+          line: Webhook
+          whatsapp: Webhook
+          wecom: 回调
+      - id: text-limit
+        label: { zh: 文本长度上限, en: Text length limit }
+        values:
+          tg: 4096
+          telegram: 4096
+          discord: 2000
+          dingtalk: 15000 字节
+          kook: 8000
+          slack: 4000
+          line: 5000
+          whatsapp: 4096
+          wecom: 2048 字节
+          onebot: 不限
+          milky: 不限
+          mail: 不限
+      - id: media-limit
+        label: { zh: 媒体大小上限, en: Media size limit }
+        values:
+          wecom: 20 MB
+          whatsapp: 16 MB
+          telegram: 50 MB
+      - id: multi-account
+        label: { zh: 多账号、多实例, en: Several accounts }
+        default: yes
+
+  - id: special
+    label: { zh: 特殊能力, en: Special capabilities }
+    items:
+      - id: media-buttons
+        label: { zh: 按钮与媒体同条, en: Buttons on a media message }
+        default: no
+        values:
+          kook: yes
+          telegram:
+            {
+              status: warn,
+              note: { zh: 另发一条零宽消息, en: a separate zero-width message },
+            }
+          wecom:
+            {
+              status: warn,
+              note: { zh: 另发一条卡片, en: a separate card message },
+            }
+      - id: voice-to-text
+        label: { zh: 语音转文字, en: Voice transcription }
+        default: no
+        values:
+          dingtalk: yes
+      - id: announcement
+        label: { zh: 群公告, en: Announcements }
+        default: no
+      - id: media-expiry
+        label: { zh: 媒体直链有效期, en: Media link lifetime }
+        default: no
+        values:
+          discord:
+            {
+              status: warn,
+              note: { zh: 读取时重新签名, en: re-signed on read },
+            }
+          wecom: { status: warn, note: { zh: 3 天, en: 3 days } }
+          whatsapp:
+            { status: warn, note: { zh: 短期地址, en: short-lived address } }

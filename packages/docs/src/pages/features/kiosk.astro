@@ -1,0 +1,71 @@
+---
+/**
+ * Bare page for reviewing and printing the feature matrix: no header, no
+ * sidebar, no table of contents — only the table, so a screenshot or a print
+ * of this route is the whole artifact.
+ *
+ * It sits outside the Starlight content tree, so it defines the handful of
+ * Starlight design tokens the matrix uses instead of inheriting them.
+ */
+import FeatureMatrix from '../../components/FeatureMatrix.astro'
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>功能矩阵 - dsh-im-more</title>
+    <style is:global>
+      :root {
+        --sl-color-bg: #0b0f19;
+        --sl-color-bg-nav: #141824;
+        --sl-color-bg-sidebar: #141824;
+        --sl-color-white: #ffffff;
+        --sl-color-gray-2: #c0c5d4;
+        --sl-color-gray-3: #8b91a4;
+        --sl-color-hairline: #232838;
+        --sl-text-xs: 0.75rem;
+        --sl-text-sm: 0.875rem;
+        --sl-text-base: 1rem;
+        --sl-text-lg: 1.125rem;
+        color-scheme: dark;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--sl-color-bg);
+        color: var(--sl-color-white);
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+        font-size: var(--sl-text-base);
+      }
+
+      .kiosk {
+        padding: 1.5rem;
+      }
+
+      .kiosk :global(.matrix-scroll) {
+        overflow: visible;
+        border: 0;
+      }
+
+      .kiosk :global(.matrix) {
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="kiosk">
+      <FeatureMatrix lang="zh" />
+    </main>
+  </body>
+</html>

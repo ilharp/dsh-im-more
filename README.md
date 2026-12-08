@@ -9,7 +9,7 @@
 
 ## 功能矩阵
 
-<!-- TODO -->
+![功能矩阵](packages/docs/public/features.svg)
 
 ## 安装
 

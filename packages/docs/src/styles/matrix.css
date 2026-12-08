@@ -1,0 +1,11 @@
+/* The feature matrix needs the whole content area: Starlight centres a
+   45rem column and reserves a right sidebar for the table of contents, and
+   this page turns the latter off with `tableOfContents: false`. */
+
+.main-pane:has(.matrix-scroll) .sl-container {
+  max-width: none;
+}
+
+.main-pane:has(.matrix-scroll) .content-panel {
+  padding-inline: 1rem;
+}

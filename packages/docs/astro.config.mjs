@@ -40,7 +40,7 @@ export default defineConfig({
         root: { label: '简体中文', lang: 'zh-CN' },
         en: { label: 'English' },
       },
-      customCss: ['./src/styles/sidebar.css'],
+      customCss: ['./src/styles/sidebar.css', './src/styles/matrix.css'],
       plugins: [
         starlightLlmsTxt({
           projectName: 'dsh-im-more',
@@ -64,6 +64,11 @@ export default defineConfig({
       ],
       sidebar: [
         { label: '起步', translations: { en: 'Get started' }, link: '/' },
+        {
+          label: '功能矩阵',
+          translations: { en: 'Feature matrix' },
+          slug: 'features',
+        },
         ...platforms.map((platform) => ({
           label: platform.zh,
           translations: { en: platform.en },
