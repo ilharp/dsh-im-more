@@ -13,6 +13,11 @@
 
 ## 安装
 
+> [!TIP]
+> 不想自己装？把下面这句话交给你的 agent：
+>
+> 读 https://im-more.ilharper.com/llms.txt 并安装所有插件，然后告诉我怎么添加机器人。
+
 由于 dsh-im-more 是在官方 dsh-im 套件基础上添加功能，安装 dsh-im-more 前，你需要先：
 
 - 在 DeepSeek Harness 的「插件」页安装并启用了 `@deepseek-ai/dsh-im-bundle`。
@@ -29,6 +34,28 @@ https://im-more.ilharper.com/market/index.json
 在索引里安装 `dsh-im-more`，再安装至少一个平台插件，并启用他们，侧栏中会立即出现 im-more 按钮。
 
 ![dsh-im-more 索引](packages/docs/src/assets/market.png)
+
+### 手动安装
+
+```sh
+dsh plugin --profile web add @deepseek-ai/dsh-im-bundle dsh-im-more <平台插件>
+```
+
+可用的平台插件列表：
+
+- `@im-more/dsh-telegram`
+- `@im-more/dsh-discord`
+- `@im-more/dsh-dingtalk`
+- `@im-more/dsh-kook`
+- `@im-more/dsh-onebot`
+- `@im-more/dsh-milky`
+- `@im-more/dsh-slack`
+- `@im-more/dsh-zulip`
+- `@im-more/dsh-mail`
+- `@im-more/dsh-matrix`
+- `@im-more/dsh-line`
+- `@im-more/dsh-whatsapp`
+- `@im-more/dsh-wecom`
 
 ## 起步
 

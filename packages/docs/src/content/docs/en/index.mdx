@@ -9,6 +9,12 @@ hero:
 
 ## Install
 
+:::note[Rather not install it yourself? Let an agent do it]
+Hand the steps below to your agent:
+
+Read https://im-more.ilharper.com/llms.txt and install all the plugins, then tell me how to add a bot.
+:::
+
 dsh-im-more adds features on top of the official dsh-im suite, so before installing it:
 
 - Install and enable `@deepseek-ai/dsh-im-bundle` on DeepSeek Harness's **Plugins** page.
@@ -25,6 +31,28 @@ The dsh-im-more plugin list then appears.
 Install `dsh-im-more` and at least one platform plugin from the index, and enable them; the im-more button then appears in the sidebar immediately.
 
 ![The dsh-im-more index](../../../assets/market.png)
+
+### Manual install
+
+```sh
+dsh plugin --profile web add @deepseek-ai/dsh-im-bundle dsh-im-more <platform plugin>
+```
+
+Available platform plugins:
+
+- `@im-more/dsh-telegram`
+- `@im-more/dsh-discord`
+- `@im-more/dsh-dingtalk`
+- `@im-more/dsh-kook`
+- `@im-more/dsh-onebot`
+- `@im-more/dsh-milky`
+- `@im-more/dsh-slack`
+- `@im-more/dsh-zulip`
+- `@im-more/dsh-mail`
+- `@im-more/dsh-matrix`
+- `@im-more/dsh-line`
+- `@im-more/dsh-whatsapp`
+- `@im-more/dsh-wecom`
 
 ## Get started
 
