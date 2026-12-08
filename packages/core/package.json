@@ -1,6 +1,6 @@
 {
   "name": "dsh-im-more",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "More adapters for official dsh-im, including OneBot, Milky, Telegram, Slack, Discord, DingTalk, KOOK, Zulip, Mail, Matrix, LINE, WhatsApp, WeCom",
   "homepage": "https://github.com/ilharp/dsh-im-more",
   "repository": {

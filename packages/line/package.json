@@ -1,6 +1,6 @@
 {
   "name": "@im-more/dsh-line",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "LINE adapter for official dsh-im of DeepSeek Harness",
   "homepage": "https://github.com/ilharp/dsh-im-more",
   "repository": {
