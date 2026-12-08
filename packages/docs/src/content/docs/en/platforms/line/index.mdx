@@ -1,0 +1,30 @@
+---
+title: Get started
+---
+
+Connect LINE Messaging API with a channel's credentials from the LINE Developers console.
+
+## Create the bot
+
+1. Register at the [LINE Developers console](https://developers.line.biz/console/), create a new Provider, create a Channel of type Messaging API in it, and fill in the details.
+2. Find the Channel secret on the Basic settings page.
+3. At the bottom of the Messaging API page, click Issue under Channel access token to create a token.
+4. If the bot should join group chats, click Edit next to Allow bot to join group chats and choose Allow for the first radio pair under Toggle features.
+5. At the bottom of the Messaging API page, edit Auto-reply messages or Greeting messages as needed to turn the platform's built-in replies off or on.
+6. Configure an allowlist IP under Security.
+
+Reference: [https://developers.line.biz/en/docs/messaging-api/getting-started/](https://developers.line.biz/en/docs/messaging-api/getting-started/)
+
+## Set up the callback
+
+On the Messaging API page, check Use webhook and enter "public URL + Webhook path" as the Webhook URL. The bot must be running before the platform can verify it.
+
+## Fill in the settings
+
+| Field | What to enter |
+| --- | --- |
+| Bot user ID | Required. The channel's bot user ID, like `U…`. |
+| Public URL | Required. The https address LINE can call back to, like `https://im.example.com`. |
+| Channel access token | Required. The long-lived channel access token of Messaging API. |
+| Channel secret | Required. The Channel secret on the Basic settings page, used to verify Webhook signatures. |
+| Webhook path | Defaults to `/line/webhook`. |

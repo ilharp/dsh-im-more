@@ -1,0 +1,30 @@
+---
+title: 起步
+---
+
+用 Meta 开发者平台的 Cloud API 凭据接入。
+
+## 创建机器人
+
+1. 前往[商务平台](https://business.facebook.com/)创建业务账户，并在[业务设置](https://business.facebook.com/settings/security)完成组织验证。
+2. 参照[官方入门指南](https://developers.facebook.com/docs/whatsapp/cloud-api/get-started)进行操作。
+3. 阅读 [Business API 概览](https://developers.facebook.com/docs/whatsapp/business-management-api/get-started)，创建系统用户访问口令，在 Available Permissions 中勾选 `whatsapp_business_messaging` 和 `whatsapp_business_management`。在当前页面，点击 Add assets，在左侧 Apps 菜单选中创建的 App，勾选 Develop app，点击 Save changes。
+4. 在[应用面板](https://developers.facebook.com)，左侧切换至 设置-基本 页面，点击应用密钥右侧的显示按钮，复制密钥。
+5. 在应用的 WhatsApp > API Setup 页面复制 Phone Number ID。
+
+参考文档：[https://developers.facebook.com/docs/whatsapp/cloud-api/get-started](https://developers.facebook.com/docs/whatsapp/cloud-api/get-started)
+
+## 配置回调
+
+1. 在官方入门指南第三步配置 Webhooks 中，Callback URL 填写公网地址加 `/whatsapp`，Verify token 可填写随机的字符串，与配置项保持一致，启用插件后点击 Verify and save。
+2. 点击 Webhook 字段右侧的管理，在 messages 一行打勾。
+
+## 填写配置
+
+| 字段 | 填什么 |
+| --- | --- |
+| Phone Number ID | 必填。WhatsApp Business 账号的电话号码 ID。 |
+| Webhook 路径 | 默认 `/whatsapp/webhook`。 |
+| 系统用户令牌 | 必填。永久访问令牌（System User Token）。 |
+| 校验令牌 | 必填。Webhook 订阅时自定义的 verify token。 |
+| 应用密钥 | 必填。应用的 App Secret，用于校验 Webhook 签名。 |

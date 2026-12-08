@@ -1,0 +1,40 @@
+---
+title: Get started
+---
+
+Connect Matrix as an Application Service.
+
+## Register the application service
+
+1. Write a `registry.yaml` following the [registration file format](https://spec.matrix.org/unstable/application-service-api/#registration):
+
+```yaml
+id: im-more                    # Application Service ID
+hs_token:                      # Any value, matching the configuration; keep it secret
+as_token:                      # Any value, matching the configuration; keep it secret
+url:                           # Your bot's address, usually https://your-public-host/matrix
+sender_localpart: im-more      # Must differ from the bot's ID
+namespaces:
+  users:
+    - exclusive: true
+      # The bot's userId goes here
+      regex: '@bot:matrix.example.org'
+```
+
+2. Add `registry.yaml` to your server (for Synapse, point `app_service_config_files` at it and restart).
+3. Install a plugin that accepts room invites on its own, or invite the bot in each room manually.
+
+Inbound callbacks need a public https address: the profile must provide a webServer, and the `url` in `registry.yaml` must point at it.
+
+Reference: [https://matrix-org.github.io/synapse/latest/application_services.html](https://matrix-org.github.io/synapse/latest/application_services.html)
+
+## Fill in the settings
+
+| Field | What to enter |
+| --- | --- |
+| Application service user ID | Required. The bot's virtual user in the registration file, like `@bot:example.org`; the server name and local part are parsed from it. |
+| Homeserver URL | Required. The Homeserver root URL, like `https://matrix.example.org`. |
+| AS Token | Required. The registration file's `as_token`. |
+| HS Token | Required. The registration file's `hs_token`, used to verify inbound transactions. |
+| Inbound path | Defaults to `/matrix`. Prefix of the application service's inbound route. |
+| Auto-join invited rooms | On by default. |

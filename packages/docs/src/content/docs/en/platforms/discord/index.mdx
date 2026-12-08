@@ -1,0 +1,20 @@
+---
+title: Get started
+---
+
+Connect Discord with the Bot Token from the Discord Developer Portal.
+
+## Create the bot
+
+1. Go to [https://discord.com/developers/applications](https://discord.com/developers/applications), log in and create an application.
+2. Click "Bot" and create a new bot, save the token from this page (do not disclose it).
+3. To invite the bot to your server, click "OAuth2" and check Bot along with the required permissions in the URL generator.
+4. Open the generated link and select a server you have admin permissions for.
+5. Back on the "Bot" page, turn on **MESSAGE CONTENT INTENT** under **Privileged Gateway Intents**. The default intents already subscribe to `GUILD_MESSAGES`, but Discord requires enabling this in the developer portal as well; without it the bot comes online yet receives no ordinary messages.
+
+## Fill in the settings
+
+| Field | What to enter |
+| --- | --- |
+| Bot user ID | Required. The bot's user ID, copied with the developer mode "Copy User ID". |
+| Bot token | Required. The token from the Bot page's Reset Token. |

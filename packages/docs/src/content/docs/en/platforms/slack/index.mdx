@@ -1,0 +1,61 @@
+---
+title: Get started
+---
+
+Connect Slack with a Slack App's Bot Token and App-Level Token (Socket Mode).
+
+## Create the bot
+
+1. Prepare a [Slack](https://slack.com/signin) account and workspace.
+2. Go to the [app dashboard](https://api.slack.com/apps), click "Create New App" > "From Scratch", fill in the app name and the workspace to add (an app handles the events of one workspace), and click "Create App".
+3. Under "App-Level Tokens", click the Generate button, name the token, select `connections:write` in the dropdown below, click the green Generate button, and click Copy in the dialog.
+4. Open "Socket Mode" on the left and check "Enable Socket Mode"; then open "Event Subscriptions" and check "Enable Events".
+5. Under "Subscribe to bot events", check the events (see the recommended list below) and click the green "Save Changes" button.
+6. Open "OAuth & Permissions" and add the scopes under "Bot Token Scopes" (see the recommended list below).
+7. Click "Install to Workspace" at the top of the page, click Allow, and copy the "Bot User OAuth Token".
+8. In the workspace, @-mention the bot name, or right-click the channel details and add the app under Integrations — Add apps.
+
+Reference: [https://api.slack.com/authentication/token-types](https://api.slack.com/authentication/token-types)
+
+### Recommended events
+
+- channel_archive
+- channel_created
+- channel_deleted
+- channel_left
+- channel_rename
+- member_joined_channel
+- member_left_channel
+- message.channels
+- message.groups
+- message.im
+- reaction_added
+- reaction_removed
+- team_join
+
+### Recommended scopes
+
+- channels:history
+- channels:read
+- channels:write.invites
+- chat:write
+- chat:write.customize
+- chat:write.public
+- files:read
+- files:write
+- groups:history
+- groups:read
+- groups:write
+- im:history
+- im:write
+- reactions:read
+- reactions:write
+- users:read
+
+## Fill in the settings
+
+| Field | What to enter |
+| --- | --- |
+| Bot user ID | Required. The bot's member ID, like `U0123456789`. |
+| Bot token | Required. The `xoxb-` token from the OAuth page after installing. |
+| App-Level Token | Required. The `xapp-` token for Socket Mode. |

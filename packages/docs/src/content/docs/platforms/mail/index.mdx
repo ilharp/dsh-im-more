@@ -1,0 +1,57 @@
+---
+title: 起步
+---
+
+通过 IMAP 收信、SMTP 发信，用邮箱账号接入。
+
+## 准备邮箱
+
+1.「邮箱账号」对应你的邮箱账号，「密码」对应你的授权码。
+2.「IMAP 服务器」对应接收服务器，「SMTP 服务器」对应发送服务器，需要分别填写对应的 host 和 port。
+3. 不同邮箱服务获取授权码的方式也有所不同，可以参考下面的主流邮件服务进行配置。
+
+### QQ 邮箱
+
+- 接收服务器：`imap.qq.com`，端口号 `993`
+- 发送服务器：`smtp.qq.com`，端口号 `465` 或 `587`
+- 参考：[什么是授权码，它又是如何设置？](https://service.mail.qq.com/detail/0/75)
+
+### 网易 163 邮箱
+
+:::danger
+由于 [satorijs/satori#204](https://github.com/satorijs/satori/issues/204)，暂时无法正常接入网易 (163, 126) 邮箱。
+:::
+
+- 接收服务器：`imap.163.com`，端口号 `993`
+- 发送服务器：`smtp.163.com`，端口号 `465` 或 `994`
+- 参考：[网易邮箱 IMAP 服务](https://mail.163.com/html/110127_imap/index.htm)
+
+### Outlook
+
+:::danger
+[Outlook 现仅支持 OAuth 验证](https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online)。
+:::
+
+- 接收服务器：`outlook.office365.com`，端口号 `993`
+- 发送服务器：`smtp-mail.outlook.com`，端口号 `587`
+- 参考：[Outlook.com 的 POP、IMAP 和 SMTP 设置](https://support.microsoft.com/zh-cn/office/outlook-com-%E7%9A%84-pop-imap-%E5%92%8C-smtp-%E8%AE%BE%E7%BD%AE-d088b986-291d-42b8-9564-9c414e2aa040)
+
+### Gmail
+
+- 接收服务器：`imap.gmail.com`，端口号 `993`
+- 发送服务器：`smtp.gmail.com`，端口号 `465`
+- 参考：[通过其他电子邮件平台查看 Gmail](https://support.google.com/mail/answer/7126229)
+
+## 填写配置
+
+| 字段 | 填什么 |
+| --- | --- |
+| 邮箱账号 | 必填。登录名，通常是邮箱地址；发件人地址默认也是它。 |
+| 密码 | 必填。邮箱密码或应用专用密码。 |
+| IMAP 服务器 | 必填。接收服务器，例如 `imap.example.com`。 |
+| IMAP 端口 | 默认 `993`。 |
+| IMAP 使用 TLS | 默认开启。 |
+| SMTP 服务器 | 必填。发送服务器，例如 `smtp.example.com`。 |
+| SMTP 端口 | 默认 `465`。 |
+| SMTP 使用 TLS | 默认开启。 |
+| 收件箱 | 默认 `INBOX`。监听的 IMAP 邮箱。 |

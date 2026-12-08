@@ -1,0 +1,26 @@
+---
+title: 起步
+---
+
+[OneBot](https://github.com/howmanybots/onebot) 是一个聊天机器人应用接口标准。
+
+## 部署协议端
+
+1. 运行一个实现了 OneBot 11 的协议端，并登录机器人要用的 QQ 号。
+2. 开启以下三种连接方式中的一种：正向 WebSocket（由本插件连接协议端）、反向 WebSocket 或 HTTP（由协议端连接本插件）。
+3. 如果协议端设置了 access token，或者为 HTTP 上报设置了 secret，把它们准备好。
+
+反向 WebSocket 与 HTTP 需要本机可被访问：profile 要有 webServer，协议端也要能连到它。
+
+参考文档：[https://github.com/botuniverse/onebot-11](https://github.com/botuniverse/onebot-11)
+
+## 填写配置
+
+| 字段 | 填什么 |
+| --- | --- |
+| 机器人 QQ 号 | 必填。协议端登录账号的 QQ 号。 |
+| 访问令牌 | 可留空。协议端配置的 access token；没设置就留空。 |
+| 签名密钥 | 可留空。HTTP 上报的 HMAC-SHA1 签名密钥；没设置就留空。 |
+| 协议端地址 | 使用 ws / http 时必填，例如 `http://127.0.0.1:3001`；ws-reverse 留空。 |
+| 连接方式 | 默认 `ws-reverse`。ws / http 由这里主动连接协议端；ws-reverse 与 http 需要本机可被访问。 |
+| 入站路径 | 默认 `/onebot`。ws-reverse / http 的入站路由。 |

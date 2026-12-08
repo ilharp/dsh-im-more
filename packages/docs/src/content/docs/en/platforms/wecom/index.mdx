@@ -1,0 +1,29 @@
+---
+title: Get started
+---
+
+Connect WeCom with the credentials of a self-built application.
+
+## Create the bot
+
+1. Go to [My Enterprise](https://work.weixin.qq.com/wework_admin/frame#profile) and copy the enterprise ID at the bottom of the page.
+2. Go to [App Management](https://work.weixin.qq.com/wework_admin/frame#apps) and click create application at the bottom, then fill in the app details.
+3. Copy the `AgentId` and look up the Secret.
+4. Back on the app page, find the developer interface section and configure the IP allowlist under "Trusted enterprise IPs".
+
+Reference: [https://developer.work.weixin.qq.com/document/path/90487](https://developer.work.weixin.qq.com/document/path/90487)
+
+## Set up the callback
+
+In the feature section, click "Set up API receiving", enter "public URL + `/wecom`" as the URL, and generate the Token and EncodingAESKey randomly. Get the bot running first, then click save on the "Receive API messages" page. A few minutes later, disable and enable the bot once so the platform details load.
+
+## Fill in the settings
+
+| Field | What to enter |
+| --- | --- |
+| AgentId | Required. The self-built application's AgentId, a positive integer. |
+| Corp ID (CorpID) | Required. The enterprise ID on the My Enterprise page. |
+| Callback path | Defaults to `/wecom`. |
+| App secret | Required. The self-built application's Secret. |
+| Callback token | Required. The Token configured on the message receiving page. |
+| Callback EncodingAESKey | Required. The EncodingAESKey configured on the message receiving page. |

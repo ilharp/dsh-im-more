@@ -1,0 +1,29 @@
+---
+title: 起步
+---
+
+用企业微信自建应用的凭据接入。
+
+## 创建机器人
+
+1. 前往[我的企业](https://work.weixin.qq.com/wework_admin/frame#profile)，复制页面下方企业 ID。
+2. 前往[应用管理](https://work.weixin.qq.com/wework_admin/frame#apps)页面下方点击创建应用，填写应用信息。
+3. 复制 `AgentId`，查看 Secret。
+4. 于页面左上角返回应用页面，在下方开发者接口板块点击「企业可信 IP」的「配置」，设置白名单 IP。
+
+参考文档：[https://developer.work.weixin.qq.com/document/path/90487](https://developer.work.weixin.qq.com/document/path/90487)
+
+## 配置回调
+
+在下方功能板块点击「设置 API 接收」，URL 填写公网地址后连接 `/wecom`，Token 和 EncodingAESKey 点击随机获取。先让机器人跑起来，再在「API 接收消息」页面点击保存。保存后过几分钟，推荐停用并启用一次机器人，让平台信息加载出来。
+
+## 填写配置
+
+| 字段 | 填什么 |
+| --- | --- |
+| AgentId | 必填。自建应用的 AgentId，是一串正整数。 |
+| 企业 ID（CorpID） | 必填。我的企业页的企业 ID。 |
+| 回调路径 | 默认 `/wecom`。 |
+| 应用 Secret | 必填。自建应用的 Secret。 |
+| 回调 Token | 必填。接收消息页配置的 Token。 |
+| 回调 EncodingAESKey | 必填。接收消息页配置的 EncodingAESKey。 |

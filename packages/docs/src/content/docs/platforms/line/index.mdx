@@ -1,0 +1,30 @@
+---
+title: 起步
+---
+
+用 LINE 开发者控制台的频道凭据接入 Messaging API。
+
+## 创建机器人
+
+1. 在 [LINE 开发者控制台](https://developers.line.biz/console/) 注册账号，创建一个新的 Provider，在 Provider 中创建一个 Channel，类型选择 Messaging API，输入相关信息。
+2. 在 Basic settings 页面找到 Channel secret。
+3. 在 Messaging API 页面底部 Channel access token 处点击 Issue 创建 token。
+4. 根据使用需求可在上方的 Allow bot to join group chats（允许机器人加入群组）处点击 Edit，在新页面中找到 Toggle features 一栏，第一对单选框选择 Allow。
+5. 在 Messaging API 页面底部，根据使用需求点击 Auto-reply messages 或者 Greeting messages 的修改按钮，在新页面中可设置是否启用平台自带的自动回复或问候消息。
+6. 在 Security 页面推荐配置白名单 IP。
+
+参考文档：[https://developers.line.biz/en/docs/messaging-api/getting-started/](https://developers.line.biz/en/docs/messaging-api/getting-started/)
+
+## 配置回调
+
+打开 Messaging API 页面，勾选 Use webhook，Webhook URL 填「公网地址 + Webhook 路径」。机器人要先跑起来，平台才会通过验证。
+
+## 填写配置
+
+| 字段 | 填什么 |
+| --- | --- |
+| Bot 用户 ID | 必填。频道的机器人用户 ID，形如 `U…`。 |
+| 公网地址 | 必填。能被 LINE 回调访问的 https 地址，例如 `https://im.example.com`。 |
+| 频道访问令牌 | 必填。Messaging API 的长期频道访问令牌。 |
+| 频道密钥 | 必填。Basic settings 页面的 Channel secret，用于校验 Webhook 签名。 |
+| Webhook 路径 | 默认 `/line/webhook`。 |

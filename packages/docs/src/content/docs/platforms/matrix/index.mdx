@@ -1,0 +1,40 @@
+---
+title: 起步
+---
+
+以应用服务（Application Service）身份接入 Matrix。
+
+## 注册应用服务
+
+1. 参考[注册文件格式](https://spec.matrix.org/unstable/application-service-api/#registration)编写 `registry.yaml` 文件：
+
+```yaml
+id: im-more                    # Application Service 的 ID
+hs_token:                      # 填入任意内容，与配置文件相对应，请确保不会泄漏
+as_token:                      # 填入任意内容，与配置文件相对应，请确保不会泄漏
+url:                           # 你的机器人地址，通常是 https://你的公网地址/matrix
+sender_localpart: im-more      # 不能与机器人的 ID 相同
+namespaces:
+  users:
+    - exclusive: true
+      # 这里填入你的机器人的 userId
+      regex: '@bot:matrix.example.com'
+```
+
+2. 将 `registry.yaml` 添加进你的服务器（如 synapse 则使用 `app_service_config_files` 配置项来指向 `registry.yaml` 并重启服务器）。
+3. 安装一个能自动接受群组邀请的插件，或者在每个房间里手动邀请机器人。
+
+入站回调需要公网 https 地址；profile 要有 webServer，并把 `registry.yaml` 里的 `url` 指向它。
+
+参考文档：[https://matrix-org.github.io/synapse/latest/application_services.html](https://matrix-org.github.io/synapse/latest/application_services.html)
+
+## 填写配置
+
+| 字段 | 填什么 |
+| --- | --- |
+| 应用服务用户 ID | 必填。注册文件里的机器人虚拟用户，形如 `@bot:example.org`；服务器名与本地部分从这里解析。 |
+| Homeserver 地址 | 必填。Homeserver 根地址，例如 `https://matrix.example.org`。 |
+| AS Token | 必填。注册文件的 `as_token`。 |
+| HS Token | 必填。注册文件的 `hs_token`，用于校验入站事务。 |
+| 入站路径 | 默认 `/matrix`。应用服务入站路由的前缀。 |
+| 自动加入被邀请的房间 | 默认开启。 |

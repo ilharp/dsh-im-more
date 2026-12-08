@@ -1,0 +1,20 @@
+---
+title: 起步
+---
+
+通过 Milky 协议连接 QQ 协议端。
+
+## 部署协议端
+
+1. 运行一个 Milky 协议端，开启它的 HTTP 服务，并登录机器人要用的 QQ 号。
+2. 记下协议端的根地址，以及它的 access_token（如果设置了的话）。
+
+参考文档：[https://milky.ntqqrev.org/](https://milky.ntqqrev.org/)
+
+## 填写配置
+
+| 字段 | 填什么 |
+| --- | --- |
+| 机器人 QQ 号 | 必填。协议端登录账号的 QQ 号，必须与 `get_login_info.uin` 一致。 |
+| 协议端地址 | 必填。Milky 协议端根 URL，例如 `http://127.0.0.1:3000`；只使用它的 origin。 |
+| 访问令牌 | 可留空。协议端 access_token；留空表示没设置。 |

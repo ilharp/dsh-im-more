@@ -1,0 +1,26 @@
+---
+title: Get started
+---
+
+[OneBot](https://github.com/howmanybots/onebot) is a chat bot application interface standard.
+
+## Deploy the protocol endpoint
+
+1. Run a protocol endpoint that implements OneBot 11, and log it in to the QQ account the bot should use.
+2. Enable one of three connections: a forward WebSocket (the plugin dials the endpoint), a reverse WebSocket, or HTTP (the endpoint dials the plugin).
+3. If the endpoint sets an access token or a secret for HTTP event reports, keep them at hand.
+
+A reverse WebSocket or HTTP needs this machine to be reachable: the profile must provide a webServer, and the endpoint must be able to connect to it.
+
+Reference: [https://github.com/botuniverse/onebot-11](https://github.com/botuniverse/onebot-11)
+
+## Fill in the settings
+
+| Field | What to enter |
+| --- | --- |
+| Bot QQ number | Required. The QQ number the protocol endpoint is logged in to. |
+| Access token | Optional. The access token configured on the endpoint; leave it empty when unset. |
+| Signing secret | Optional. The HMAC-SHA1 signing secret of HTTP event reports; leave it empty when unset. |
+| Endpoint URL | Required for ws / http, like `http://127.0.0.1:3001`; empty for ws-reverse. |
+| Connection | Defaults to `ws-reverse`. ws / http dial the endpoint from here; ws-reverse and http need this machine to be reachable. |
+| Inbound path | Defaults to `/onebot`. The inbound route for ws-reverse / http. |

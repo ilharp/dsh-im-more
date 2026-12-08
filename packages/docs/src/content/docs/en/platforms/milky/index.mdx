@@ -1,0 +1,20 @@
+---
+title: Get started
+---
+
+Connect a QQ protocol endpoint through the Milky protocol.
+
+## Deploy the protocol endpoint
+
+1. Run a Milky protocol endpoint, enable its HTTP service, and log it in to the QQ account the bot should use.
+2. Note the endpoint's root address and its access_token, if one is set.
+
+Reference: [https://milky.ntqqrev.org/](https://milky.ntqqrev.org/)
+
+## Fill in the settings
+
+| Field | What to enter |
+| --- | --- |
+| Bot QQ number | Required. The QQ number the protocol endpoint is logged in to; it must equal `get_login_info.uin`. |
+| Endpoint URL | Required. The Milky endpoint root URL, like `http://127.0.0.1:3000`; only its origin is used. |
+| Access token | Optional. The endpoint's access_token; empty means none is set. |

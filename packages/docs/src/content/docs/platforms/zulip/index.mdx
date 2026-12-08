@@ -1,0 +1,21 @@
+---
+title: 起步
+---
+
+用 Zulip 机器人的邮箱与 API Key 接入。
+
+## 创建机器人
+
+1. 登录自己的 Zulip 社群，右上角设置按钮选择「个人设置」，在弹窗左侧进入「机器人」，点击「新增机器人」，输入相关信息后点击新增。
+2. 在界面中找到新创建的机器人，复制机器人邮箱，复制 API KEY。
+
+参考文档：[https://zulip.com/api/create-bot](https://zulip.com/api/create-bot)
+
+## 填写配置
+
+| 字段 | 填什么 |
+| --- | --- |
+| 机器人邮箱 | 必填。机器人账号的登录邮箱，形如 `xxx-bot@zulip.example.com`。 |
+| Zulip 地址 | 必填。Zulip 服务器的根地址，例如 `https://chat.example.com`。 |
+| API Key | 必填。机器人账号的 API Key。 |
+| 订阅全部公开流 | 默认关闭。开启后机器人监听所有公开主题流。 |

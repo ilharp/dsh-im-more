@@ -1,0 +1,26 @@
+---
+title: 起步
+---
+
+用 @BotFather 创建的 Bot Token 接入 Telegram。
+
+## 创建机器人
+
+1. 搜索 @botfather（有个官方认证的符号）并进入聊天界面。
+2. 输入 `/start` 后，会出现一个使用菜单，你可以使用这里指令对你的机器人进行配置。
+3. 要创建一个机器人，请点击 `/newbot`，并根据系统提示完成创建流程。
+4. 使用 `/setprivacy` 关闭 Privacy Mode（设置为 DISABLED，不然机器人只能收到特定消息）。
+5. 创建完毕后，你会获得一个 token（请注意不要泄露）。
+
+参考文档：[https://core.telegram.org/bots](https://core.telegram.org/bots)
+
+:::tip
+如果启动机器人后发现收不到不带 `/` 的消息，这很可能是 Privacy Mode 没有关闭。改完设置后，请尝试将机器人从群组中移除后重新加入。
+:::
+
+## 填写配置
+
+| 字段 | 填什么 |
+| --- | --- |
+| 机器人 ID | 必填。Bot Token 冒号前的数字部分，例如 `123456789`。 |
+| Bot Token | 必填。@BotFather 发放的完整 Token，形如 `123456789:AA…`。机器人 ID 必须与它冒号前的部分一致。 |

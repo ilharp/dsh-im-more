@@ -1,0 +1,30 @@
+---
+title: Get started
+---
+
+Connect WhatsApp Cloud API with credentials from the Meta developer platform.
+
+## Create the bot
+
+1. Create a business account on the [Business Platform](https://business.facebook.com/), and complete organization verification under [Business Settings](https://business.facebook.com/settings/security).
+2. Follow the [official getting started guide](https://developers.facebook.com/docs/whatsapp/cloud-api/get-started).
+3. Read the [Business API overview](https://developers.facebook.com/docs/whatsapp/business-management-api/get-started), create a system user access token, and check `whatsapp_business_messaging` and `whatsapp_business_management` under Available Permissions. On the same page, click Add assets, select the app you created under Apps on the left, check Develop app, and click Save changes.
+4. In the [app dashboard](https://developers.facebook.com), switch to Settings > Basic on the left and click the reveal button next to the app secret to copy it.
+5. Copy the Phone Number ID from the app's WhatsApp > API Setup page.
+
+Reference: [https://developers.facebook.com/docs/whatsapp/cloud-api/get-started](https://developers.facebook.com/docs/whatsapp/cloud-api/get-started)
+
+## Set up the callback
+
+1. In step 3 of the official getting started guide, under Configure Webhooks, enter "public URL + `/whatsapp`" as the Callback URL, and any random string as the Verify token that matches the setting. Click Verify and save once the bot is running.
+2. Click Manage next to the Webhook field and check the messages row.
+
+## Fill in the settings
+
+| Field | What to enter |
+| --- | --- |
+| Phone Number ID | Required. The phone number ID of the WhatsApp Business account. |
+| Webhook path | Defaults to `/whatsapp/webhook`. |
+| System user token | Required. The permanent access token (System User Token). |
+| Verify token | Required. The verify token you chose when subscribing the Webhook. |
+| App secret | Required. The app's App Secret, used to verify Webhook signatures. |
