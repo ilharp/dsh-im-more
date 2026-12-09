@@ -174,6 +174,9 @@ function cellOf(
     font-size: var(--sl-text-sm);
     width: max-content;
     min-width: 100%;
+    /* `--sl-color-white` is the highest-contrast foreground in either theme, so
+       one tint lightens the dark theme and darkens the light one. */
+    --matrix-tint: color-mix(in srgb, var(--sl-color-white) 5%, transparent);
   }
 
   .matrix th,
@@ -277,4 +280,117 @@ function cellOf(
     font-size: var(--sl-text-xs);
     color: var(--sl-color-gray-3);
   }
+
+  /* Hover crosshair. The script marks the hovered row and column, and these two
+     full-cover gradients stay transparent until a mark sets its tint. Tints are
+     `background-image` rather than `background-color` so the sticky label column
+     keeps its opaque fill and no scrolled cell shows through it. */
+  .matrix tbody th,
+  .matrix tbody td {
+    background-image:
+      linear-gradient(var(--matrix-row, transparent) 0 0),
+      linear-gradient(var(--matrix-column, transparent) 0 0);
+  }
+
+  .matrix tbody tr.is-row-hover > * {
+    --matrix-row: var(--matrix-tint);
+  }
+
+  .matrix tbody .is-column-hover {
+    --matrix-column: var(--matrix-tint);
+  }
 </style>
+
+<script>
+  /**
+   * Marks the hovered row and column so the crosshair styles tint them.
+   *
+   * CSS can express the row (`tr:hover`) but not "the column of the hovered
+   * cell", which would need one selector per column. Marking the cells here
+   * keeps the stylesheet independent of the platform count. The header and the
+   * spanning group rows never respond.
+   *
+   * @param table - Matrix table to instrument; safe to call twice on one table.
+   */
+  function initMatrix(table: HTMLTableElement) {
+    // Idempotent, so a future view-transition hook can call this again.
+    if (table.dataset.matrixHover === 'on') return
+    table.dataset.matrixHover = 'on'
+
+    const body = table.tBodies[0]
+    /** Column index → that column's body cells; index 0 is the label column. */
+    const columns: HTMLElement[][] = []
+    for (const row of body.rows) {
+      for (let index = 1; index < row.cells.length; index += 1) {
+        const column = (columns[index] ??= [])
+        column.push(row.cells[index])
+      }
+    }
+
+    let hoveredRow: HTMLTableRowElement | null = null
+    let hoveredColumn = 0
+    let pointer: { x: number; y: number } | null = null
+
+    const paint = (target: EventTarget | null) => {
+      const cell = target instanceof Element ? target.closest('td, th') : null
+      const row = cell?.parentElement ?? null
+      // Header cells, the spanning group rows and everything outside the table
+      // leave the matrix unmarked.
+      const active =
+        row instanceof HTMLTableRowElement &&
+        row.parentElement === body &&
+        !row.classList.contains('matrix__group')
+          ? row
+          : null
+      const column =
+        active !== null &&
+        cell instanceof HTMLTableCellElement &&
+        cell.cellIndex > 0
+          ? cell.cellIndex
+          : 0
+
+      if (active !== hoveredRow) {
+        hoveredRow?.classList.remove('is-row-hover')
+        active?.classList.add('is-row-hover')
+        hoveredRow = active
+      }
+      if (column !== hoveredColumn) {
+        for (const element of columns[hoveredColumn] ?? []) {
+          element.classList.remove('is-column-hover')
+        }
+        hoveredColumn = column
+        for (const element of columns[hoveredColumn] ?? []) {
+          element.classList.add('is-column-hover')
+        }
+      }
+    }
+
+    table.addEventListener('pointerover', (event) => {
+      // Touch has no hover state, and a tap would leave a highlight behind.
+      if (event.pointerType === 'touch') return
+      pointer = { x: event.clientX, y: event.clientY }
+      paint(event.target)
+    })
+
+    table.addEventListener('pointerleave', () => {
+      pointer = null
+      paint(null)
+    })
+
+    // Scrolling moves cells under a stationary pointer without a pointer event.
+    table.parentElement?.addEventListener(
+      'scroll',
+      () => {
+        if (!pointer) return
+        paint(document.elementFromPoint(pointer.x, pointer.y))
+      },
+      { passive: true },
+    )
+  }
+
+  for (const table of document.querySelectorAll<HTMLTableElement>(
+    'table.matrix',
+  )) {
+    initMatrix(table)
+  }
+</script>
