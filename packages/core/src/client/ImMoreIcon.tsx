@@ -1,12 +1,12 @@
 /**
- * The im-more mark as the page draws it: the brand gradient, not a glyph that rides `currentColor`. The sidebar entry
- * uses the outline variant in `ImMoreIconOutline.tsx` instead.
+ * The im-more mark as large artwork: the brand gradient, not a glyph that rides `currentColor`. Every surface that
+ * seats a small mark draws the outline variant in `ImMoreIconOutline.tsx` instead.
  */
 import { useId } from 'react'
 
 /**
- * A per-instance `<linearGradient>` id: the mark repeats across the page heading, the bot cards, the empty state and
- * the add dialog's platform cards, and duplicate document ids would make every `url(#…)` resolve to the first instance.
+ * A per-instance `<linearGradient>` id: a document that draws the mark more than once would otherwise make every
+ * `url(#…)` resolve to the first instance.
  * @returns a document-unique gradient id.
  */
 const useMarkId = (): string => `imMoreMark_${useId().replace(/[^\w-]/g, '')}`

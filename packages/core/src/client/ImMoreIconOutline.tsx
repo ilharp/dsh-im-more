@@ -1,20 +1,28 @@
-/** The im-more project mark as a hairline glyph for the sidebar entry; the page surfaces use the filled `ImMoreIcon`. */
-import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
+/**
+ * The im-more project mark as a hairline glyph: the sidebar entry, the page heading and the empty state draw it, at the
+ * edge the slot asks for or the size the caller's class gives. The filled variant in `ImMoreIcon.tsx` is the large
+ * artwork form.
+ */
 
 /**
- * Render the project mark as a hairline glyph at the size the sidebar asks for; the sidebar owns the row's accessible
- * label. The path is the mark's standard geometry flattened to fill the 1024 box and stroked instead of filled;
- * `non-scaling-stroke` pins the line to one device pixel at every size, as the product glyphs do, and `currentColor`
- * keeps it legible on the surface.
- * @param props - the sidebar's icon share: the requested edge and whether the panel is selected.
- * @returns the decorative icon.
+ * Render the project mark as a hairline glyph.
+ * @param props - the mark's share: the edge in pixels, or the layout class sizing it.
+ * @returns the decorative glyph.
  */
-export function ImMoreIconOutline({ size }: PropsRuntime<'sidebar.panellist'>) {
+export function ImMoreIconOutline({
+  size,
+  className,
+}: {
+  /** Edge in pixels for a slot that sizes its icons; absent, the layout class owns the size. */
+  readonly size?: number
+  /** Layout class placing and sizing the glyph. */
+  readonly className?: string | undefined
+}) {
   return (
     <svg
       width={size}
       height={size}
+      className={className}
       viewBox="0 0 1024 1024"
       fill="none"
       stroke="currentColor"

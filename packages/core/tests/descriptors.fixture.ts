@@ -1,15 +1,19 @@
 /**
- * Descriptors the im-more specs use in place of the real platform packages'
- * `src/descriptor.ts` (the page only knows descriptors registered at runtime).
- * They mirror the real Telegram, OneBot, Matrix, Mail and Milky metadata.
+ * Platforms the im-more specs use in place of the real platform packages'
+ * `src/descriptor.ts` and browser entries (the page only knows what client
+ * plugins register at runtime). They mirror the real Telegram, OneBot, Matrix,
+ * Mail and Milky metadata. Telegram carries an icon and OneBot does not, so the
+ * specs cover both the platform mark and the project-mark fallback.
  */
+import type { PlatformClient } from '../src/shared/imMore.ts'
 import type { PlatformShared } from '../src/shared/fields.ts'
 
 /** Telegram, as `@im-more/dsh-telegram` describes it. */
-export const telegramDescriptor: PlatformShared = {
+export const telegramDescriptor: PlatformClient = {
   id: 'telegram',
   name: 'Telegram',
   intro: '用 @BotFather 创建的 Bot Token 接入 Telegram。',
+  icon: 'data:image/svg+xml,%3Csvg%3E%3C/svg%3E',
   fields: [
     {
       key: 'botId',

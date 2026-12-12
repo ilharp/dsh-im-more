@@ -26,13 +26,14 @@ import {
   Tag,
   Tooltip,
 } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PlatformShared } from '../shared/fields.ts'
+import type { PlatformClient } from '../shared/imMore.ts'
 import type {
   InjectFace,
   PropsLocale,
   PropsRuntime,
 } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { ImMoreIcon } from './ImMoreIcon.tsx'
+import { ImMoreIconOutline } from './ImMoreIconOutline.tsx'
+import { PlatformIcon } from './PlatformIcon.tsx'
 import { accessText, agentText, platformName, stateText } from './copy.ts'
 import type { Translate } from './copy.ts'
 import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
@@ -90,16 +91,19 @@ function RowMenuItem({
   )
 }
 
-/** One stored bot as a list row: the project mark, name, platform, state and summaries, switch and overflow menu. */
+/** One stored bot as a list row: the platform mark, name, platform, state and summaries, switch and overflow menu. */
 function BotRow({
   t,
   bot,
+  icon,
   platformLabel,
   onAction,
   setEnabled,
 }: {
   readonly t: Translate
   readonly bot: ImBotView
+  /** The icon its platform registered, if any. */
+  readonly icon: string | undefined
   readonly platformLabel: string
   readonly onAction: (action: RowAction, id: ImBotId) => void
   readonly setEnabled: (id: ImBotId, enabled: boolean) => Promise<void>
@@ -155,7 +159,7 @@ function BotRow({
     <li className={css.card} data-bot-id={bot.id}>
       <div className={css.cardHead}>
         <span className={css.cardIcon} aria-hidden="true">
-          <ImMoreIcon className={css.avatar} />
+          <PlatformIcon icon={icon} className={css.avatar} />
         </span>
         <div className={css.cardMain}>
           <div className={css.titleRow}>
@@ -303,11 +307,11 @@ export function ImMorePage(props: ImMorePageProps): ReactNode {
   const [dialog, setDialog] = useState<Dialog | undefined>()
   const [readiness, startCheck] = useReadinessCheck(check)
   useEffect(() => watch(), [watch])
-  const platforms = useMemo<readonly PlatformShared[]>(
+  const platforms = useMemo<readonly PlatformClient[]>(
     () =>
       (snapshot?.platforms ?? []).flatMap((id) => {
-        const descriptor = byId.get(id)
-        return descriptor === undefined ? [] : [descriptor]
+        const platform = byId.get(id)
+        return platform === undefined ? [] : [platform]
       }),
     [byId, snapshot],
   )
@@ -375,7 +379,7 @@ export function ImMorePage(props: ImMorePageProps): ReactNode {
     if (bots.length === 0) {
       return (
         <div className={css.empty} role="status">
-          <ImMoreIcon className={css.emptyGlyph} />
+          <ImMoreIconOutline className={css.emptyGlyph} />
           <h2 className={css.emptyTitle}>{t('emptyTitle')}</h2>
           <p className={css.emptyText}>{t('emptyDescription')}</p>
           <Button
@@ -396,6 +400,7 @@ export function ImMorePage(props: ImMorePageProps): ReactNode {
             key={bot.id}
             t={t}
             bot={bot}
+            icon={byId.get(bot.platform)?.icon}
             platformLabel={platformName(byId.get(bot.platform), bot.platform)}
             setEnabled={setEnabled}
             onAction={openRowDialog}
@@ -412,7 +417,7 @@ export function ImMorePage(props: ImMorePageProps): ReactNode {
           <div className={css.pageHeading}>
             <div className={css.headingText}>
               <h1 className={css.titleLine}>
-                <ImMoreIcon className={css.titleIcon} />
+                <ImMoreIconOutline className={css.titleIcon} />
                 {t('title')}
               </h1>
               <p className={css.intro}>{t('intro')}</p>

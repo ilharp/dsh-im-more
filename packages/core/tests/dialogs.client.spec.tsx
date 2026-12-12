@@ -74,6 +74,25 @@ function field(label: string): HTMLInputElement {
   return box as HTMLInputElement
 }
 
+it('draws each platform icon on its card and the project mark for a platform without one', () => {
+  render(
+    <AddBotDialog
+      t={t}
+      actions={actions()}
+      descriptors={[telegramDescriptor, onebotDescriptor]}
+      workspaces={[]}
+      onClose={() => {}}
+    />,
+  )
+  const telegramCard = screen.getByRole('radio', { name: /Telegram/ })
+  expect(telegramCard.querySelector('img')?.getAttribute('src')).toBe(
+    telegram.icon,
+  )
+  const onebotCard = screen.getByRole('radio', { name: /OneBot 11/ })
+  expect(onebotCard.querySelector('img')).toBeNull()
+  expect(onebotCard.querySelector('svg[fill="none"]')).toBeTruthy()
+})
+
 it('walks the add wizard and sends the platform fields split into options and secret JSON', async () => {
   const actionsMock = actions()
   render(

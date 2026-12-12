@@ -7,7 +7,7 @@
  */
 import { Checkbox } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useCallback, useMemo, useState } from 'react'
-import type { PlatformShared } from '../shared/fields.ts'
+import type { PlatformClient } from '../shared/imMore.ts'
 import { needsWebServer, primaryFieldOf } from '../shared/fields.ts'
 import { encodeSecretJson } from '../shared/secret.ts'
 import type { ImMoreActions } from './actions.ts'
@@ -38,7 +38,7 @@ import {
   secretsOf,
   textOf,
 } from './formValues.ts'
-import { ImMoreIcon } from './ImMoreIcon.tsx'
+import { PlatformIcon } from './PlatformIcon.tsx'
 import { Readiness, useReadinessCheck } from './Readiness.tsx'
 import type { ImBotView } from './types.ts'
 
@@ -50,7 +50,7 @@ export interface AddBotDialogProps {
   readonly t: Translate
   readonly actions: Pick<ImMoreActions, 'create' | 'check' | 'dispatchChoices'>
   /** Descriptors of the registered platforms, offered in this order. */
-  readonly descriptors: readonly PlatformShared[]
+  readonly descriptors: readonly PlatformClient[]
   readonly workspaces: readonly WorkspaceChoice[]
   /** Close the dialog. */
   readonly onClose: () => void
@@ -182,7 +182,7 @@ export function AddBotDialog({
               value: item.id,
               title: item.name,
               description: item.intro,
-              icon: <ImMoreIcon className={css.choiceIconImage} />,
+              icon: <PlatformIcon icon={item.icon} className={css.choiceIconImage} />,
             }))}
           />
         </DialogFrame>

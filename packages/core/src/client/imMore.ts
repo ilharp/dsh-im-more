@@ -1,8 +1,7 @@
 /** The browser-side implementation of the `imMore` service the im-more page reads. */
 import type { Context } from '@deepseek-ai/cordis'
 import { Service } from '@deepseek-ai/cordis'
-import type { PlatformShared } from '../shared/fields.ts'
-import type { ImMore } from '../shared/imMore.ts'
+import type { ImMore, PlatformClient } from '../shared/imMore.ts'
 
 /**
  * The `imMore` service: the platform registry the im-more page renders from.
@@ -11,9 +10,9 @@ import type { ImMore } from '../shared/imMore.ts'
  * client plugin fails loudly.
  */
 export class ImMoreService extends Service implements ImMore {
-  private readonly descriptors = new Map<string, PlatformShared>()
+  private readonly platforms = new Map<string, PlatformClient>()
   private readonly listeners = new Set<() => void>()
-  private snapshotValue: readonly PlatformShared[] = []
+  private snapshotValue: readonly PlatformClient[] = []
 
   /**
    * Register the service on its provider's context; consumers reach it as
@@ -25,12 +24,12 @@ export class ImMoreService extends Service implements ImMore {
   }
 
   /**
-   * The registered descriptors, in registration order; the same array until a
+   * The registered platforms, in registration order; the same array until a
    * registration changes. A field so the page can pass it to
    * `useSyncExternalStore` as a bare function.
    * @returns the snapshot.
    */
-  readonly snapshot = (): readonly PlatformShared[] => this.snapshotValue
+  readonly snapshot = (): readonly PlatformClient[] => this.snapshotValue
 
   /**
    * Follow registration changes.
@@ -45,39 +44,39 @@ export class ImMoreService extends Service implements ImMore {
   }
 
   /**
-   * The descriptor of one platform.
+   * The platform one registration carries.
    * @param id - the platform id.
-   * @returns the descriptor, or undefined when no client plugin registered it.
+   * @returns the platform, or undefined when no client plugin registered it.
    */
-  descriptorOf(id: string): PlatformShared | undefined {
-    return this.descriptors.get(id)
+  platformOf(id: string): PlatformClient | undefined {
+    return this.platforms.get(id)
   }
 
   /**
-   * Add one platform's descriptor until the returned disposer removes it or
-   * the registering plugin unloads.
-   * @param descriptor - the platform to register.
+   * Add one platform until the returned disposer removes it or the registering
+   * plugin unloads.
+   * @param platform - the platform to register.
    * @returns the disposer.
-   * @throws when another descriptor already uses the platform id.
+   * @throws when another registration already uses the platform id.
    */
-  register(descriptor: PlatformShared): () => void {
+  register(platform: PlatformClient): () => void {
     return this.ctx.effect(() => {
-      if (this.descriptors.has(descriptor.id)) {
+      if (this.platforms.has(platform.id)) {
         throw new Error(
-          `im-more: platform ${descriptor.id} is already registered`,
+          `im-more: platform ${platform.id} is already registered`,
         )
       }
-      this.descriptors.set(descriptor.id, descriptor)
+      this.platforms.set(platform.id, platform)
       this.changed()
       return () => {
-        if (this.descriptors.delete(descriptor.id)) this.changed()
+        if (this.platforms.delete(platform.id)) this.changed()
       }
-    }, `imMore.register(${descriptor.id})`)
+    }, `imMore.register(${platform.id})`)
   }
 
   /** Rebuild the snapshot and wake the listeners after a registration change. */
   private changed(): void {
-    this.snapshotValue = [...this.descriptors.values()]
+    this.snapshotValue = [...this.platforms.values()]
     for (const listener of this.listeners) listener()
   }
 }

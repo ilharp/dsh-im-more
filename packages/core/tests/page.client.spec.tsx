@@ -22,7 +22,8 @@ import {
   telegramBot,
   workspaceStore,
 } from './fixtures.client.ts'
-import { telegramDescriptor } from './descriptors.fixture.ts'
+import { onebotDescriptor, telegramDescriptor } from './descriptors.fixture.ts'
+import type { PlatformClient } from '../src/shared/imMore.ts'
 import { botsActions } from '../src/client/actions.ts'
 import { ImMorePage } from '../src/client/BotsPage.tsx'
 import type { ImMorePageProps } from '../src/client/BotsPage.tsx'
@@ -37,6 +38,7 @@ afterEach(cleanup)
 function pageProps(
   state: ImBotsState,
   workspaces?: readonly { path: string; title: string }[],
+  descriptors: readonly PlatformClient[] = [telegramDescriptor],
 ) {
   const remote = fakeRemote({
     snapshots: [state.snapshot ?? snapshot],
@@ -46,7 +48,7 @@ function pageProps(
   const toasts = createBotToastSource()
   const props = {
     t,
-    platforms: fixtureRegistry(telegramDescriptor),
+    platforms: fixtureRegistry(...descriptors),
     useImBots: bindSnapshotSelector(stateStore(state)),
     useWorkspaces: bindSnapshotSelector(workspaceStore(workspaces)),
     ...botsActions(model, toasts),
@@ -66,9 +68,10 @@ function pageProps(
 function page(
   state: ImBotsState,
   workspaces?: readonly { path: string; title: string }[],
+  descriptors: readonly PlatformClient[] = [telegramDescriptor],
 ) {
   installResizeObserverStub()
-  const harness = pageProps(state, workspaces)
+  const harness = pageProps(state, workspaces, descriptors)
   const view = render(
     <>
       <ImMorePage {...harness.props} />
@@ -88,6 +91,42 @@ async function row(label = telegramBot.label): Promise<HTMLElement> {
   })
   return name.closest('li')!
 }
+
+it('draws the platform icon in the row and the project mark for a platform without one', async () => {
+  const onebotBot: ImBotView = {
+    ...telegramBot,
+    id: 'bot-onebot',
+    platform: 'onebot',
+    label: 'Relay',
+  }
+  page(
+    fullState({
+      snapshot: {
+        platforms: ['telegram', 'onebot'],
+        bots: [telegramBot, onebotBot],
+      },
+    }),
+    undefined,
+    [telegramDescriptor, onebotDescriptor],
+  )
+  const telegramRow = await row()
+  expect(telegramRow.querySelector('img')?.getAttribute('src')).toBe(
+    telegramDescriptor.icon,
+  )
+  const onebotRow = await row('Relay')
+  expect(onebotRow.querySelector('img')).toBeNull()
+  expect(onebotRow.querySelector('svg[fill="none"]')).toBeTruthy()
+})
+
+it('draws the project mark as a hairline glyph in the heading and the empty state', async () => {
+  const { view } = page(
+    fullState({ snapshot: { platforms: ['telegram'], bots: [] } }),
+  )
+  await screen.findByText(t('emptyTitle'))
+  // The gradient belongs to the filled artwork; neither page surface draws it.
+  expect(view.container.querySelector('linearGradient')).toBeNull()
+  expect(view.container.querySelectorAll('svg[fill="none"]')).toHaveLength(2)
+})
 
 it('renders only the bots of this project, with platform, state, access and agent summaries', async () => {
   const officialBot: ImBotView = {

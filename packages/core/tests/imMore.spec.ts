@@ -1,4 +1,4 @@
-/** The `imMore` service: platform registration, lookup, snapshots and duplicate refusal. */
+/** The `imMore` service: platform registration, lookup, snapshots, icons and duplicate refusal. */
 import { describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { ImMoreService } from '../src/client/imMore.ts'
@@ -10,17 +10,32 @@ function makeService(): ImMoreService {
 }
 
 describe('platform registry', () => {
-  it('registers descriptors in order and exposes them by id', () => {
+  it('registers platforms in order and exposes them by id', () => {
     const registry = makeService()
     expect(registry.snapshot()).toEqual([])
     registry.register(telegramDescriptor)
     registry.register(onebotDescriptor)
-    expect(registry.snapshot().map((descriptor) => descriptor.id)).toEqual([
+    expect(registry.snapshot().map((platform) => platform.id)).toEqual([
       'telegram',
       'onebot',
     ])
-    expect(registry.descriptorOf('onebot')).toBe(onebotDescriptor)
-    expect(registry.descriptorOf('matrix')).toBeUndefined()
+    expect(registry.platformOf('onebot')).toBe(onebotDescriptor)
+    expect(registry.platformOf('matrix')).toBeUndefined()
+  })
+
+  it('keeps the platform icon alongside the shared metadata', () => {
+    const registry = makeService()
+    registry.register(telegramDescriptor)
+    expect(telegramDescriptor.icon).toBeDefined()
+    expect(registry.platformOf('telegram')?.icon).toBe(
+      telegramDescriptor.icon,
+    )
+  })
+
+  it('leaves the icon absent for a platform that registers none', () => {
+    const registry = makeService()
+    registry.register(onebotDescriptor)
+    expect(registry.platformOf('onebot')?.icon).toBeUndefined()
   })
 
   it('keeps the snapshot array until a registration changes', () => {
@@ -34,7 +49,7 @@ describe('platform registry', () => {
     expect(registry.snapshot()).not.toBe(snapshot)
   })
 
-  it('removes a descriptor when its registration is disposed, once', () => {
+  it('removes a platform when its registration is disposed, once', () => {
     const registry = makeService()
     const listener = vi.fn()
     registry.subscribe(listener)
@@ -43,7 +58,7 @@ describe('platform registry', () => {
     dispose()
     dispose()
     expect(listener).toHaveBeenCalledTimes(2)
-    expect(registry.descriptorOf('telegram')).toBeUndefined()
+    expect(registry.platformOf('telegram')).toBeUndefined()
   })
 
   it('refuses a duplicate platform id', () => {
