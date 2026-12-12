@@ -4,7 +4,7 @@
  * secret records the Remote takes. Both dialogs share these rules, so a field
  * is checked the same way wherever it is edited.
  */
-import type { PlatformDescriptor, PlatformField } from '../shared/fields.ts'
+import type { PlatformShared, PlatformField } from '../shared/fields.ts'
 import { optionFieldsOf, secretFieldsOf } from '../shared/fields.ts'
 import type { Translate } from './copy.ts'
 import type { ImBotOptions, ImBotView } from './types.ts'
@@ -87,7 +87,7 @@ export function fieldProblemText(
  * @returns the non-empty scalar options, plus every boolean.
  */
 export function optionsOf(
-  descriptor: PlatformDescriptor,
+  descriptor: PlatformShared,
   values: FieldValues,
 ): ImBotOptions {
   const options: Record<string, string | number | boolean> = {}
@@ -111,7 +111,7 @@ export function optionsOf(
  * @returns the values keyed by field key; empty strings encode as absent.
  */
 export function secretsOf(
-  descriptor: PlatformDescriptor,
+  descriptor: PlatformShared,
   values: FieldValues,
 ): Readonly<Record<string, string>> {
   const secret: Record<string, string> = {}
@@ -128,7 +128,7 @@ export function secretsOf(
  * @returns the draft, with each field's default where the bot stores nothing.
  */
 export function initialValuesOf(
-  descriptor: PlatformDescriptor,
+  descriptor: PlatformShared,
   bot: ImBotView,
 ): FieldValues {
   const values: Record<string, string | boolean> = {}

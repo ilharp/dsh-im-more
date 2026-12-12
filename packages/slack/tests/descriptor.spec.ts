@@ -6,14 +6,14 @@ import {
   secretFieldsOf,
   optionsSchemaOf,
 } from 'dsh-im-more/shared'
-import type { PlatformDescriptor } from 'dsh-im-more/shared'
+import type { PlatformShared } from 'dsh-im-more/shared'
 import { descriptor } from '../src/descriptor.ts'
 
 /** A sample that satisfies every declared text pattern of this platform. */
 const TEXT_SEED = '12345678901234567890'
 
 /** Options that satisfy every required field of the platform. */
-function requiredSeedOf(platform: PlatformDescriptor): Record<string, string> {
+function requiredSeedOf(platform: PlatformShared): Record<string, string> {
   const seed: Record<string, string> = {}
   for (const field of optionFieldsOf(platform)) {
     if (!field.required || field.default !== undefined) continue

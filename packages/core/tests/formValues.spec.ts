@@ -8,7 +8,7 @@ import {
   optionsOf,
   secretsOf,
 } from '../src/client/formValues.ts'
-import type { PlatformDescriptor, PlatformField } from '../src/shared/fields.ts'
+import type { PlatformShared, PlatformField } from '../src/shared/fields.ts'
 
 /** Stand-in translator: renders the key and its parameters, so a test reads them. */
 const t: Translate = (key, params) =>
@@ -26,7 +26,7 @@ function textField(extra: Partial<PlatformField> = {}): PlatformField {
 }
 
 /** A descriptor carrying the fields one test needs. */
-function descriptorOf(fields: readonly PlatformField[]): PlatformDescriptor {
+function descriptorOf(fields: readonly PlatformField[]): PlatformShared {
   return { id: 'probe', name: 'Probe', intro: '', fields }
 }
 

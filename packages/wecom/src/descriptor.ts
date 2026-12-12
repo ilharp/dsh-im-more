@@ -1,6 +1,6 @@
-import type { PlatformDescriptor } from 'dsh-im-more/shared'
+import type { PlatformShared } from 'dsh-im-more/shared'
 
-export const descriptor: PlatformDescriptor = {
+export const descriptor: PlatformShared = {
   id: 'wecom',
   name: '企业微信',
   intro: '用企业微信自建应用的凭据接入。',

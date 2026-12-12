@@ -5,7 +5,7 @@
  * the whole JSON; decoding is strict so a bot whose secret drifted fails loud
  * with an actionable message instead of a cryptic adapter error.
  */
-import type { PlatformDescriptor, PlatformField } from './fields.ts'
+import type { PlatformShared, PlatformField } from './fields.ts'
 import { fieldOf, secretFieldsOf } from './fields.ts'
 
 /** Version of the JSON secret format; bump only with a migration plan. */
@@ -30,7 +30,7 @@ export class SecretFormatError extends Error {
  * @returns the JSON string.
  */
 export function encodeSecretJson(
-  descriptor: PlatformDescriptor,
+  descriptor: PlatformShared,
   values: Readonly<Record<string, string>>,
 ): string {
   const secret: Record<string, string> = {}
@@ -51,7 +51,7 @@ export function encodeSecretJson(
  *   field missing, an unknown field present, or a present value empty.
  */
 export function decodeSecretJson(
-  descriptor: PlatformDescriptor,
+  descriptor: PlatformShared,
   secret: string,
 ): SecretValues {
   const name = descriptor.name
@@ -138,7 +138,7 @@ export function secretValue(values: SecretValues, key: string): string {
  */
 export function requiredSecretValue(
   values: SecretValues,
-  descriptor: PlatformDescriptor,
+  descriptor: PlatformShared,
   key: string,
 ): string {
   const value = values[key]

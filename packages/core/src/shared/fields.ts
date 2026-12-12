@@ -1,7 +1,7 @@
 /**
  * Types and accessors of the platform field metadata.
  *
- * One `PlatformDescriptor` per `@im-more` platform drives three consumers from
+ * One `PlatformShared` per `@im-more` platform drives three consumers from
  * one source: the connector's `options` schema (host), the WebUI forms
  * (browser), and the tests that keep both in step. Scalars only — the official
  * connector snapshot returns scalar options to the browser, and nested values
@@ -55,7 +55,7 @@ export interface PlatformField {
 }
 
 /** One `@im-more` platform as both the connector and the WebUI describe it. */
-export interface PlatformDescriptor {
+export interface PlatformShared {
   /** Platform registration id, also every bot's `platform`. */
   readonly id: string
   /** Chinese display name. */
@@ -71,7 +71,7 @@ export interface PlatformDescriptor {
 }
 
 /** Field that is the platform's `appId` — the first one, by contract. */
-export function primaryFieldOf(descriptor: PlatformDescriptor): PlatformField {
+export function primaryFieldOf(descriptor: PlatformShared): PlatformField {
   const field = descriptor.fields[0]
   if (field === undefined || field.primary !== true) {
     throw new Error(
@@ -83,21 +83,21 @@ export function primaryFieldOf(descriptor: PlatformDescriptor): PlatformField {
 
 /** Fields whose values go into the JSON secret. */
 export function secretFieldsOf(
-  descriptor: PlatformDescriptor,
+  descriptor: PlatformShared,
 ): readonly PlatformField[] {
   return descriptor.fields.filter((field) => field.secret === true)
 }
 
 /** Fields whose values go into the bot record's scalar options. */
 export function optionFieldsOf(
-  descriptor: PlatformDescriptor,
+  descriptor: PlatformShared,
 ): readonly PlatformField[] {
   return descriptor.fields.filter((field) => field.secret !== true)
 }
 
 /** One field by key, or undefined. */
 export function fieldOf(
-  descriptor: PlatformDescriptor,
+  descriptor: PlatformShared,
   key: string,
 ): PlatformField | undefined {
   return descriptor.fields.find((field) => field.key === key)
@@ -110,7 +110,7 @@ export function fieldOf(
  * @param options - the platform's resolved options.
  */
 export function needsWebServer(
-  descriptor: PlatformDescriptor,
+  descriptor: PlatformShared,
   options: Readonly<Record<string, unknown>>,
 ): boolean {
   if (descriptor.needsWebServer === true) return true

@@ -1,6 +1,6 @@
-import type { PlatformDescriptor } from 'dsh-im-more/shared'
+import type { PlatformShared } from 'dsh-im-more/shared'
 
-export const descriptor: PlatformDescriptor = {
+export const descriptor: PlatformShared = {
   id: 'dingtalk',
   name: '钉钉',
   intro: '用钉钉企业内部应用的 AppKey 和 Secret 接入。',

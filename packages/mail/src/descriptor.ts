@@ -1,6 +1,6 @@
-import type { PlatformDescriptor } from 'dsh-im-more/shared'
+import type { PlatformShared } from 'dsh-im-more/shared'
 
-export const descriptor: PlatformDescriptor = {
+export const descriptor: PlatformShared = {
   id: 'mail',
   name: '邮件',
   intro: '通过 IMAP 收信、SMTP 发信，用邮箱账号接入。',

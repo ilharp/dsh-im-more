@@ -1,6 +1,6 @@
-import type { PlatformDescriptor } from 'dsh-im-more/shared'
+import type { PlatformShared } from 'dsh-im-more/shared'
 
-export const descriptor: PlatformDescriptor = {
+export const descriptor: PlatformShared = {
   id: 'discord',
   name: 'Discord',
   intro: '用 Discord 开发者门户的 Bot Token 接入 Discord。',

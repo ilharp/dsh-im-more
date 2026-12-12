@@ -1,6 +1,6 @@
-import type { PlatformDescriptor } from 'dsh-im-more/shared'
+import type { PlatformShared } from 'dsh-im-more/shared'
 
-export const descriptor: PlatformDescriptor = {
+export const descriptor: PlatformShared = {
   id: 'line',
   name: 'LINE',
   intro: '用 LINE 开发者控制台的频道凭据接入 Messaging API。',

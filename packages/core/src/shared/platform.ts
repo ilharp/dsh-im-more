@@ -16,7 +16,7 @@ import {
   readinessIncomplete,
   readinessIssue,
 } from './check.ts'
-import type { PlatformDescriptor } from './fields.ts'
+import type { PlatformShared } from './fields.ts'
 import { primaryFieldOf } from './fields.ts'
 import type { ResolvedPlatformOptions } from './schema.ts'
 import { optionsSchemaOf } from './schema.ts'
@@ -79,7 +79,7 @@ export interface ImMorePlatformInput {
  * @throws when the primary option differs from the bot record's `appId`.
  */
 export function assertPrimaryMatchesAppId(
-  descriptor: PlatformDescriptor,
+  descriptor: PlatformShared,
   bot: ImBot,
   options: Readonly<Record<string, unknown>>,
 ): void {
@@ -100,7 +100,7 @@ export function assertPrimaryMatchesAppId(
  * @returns the registration `ctx.imConnector.registerPlatform()` accepts.
  */
 export function defineImMorePlatform(
-  descriptor: PlatformDescriptor,
+  descriptor: PlatformShared,
   spec: ImMorePlatformSpec,
 ): ImConnectorPlatform<ResolvedPlatformOptions> {
   const { check } = spec

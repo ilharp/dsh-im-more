@@ -22,7 +22,7 @@ import type {
   ImConnectorRemoteNamespace,
   ImConnectorSnapshot,
 } from '../src/client/types.ts'
-import type { PlatformDescriptor } from '../src/shared/fields.ts'
+import type { PlatformShared } from '../src/shared/fields.ts'
 import type { ImMore } from '../src/shared/imMore.ts'
 import { zh } from '../src/client/locales.ts'
 import { telegramDescriptor } from './descriptors.fixture.ts'
@@ -98,7 +98,7 @@ export const telegramSecret = encodeSecretJson(telegramDescriptor, {
 
 /** A registry holding the given descriptors, as the platform client plugins would fill it. */
 export function fixtureRegistry(
-  ...descriptors: readonly PlatformDescriptor[]
+  ...descriptors: readonly PlatformShared[]
 ): ImMore {
   const registry = new ImMoreService(new Context())
   for (const descriptor of descriptors) registry.register(descriptor)

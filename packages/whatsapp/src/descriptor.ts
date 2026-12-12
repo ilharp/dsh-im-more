@@ -1,6 +1,6 @@
-import type { PlatformDescriptor } from 'dsh-im-more/shared'
+import type { PlatformShared } from 'dsh-im-more/shared'
 
-export const descriptor: PlatformDescriptor = {
+export const descriptor: PlatformShared = {
   id: 'whatsapp',
   name: 'WhatsApp',
   intro: '用 Meta 开发者平台的 Cloud API 凭据接入。',

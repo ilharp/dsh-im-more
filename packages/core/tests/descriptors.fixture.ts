@@ -3,10 +3,10 @@
  * `src/descriptor.ts` (the page only knows descriptors registered at runtime).
  * They mirror the real Telegram, OneBot, Matrix, Mail and Milky metadata.
  */
-import type { PlatformDescriptor } from '../src/shared/fields.ts'
+import type { PlatformShared } from '../src/shared/fields.ts'
 
 /** Telegram, as `@im-more/dsh-telegram` describes it. */
-export const telegramDescriptor: PlatformDescriptor = {
+export const telegramDescriptor: PlatformShared = {
   id: 'telegram',
   name: 'Telegram',
   intro: '用 @BotFather 创建的 Bot Token 接入 Telegram。',
@@ -36,7 +36,7 @@ export const telegramDescriptor: PlatformDescriptor = {
 }
 
 /** OneBot 11, as `@im-more/dsh-onebot` describes it. */
-export const onebotDescriptor: PlatformDescriptor = {
+export const onebotDescriptor: PlatformShared = {
   id: 'onebot',
   name: 'OneBot 11',
   intro: '连接实现了 OneBot 11 的协议端（NapCat、Lagrange 等）。',
@@ -101,7 +101,7 @@ export const onebotDescriptor: PlatformDescriptor = {
 }
 
 /** Matrix, as `@im-more/dsh-matrix` describes it. */
-export const matrixDescriptor: PlatformDescriptor = {
+export const matrixDescriptor: PlatformShared = {
   id: 'matrix',
   name: 'Matrix',
   intro: '以应用服务（Application Service）身份接入 Matrix。',
@@ -158,7 +158,7 @@ export const matrixDescriptor: PlatformDescriptor = {
 }
 
 /** Mail, as `@im-more/dsh-mail` describes it. */
-export const mailDescriptor: PlatformDescriptor = {
+export const mailDescriptor: PlatformShared = {
   id: 'mail',
   name: '邮件',
   intro: '通过 IMAP 收信、SMTP 发信，用邮箱账号接入。',
@@ -231,7 +231,7 @@ export const mailDescriptor: PlatformDescriptor = {
 }
 
 /** Milky, as `@im-more/dsh-milky` describes it. */
-export const milkyDescriptor: PlatformDescriptor = {
+export const milkyDescriptor: PlatformShared = {
   id: 'milky',
   name: 'Milky',
   intro: '通过 Milky 协议连接 QQ 协议端。',

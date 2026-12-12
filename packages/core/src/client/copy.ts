@@ -5,7 +5,7 @@
  */
 import type { StateDotState } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { PlatformDescriptor } from '../shared/fields.ts'
+import type { PlatformShared } from '../shared/fields.ts'
 import type { ImMoreUiKey, NS } from './locales.ts'
 import type { ImBotIssueView, ImBotStateView, ImBotView } from './types.ts'
 import { errorCodeOf } from './types.ts'
@@ -29,7 +29,7 @@ export interface FailureText {
  * @returns the descriptor's product name, or the id when no descriptor knows the platform.
  */
 export function platformName(
-  descriptor: PlatformDescriptor | undefined,
+  descriptor: PlatformShared | undefined,
   platform: string,
 ): string {
   return descriptor?.name ?? platform

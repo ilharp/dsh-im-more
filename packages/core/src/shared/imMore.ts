@@ -7,7 +7,7 @@
  * The service is provided by the im-more client plugin; platform client
  * plugins inject it.
  */
-import type { PlatformDescriptor } from './fields.ts'
+import type { PlatformShared } from './fields.ts'
 
 /**
  * The im-more service of the browser half. Platform client plugins register
@@ -21,19 +21,19 @@ export interface ImMore {
    * @returns the disposer.
    * @throws when another descriptor already uses the platform id.
    */
-  register(descriptor: PlatformDescriptor): () => void
+  register(descriptor: PlatformShared): () => void
   /**
    * The descriptor of one platform.
    * @param id - the platform id.
    * @returns the descriptor, or undefined when no client plugin registered it.
    */
-  descriptorOf(id: string): PlatformDescriptor | undefined
+  descriptorOf(id: string): PlatformShared | undefined
   /**
    * The registered descriptors, in registration order; the same array until a
    * registration changes.
    * @returns the snapshot.
    */
-  snapshot(): readonly PlatformDescriptor[]
+  snapshot(): readonly PlatformShared[]
   /**
    * Follow registration changes.
    * @param listener - runs after each change.

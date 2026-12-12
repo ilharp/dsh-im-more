@@ -1,6 +1,6 @@
-import type { PlatformDescriptor } from 'dsh-im-more/shared'
+import type { PlatformShared } from 'dsh-im-more/shared'
 
-export const descriptor: PlatformDescriptor = {
+export const descriptor: PlatformShared = {
   id: 'onebot',
   name: 'OneBot 11',
   intro: '连接实现了 OneBot 11 的协议端（NapCat、Lagrange 等）。',

@@ -1,6 +1,6 @@
-import type { PlatformDescriptor } from 'dsh-im-more/shared'
+import type { PlatformShared } from 'dsh-im-more/shared'
 
-export const descriptor: PlatformDescriptor = {
+export const descriptor: PlatformShared = {
   id: 'slack',
   name: 'Slack',
   intro: '用 Slack App 的 Bot Token 与 App-Level Token 接入（Socket Mode）。',

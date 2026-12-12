@@ -12,7 +12,7 @@ import {
 } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { ReactNode } from 'react'
 import { useCallback, useMemo, useState } from 'react'
-import type { PlatformDescriptor, PlatformField } from '../shared/fields.ts'
+import type { PlatformShared, PlatformField } from '../shared/fields.ts'
 import {
   needsWebServer,
   optionFieldsOf,
@@ -255,7 +255,7 @@ export function EditBotDialog({
   loadChoices,
   workspaces,
 }: RowDialogProps & {
-  readonly descriptor: PlatformDescriptor | undefined
+  readonly descriptor: PlatformShared | undefined
   readonly save: (id: string, patch: ImBotUpdateRequest) => Promise<boolean>
   readonly loadChoices: ImMoreActions['dispatchChoices']
   readonly workspaces: readonly WorkspaceChoice[]
@@ -434,7 +434,7 @@ export function SecretDialog({
   onClose,
   replaceSecret,
 }: RowDialogProps & {
-  readonly descriptor: PlatformDescriptor | undefined
+  readonly descriptor: PlatformShared | undefined
   readonly replaceSecret: ImMoreActions['replaceSecret']
 }) {
   const fields = descriptor === undefined ? [] : secretFieldsOf(descriptor)

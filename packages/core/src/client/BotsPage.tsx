@@ -26,7 +26,7 @@ import {
   Tag,
   Tooltip,
 } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PlatformDescriptor } from '../shared/fields.ts'
+import type { PlatformShared } from '../shared/fields.ts'
 import type {
   InjectFace,
   PropsLocale,
@@ -303,7 +303,7 @@ export function ImMorePage(props: ImMorePageProps): ReactNode {
   const [dialog, setDialog] = useState<Dialog | undefined>()
   const [readiness, startCheck] = useReadinessCheck(check)
   useEffect(() => watch(), [watch])
-  const platforms = useMemo<readonly PlatformDescriptor[]>(
+  const platforms = useMemo<readonly PlatformShared[]>(
     () =>
       (snapshot?.platforms ?? []).flatMap((id) => {
         const descriptor = byId.get(id)

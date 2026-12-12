@@ -8,7 +8,7 @@
  * the JSON secret and are decoded by `decodeSecretJson`.
  */
 import z from '@deepseek-ai/schemastery'
-import type { PlatformDescriptor, PlatformField } from './fields.ts'
+import type { PlatformShared, PlatformField } from './fields.ts'
 import { optionFieldsOf } from './fields.ts'
 
 /** Resolved scalar options of one platform's bot, as `adapterConfig` reads them. */
@@ -60,7 +60,7 @@ function fieldSchemaOf(field: PlatformField): z {
  * @returns the schema the `ImConnectorPlatform.options` slot takes.
  */
 export function optionsSchemaOf(
-  descriptor: PlatformDescriptor,
+  descriptor: PlatformShared,
 ): z<Record<string, unknown>, ResolvedPlatformOptions> {
   const dict: Record<string, z> = {}
   for (const field of optionFieldsOf(descriptor)) {

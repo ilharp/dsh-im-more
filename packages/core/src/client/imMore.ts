@@ -1,7 +1,7 @@
 /** The browser-side implementation of the `imMore` service the im-more page reads. */
 import type { Context } from '@deepseek-ai/cordis'
 import { Service } from '@deepseek-ai/cordis'
-import type { PlatformDescriptor } from '../shared/fields.ts'
+import type { PlatformShared } from '../shared/fields.ts'
 import type { ImMore } from '../shared/imMore.ts'
 
 /**
@@ -11,9 +11,9 @@ import type { ImMore } from '../shared/imMore.ts'
  * client plugin fails loudly.
  */
 export class ImMoreService extends Service implements ImMore {
-  private readonly descriptors = new Map<string, PlatformDescriptor>()
+  private readonly descriptors = new Map<string, PlatformShared>()
   private readonly listeners = new Set<() => void>()
-  private snapshotValue: readonly PlatformDescriptor[] = []
+  private snapshotValue: readonly PlatformShared[] = []
 
   /**
    * Register the service on its provider's context; consumers reach it as
@@ -30,7 +30,7 @@ export class ImMoreService extends Service implements ImMore {
    * `useSyncExternalStore` as a bare function.
    * @returns the snapshot.
    */
-  readonly snapshot = (): readonly PlatformDescriptor[] => this.snapshotValue
+  readonly snapshot = (): readonly PlatformShared[] => this.snapshotValue
 
   /**
    * Follow registration changes.
@@ -49,7 +49,7 @@ export class ImMoreService extends Service implements ImMore {
    * @param id - the platform id.
    * @returns the descriptor, or undefined when no client plugin registered it.
    */
-  descriptorOf(id: string): PlatformDescriptor | undefined {
+  descriptorOf(id: string): PlatformShared | undefined {
     return this.descriptors.get(id)
   }
 
@@ -60,7 +60,7 @@ export class ImMoreService extends Service implements ImMore {
    * @returns the disposer.
    * @throws when another descriptor already uses the platform id.
    */
-  register(descriptor: PlatformDescriptor): () => void {
+  register(descriptor: PlatformShared): () => void {
     return this.ctx.effect(() => {
       if (this.descriptors.has(descriptor.id)) {
         throw new Error(
