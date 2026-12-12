@@ -63,4 +63,9 @@ export default defineConfig(
       ],
     },
   },
+  {
+    // An image module is not a plugin face: the bundler emits one default export per inlined file.
+    files: ['**/src/assets.d.ts'],
+    rules: { 'import-x/no-default-export': 'off' },
+  },
 )

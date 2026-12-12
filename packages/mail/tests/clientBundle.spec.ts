@@ -30,4 +30,8 @@ describe('mail client bundle', () => {
     expect(bundle).not.toContain('require("')
     expect(bundle).not.toContain('meta:')
   })
+
+  it('carries no artwork, so the page draws its own mark for this platform', () => {
+    expect(bundle).not.toContain('data:image/')
+  })
 })

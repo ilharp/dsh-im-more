@@ -1,11 +1,12 @@
 /**
  * The built browser artifact: one `__ModuleLoader__.load` registration for
  * this package, with no module-table words and no stylesheets (the client half
- * only registers its descriptor). Runs after `pnpm build` — vitest reads
+ * only registers its platform and its icon). Runs after `pnpm build` — vitest reads
  * `lib/client.js`, so build first.
  */
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { platformArtworkOf } from '../../../scripts/clientBundleHarness.ts'
 
 const bundle = readFileSync(
   new URL('../lib/client.js', import.meta.url),
@@ -29,5 +30,14 @@ describe('matrix client bundle', () => {
   it('has no module-table requests and no stylesheet metadata', () => {
     expect(bundle).not.toContain('require("')
     expect(bundle).not.toContain('meta:')
+  })
+
+  it('inlines the artwork file unchanged as the platform icon', () => {
+    const artwork = readFileSync(
+      new URL('../../docs/public/matrix.svg', import.meta.url),
+    )
+    const icon = platformArtworkOf(new URL('../lib/client.js', import.meta.url))
+    expect(icon.mime).toBe('image/svg+xml')
+    expect(icon.bytes.equals(artwork)).toBe(true)
   })
 })
