@@ -3,11 +3,12 @@
  * lazy-CJS artifact `window.__ModuleLoader__.load({ id, factory, meta })` the
  * official Web client loads for a `dsh.client` package, with module-table words
  * externalized, CSS Modules compiled to hashed class maps plus a deferred
- * stylesheet text producer, and a purity gate that rejects any value import the
- * module table cannot answer.
+ * stylesheet text producer, imported images inlined as data URLs, and a purity
+ * gate that rejects any value import the module table cannot answer.
  *
  * The preset covers the subset these packages use: one entry, no dynamic
- * imports, no package assets.
+ * imports, and images as the only assets (a bundle is a single script, so an
+ * asset URL would have nothing to resolve against).
  */
 import { transform } from 'lightningcss'
 import { readFile } from 'node:fs/promises'
@@ -37,6 +38,14 @@ const CSS_VIRTUAL_SUFFIX = '.mjs'
 
 /** Stylesheet names the preset compiles as CSS Modules; `.scss` goes through Dart Sass first. */
 const STYLESHEET_EXTENSIONS = ['.module.css', '.module.scss'] as const
+
+/**
+ * Image extensions the preset inlines. Rolldown's `dataurl` module type keeps
+ * the bytes verbatim: an SVG becomes percent-encoded `image/svg+xml` text and a
+ * PNG becomes base64 `image/png`, both loadable as an `<img>` source without
+ * touching the artwork file.
+ */
+const IMAGE_LOADERS = { '.svg': 'dataurl', '.png': 'dataurl' } as const
 
 /** Stylesheet path within the package, the key of its metadata record. */
 interface CompiledClientStyle {
@@ -209,6 +218,7 @@ export function clientBundle(options: ClientBundleOptions): UserConfig {
         ],
       },
     },
+    loader: IMAGE_LOADERS,
     define: {
       'process.env.NODE_ENV': JSON.stringify(
         process.env.NODE_ENV ?? 'production',
