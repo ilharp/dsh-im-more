@@ -4,6 +4,7 @@
 #   planned 🚧 规划中
 #   no      ➖ 平台不支持
 #   对象带 note 表示有注意事项：状态标后紧跟 ⚠️ 再跟文案（状态本就是 warn 时不重复）
+#   `icons: [<平台 id>…]` 在行首展示这些平台的图标；不写就不展示
 
 platforms:
   - id: lark
@@ -304,6 +305,7 @@ groups:
           telegram: { status: warn, note: { zh: 变成文本, en: as text } }
       - id: contact
         label: { zh: 名片、联系人, en: Contacts }
+        icons: [whatsapp]
         default: no
         values:
           whatsapp: { status: warn, note: { zh: 名称摘要, en: name summary } }
@@ -543,6 +545,7 @@ groups:
           line: { status: no, note: { zh: 只能发链接, en: a link instead } }
       - id: send-album
         label: { zh: 相册合并, en: Albums }
+        icons: [telegram]
         default: no
         values:
           tg: yes
@@ -645,6 +648,7 @@ groups:
           telegram: planned
       - id: read-list
         label: { zh: 读消息列表, en: Read a message list }
+        icons: [lark]
         default: no
         values:
           lark: yes
@@ -669,6 +673,7 @@ groups:
             { status: warn, note: { zh: 取文本回退, en: text fallback } }
       - id: select
         label: { zh: 下拉选择, en: Select menus }
+        icons: [discord, whatsapp]
         default: no
         values:
           discord: yes
@@ -720,6 +725,7 @@ groups:
           matrix: yes
       - id: forward
         label: { zh: 转发、合并转发, en: Forwarding }
+        icons: [qq, onebot]
         default: no
         values:
           qq: yes
@@ -832,6 +838,7 @@ groups:
             }
       - id: voice-to-text
         label: { zh: 语音转文字, en: Voice transcription }
+        icons: [dingtalk]
         default: no
         values:
           dingtalk: yes
