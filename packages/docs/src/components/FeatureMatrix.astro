@@ -63,7 +63,12 @@ const legend: { status: Status; zh: string; en: string }[] = [
 
 const text = (value: Localized | undefined) => (value ? value[locale] : '')
 
-/** One cell's mark and note. */
+/**
+ * One cell's mark and note.
+ *
+ * A note is a caveat, so the ⚠️ mark follows the status mark whenever one is
+ * written. A `warn` cell already carries it and does not repeat it.
+ */
 function cellOf(
   item: Item,
   platformId: string,
@@ -81,7 +86,14 @@ function cellOf(
       return { mark: marks[raw as Status], note: '' }
     return { mark: '', note: String(raw) }
   }
-  return { mark: marks[raw.status], note: text(raw.note) }
+  const note = text(raw.note)
+  return {
+    mark:
+      note !== '' && raw.status !== 'warn'
+        ? `${marks[raw.status]}${marks.warn}`
+        : marks[raw.status],
+    note,
+  }
 }
 ---
 

@@ -119,7 +119,12 @@ function isStatus(value: string): value is Status {
   )
 }
 
-/** One cell: the mark, then a short note, or literal text for a limit row. */
+/**
+ * One cell: the mark, then a short note, or literal text for a limit row.
+ *
+ * A note is a caveat, so ⚠️ follows the status mark whenever one is written; a
+ * `warn` cell already carries it and does not repeat it.
+ */
 function cell(value: Cell, left: number, y: number): string {
   if (value === null || value === undefined || value === '') return ''
   // Anything that is not a status object or a status name is literal text: a
@@ -132,9 +137,13 @@ function cell(value: Cell, left: number, y: number): string {
   }
   const status = (typeof value === 'string' ? value : value.status) as Status
   const note = typeof value === 'string' ? '' : (value.note?.[locale] ?? '')
-  const drawn = mark(status, left + 12, y)
+  const caveat = note !== '' && status !== 'warn'
+  const drawn = caveat
+    ? `${mark(status, left + 9, y)}${mark('warn', left + 22, y)}`
+    : mark(status, left + 12, y)
   if (!note) return drawn
-  return `${drawn}<text x="${left + 22}" y="${y + 3.5}" font-size="9" fill="${muted}">${esc(cut(note, 7))}</text>`
+  const noteLeft = caveat ? left + 33 : left + 22
+  return `${drawn}<text x="${noteLeft}" y="${y + 3.5}" font-size="9" fill="${muted}">${esc(cut(note, caveat ? 6 : 7))}</text>`
 }
 
 const parts: string[] = [
@@ -150,6 +159,12 @@ legend.forEach((entry, index) => {
     `<text x="${x + 18}" y="${PAD + 12}" font-size="12" fill="${muted}">${entry.label}</text>`,
   )
 })
+const combinedX = PAD + legend.length * 108
+parts.push(mark('tested', combinedX + 6, PAD + 8))
+parts.push(mark('warn', combinedX + 18, PAD + 8))
+parts.push(
+  `<text x="${combinedX + 30}" y="${PAD + 12}" font-size="12" fill="${muted}">已实测，有注意事项</text>`,
+)
 
 // Column headers.
 const headerY = PAD + LEGEND_H
