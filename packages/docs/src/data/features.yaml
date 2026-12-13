@@ -91,7 +91,7 @@ groups:
               note: { zh: 仅 markdown 消息, en: markdown messages only },
             }
           tg: yes
-          telegram: yes
+          telegram: planned
           discord: yes
           dingtalk:
             {
@@ -128,7 +128,7 @@ groups:
           lark: yes
           qq: no
           tg: yes
-          telegram: yes
+          telegram: planned
           discord: yes
           dingtalk: yes
           kook: yes
@@ -147,7 +147,7 @@ groups:
         default: yes
         values:
           qq: null
-          telegram: { status: warn, note: { zh: 只保留消息 id, en: id only } }
+          telegram: { status: tested, note: { zh: 只保留消息 id, en: id only } }
           dingtalk: null
           matrix: { status: warn, note: { zh: 只保留消息 id, en: id only } }
           whatsapp: { status: warn, note: { zh: 只保留消息 id, en: id only } }
@@ -159,6 +159,8 @@ groups:
       - id: link
         label: { zh: 链接, en: Links }
         default: yes
+        values:
+          telegram: tested
       - id: img
         label: { zh: 图片, en: Images }
         default: yes
@@ -253,7 +255,7 @@ groups:
           qq:
             { status: warn, note: { zh: markdown 消息, en: markdown messages } }
           tg: yes
-          telegram: yes
+          telegram: tested
           discord: yes
           dingtalk:
             {
@@ -294,7 +296,7 @@ groups:
           lark: yes
           qq: no
           tg: yes
-          telegram: yes
+          telegram: tested
           discord: yes
           dingtalk: yes
           kook: yes
@@ -368,7 +370,7 @@ groups:
           whatsapp: { status: warn, note: { zh: 只带消息 id, en: id only } }
           telegram:
             {
-              status: warn,
+              status: tested,
               note: { zh: 只有第一条带引用, en: first message only },
             }
       - id: send-mention
