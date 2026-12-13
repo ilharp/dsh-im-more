@@ -80,8 +80,8 @@ groups:
         default: yes
         values:
           telegram: tested
-      - id: rich
-        label: { zh: 富文本标记, en: Rich text marks }
+      - id: bold
+        label: { zh: 粗体, en: Bold }
         default: warn
         values:
           lark: yes
@@ -93,34 +93,129 @@ groups:
           tg: yes
           telegram: planned
           discord: yes
-          dingtalk:
-            {
-              status: warn,
-              note:
-                {
-                  zh: 无下划线、删除线、剧透,
-                  en: no underline,
-                  strike or spoiler,
-                },
-            }
+          dingtalk: yes
           kook: yes
-          onebot: { status: no, note: { zh: 纯文本, en: plain text } }
-          milky: { status: no, note: { zh: 纯文本, en: plain text } }
-          slack:
-            {
-              status: warn,
-              note: { zh: 无下划线、剧透, en: no underline or spoiler },
-            }
+          onebot: no
+          milky: no
+          slack: yes
           zulip: yes
           mail: yes
           matrix: yes
-          line: { status: no, note: { zh: 纯文本, en: plain text } }
-          whatsapp:
+          line: no
+          whatsapp: yes
+          wecom: no
+      - id: italic
+        label: { zh: 斜体, en: Italic }
+        default: warn
+        values:
+          lark: yes
+          qq:
             {
               status: warn,
-              note: { zh: 仅 * _ ~ 反引号, en: only * _ ~ and backticks },
+              note: { zh: 仅 markdown 消息, en: markdown messages only },
             }
-          wecom: { status: no, note: { zh: 纯文本, en: plain text } }
+          tg: yes
+          telegram: planned
+          discord: yes
+          dingtalk: yes
+          kook: yes
+          onebot: no
+          milky: no
+          slack: yes
+          zulip: yes
+          mail: yes
+          matrix: yes
+          line: no
+          whatsapp: yes
+          wecom: no
+      - id: underline
+        label: { zh: 下划线, en: Underline }
+        default: warn
+        values:
+          lark: yes
+          qq: no
+          tg: yes
+          telegram: planned
+          discord: yes
+          dingtalk: no
+          kook: yes
+          onebot: no
+          milky: no
+          slack: no
+          zulip: yes
+          mail: yes
+          matrix: yes
+          line: no
+          whatsapp: no
+          wecom: no
+      - id: strikethrough
+        label: { zh: 删除线, en: Strikethrough }
+        default: warn
+        values:
+          lark: yes
+          qq:
+            {
+              status: warn,
+              note: { zh: 仅 markdown 消息, en: markdown messages only },
+            }
+          tg: yes
+          telegram: planned
+          discord: yes
+          dingtalk: no
+          kook: yes
+          onebot: no
+          milky: no
+          slack: yes
+          zulip: yes
+          mail: yes
+          matrix: yes
+          line: no
+          whatsapp: yes
+          wecom: no
+      - id: spoiler
+        label: { zh: 剧透, en: Spoiler }
+        default: warn
+        values:
+          lark: yes
+          qq: no
+          tg: yes
+          telegram: planned
+          discord: yes
+          dingtalk: no
+          kook: yes
+          onebot: no
+          milky: no
+          slack: no
+          zulip: yes
+          mail: yes
+          matrix: yes
+          line: no
+          whatsapp: no
+          wecom: no
+      - id: inline-code
+        label: { zh: 行内代码, en: Inline code }
+        default: warn
+        values:
+          lark: yes
+          qq:
+            {
+              status: warn,
+              note: { zh: 仅 markdown 消息, en: markdown messages only },
+            }
+          tg: yes
+          telegram: planned
+          discord: yes
+          dingtalk: yes
+          kook: yes
+          onebot: no
+          milky: no
+          slack: yes
+          zulip: yes
+          mail: yes
+          matrix: yes
+          line: no
+          whatsapp: yes
+          wecom: no
       - id: code
         label: { zh: 代码块, en: Code blocks }
         default: warn
@@ -247,48 +342,147 @@ groups:
         default: yes
         values:
           telegram: tested
-      - id: send-rich
-        label: { zh: 富文本标记, en: Rich text marks }
+      - id: send-bold
+        label: { zh: 粗体, en: Bold }
         default: warn
         values:
           lark: yes
           qq:
-            { status: warn, note: { zh: markdown 消息, en: markdown messages } }
+            {
+              status: warn,
+              note: { zh: 仅 markdown 消息, en: markdown messages only },
+            }
           tg: yes
           telegram: tested
           discord: yes
-          dingtalk:
-            {
-              status: warn,
-              note:
-                {
-                  zh: 无下划线、删除线、剧透,
-                  en: no underline,
-                  strike or spoiler,
-                },
-            }
+          dingtalk: yes
           kook: yes
-          onebot: { status: no, note: { zh: 纯文本, en: plain text } }
-          milky: { status: no, note: { zh: 纯文本, en: plain text } }
-          slack:
-            {
-              status: warn,
-              note: { zh: 无下划线、剧透, en: no underline or spoiler },
-            }
+          onebot: no
+          milky: no
+          slack: yes
           zulip: yes
           mail: yes
           matrix: yes
-          line: { status: no, note: { zh: 纯文本, en: plain text } }
-          whatsapp:
+          line: no
+          whatsapp: yes
+          wecom: yes
+      - id: send-italic
+        label: { zh: 斜体, en: Italic }
+        default: warn
+        values:
+          lark: yes
+          qq:
             {
               status: warn,
-              note: { zh: 仅 * _ ~ 反引号, en: only * _ ~ and backticks },
+              note: { zh: 仅 markdown 消息, en: markdown messages only },
             }
-          wecom:
+          tg: yes
+          telegram: tested
+          discord: yes
+          dingtalk: yes
+          kook: yes
+          onebot: no
+          milky: no
+          slack: yes
+          zulip: yes
+          mail: yes
+          matrix: yes
+          line: no
+          whatsapp: yes
+          wecom: no
+      - id: send-underline
+        label: { zh: 下划线, en: Underline }
+        default: warn
+        values:
+          lark: yes
+          qq: no
+          tg: yes
+          telegram: tested
+          discord: yes
+          dingtalk: no
+          kook: yes
+          onebot: no
+          milky: no
+          slack: no
+          zulip: yes
+          mail: yes
+          matrix: yes
+          line: no
+          whatsapp: no
+          wecom: no
+      - id: send-strikethrough
+        label: { zh: 删除线, en: Strikethrough }
+        default: warn
+        values:
+          lark: yes
+          qq:
             {
               status: warn,
-              note: { zh: 仅粗体、链接, en: bold and links only },
+              note: { zh: 仅 markdown 消息, en: markdown messages only },
             }
+          tg: yes
+          telegram: tested
+          discord: yes
+          dingtalk: no
+          kook: yes
+          onebot: no
+          milky: no
+          slack: yes
+          zulip: yes
+          mail: yes
+          matrix: yes
+          line: no
+          whatsapp: yes
+          wecom: no
+      - id: send-spoiler
+        label: { zh: 剧透, en: Spoiler }
+        default: warn
+        values:
+          lark: yes
+          qq: no
+          tg: yes
+          telegram: tested
+          discord: yes
+          dingtalk: no
+          kook: yes
+          onebot: no
+          milky: no
+          slack: no
+          zulip: yes
+          mail: yes
+          matrix: yes
+          line: no
+          whatsapp: no
+          wecom: no
+      - id: send-inline-code
+        label: { zh: 行内代码, en: Inline code }
+        default: warn
+        values:
+          lark: yes
+          qq:
+            {
+              status: warn,
+              note: { zh: 仅 markdown 消息, en: markdown messages only },
+            }
+          tg: yes
+          telegram: tested
+          discord: yes
+          dingtalk: yes
+          kook: yes
+          onebot: no
+          milky: no
+          slack: yes
+          zulip: yes
+          mail: yes
+          matrix: yes
+          line: no
+          whatsapp: yes
+          wecom: no
+      - id: send-link
+        label: { zh: 链接, en: Links }
+        default: yes
+        values:
+          telegram: tested
       - id: send-code
         label: { zh: 代码块, en: Code blocks }
         default: warn
