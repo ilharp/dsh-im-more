@@ -91,7 +91,7 @@ groups:
               note: { zh: 仅 markdown 消息, en: markdown messages only },
             }
           tg: yes
-          telegram: planned
+          telegram: tested
           discord: yes
           dingtalk: yes
           kook: yes
@@ -115,7 +115,7 @@ groups:
               note: { zh: 仅 markdown 消息, en: markdown messages only },
             }
           tg: yes
-          telegram: planned
+          telegram: tested
           discord: yes
           dingtalk: yes
           kook: yes
@@ -135,7 +135,7 @@ groups:
           lark: yes
           qq: no
           tg: yes
-          telegram: planned
+          telegram: tested
           discord: yes
           dingtalk: no
           kook: yes
@@ -159,7 +159,7 @@ groups:
               note: { zh: 仅 markdown 消息, en: markdown messages only },
             }
           tg: yes
-          telegram: planned
+          telegram: tested
           discord: yes
           dingtalk: no
           kook: yes
@@ -179,7 +179,7 @@ groups:
           lark: yes
           qq: no
           tg: yes
-          telegram: planned
+          telegram: tested
           discord: yes
           dingtalk: no
           kook: yes
@@ -203,7 +203,7 @@ groups:
               note: { zh: 仅 markdown 消息, en: markdown messages only },
             }
           tg: yes
-          telegram: planned
+          telegram: tested
           discord: yes
           dingtalk: yes
           kook: yes
@@ -223,7 +223,7 @@ groups:
           lark: yes
           qq: no
           tg: yes
-          telegram: planned
+          telegram: tested
           discord: yes
           dingtalk: yes
           kook: yes
