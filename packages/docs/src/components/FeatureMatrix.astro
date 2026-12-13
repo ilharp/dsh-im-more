@@ -26,6 +26,8 @@ interface Platform {
 interface Item {
   id: string
   label: Localized
+  /** Platform ids whose icons the row shows before its label; empty or absent shows none. */
+  icons?: string[]
   default?: Cell
   values?: Record<string, Cell>
 }
@@ -63,6 +65,31 @@ const legend: { status: Status; zh: string; en: string }[] = [
 
 const text = (value: Localized | undefined) => (value ? value[locale] : '')
 
+/** The platform's effective cell value for one item. */
+function cellValue(item: Item, platformId: string): Cell {
+  return item.values && platformId in item.values
+    ? item.values[platformId]
+    : item.default
+}
+
+/**
+ * The platforms whose icons a row shows, in the order the data names them. A
+ * row names its own icons, so an unknown id is a data error, not a silent gap.
+ *
+ * @param item - matrix row.
+ * @returns the platforms of `item.icons`, in order.
+ */
+function rowIcons(item: Item): Platform[] {
+  return (item.icons ?? []).map((id) => {
+    const platform = data.platforms.find((entry) => entry.id === id)
+    if (platform === undefined)
+      throw new Error(
+        `features.yaml: item "${item.id}" names unknown platform "${id}" in icons`,
+      )
+    return platform
+  })
+}
+
 /**
  * One cell's mark and note.
  *
@@ -73,10 +100,7 @@ function cellOf(
   item: Item,
   platformId: string,
 ): { mark: string; note: string } {
-  const raw =
-    item.values && platformId in item.values
-      ? item.values[platformId]
-      : item.default
+  const raw = cellValue(item, platformId)
   if (raw === null || raw === undefined || raw === '')
     return { mark: '', note: '' }
   // A plain string that is not a status is literal cell text: a transport name
@@ -140,6 +164,14 @@ function cellOf(
           {group.items.map((item) => (
             <tr>
               <th scope="row" class="matrix__item">
+                {rowIcons(item).map((platform) => (
+                  <img
+                    class="matrix__item-icon"
+                    src={platform.icon}
+                    alt={text(platform.name)}
+                    title={text(platform.name)}
+                  />
+                ))}
                 {text(item.label)}
               </th>
               {data.platforms.map((platform) => {
@@ -275,6 +307,16 @@ function cellOf(
     background-color: var(--sl-color-bg);
     font-weight: 400;
     color: var(--sl-color-white);
+  }
+
+  /* A row only one or two platforms hold names them at the start. */
+  .matrix__item-icon {
+    display: inline-block;
+    width: 0.95rem;
+    height: 0.95rem;
+    margin: 0 0.2rem 0 0;
+    vertical-align: -0.15em;
+    object-fit: contain;
   }
 
   .matrix__group th,

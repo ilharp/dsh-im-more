@@ -31,6 +31,8 @@ interface Platform {
 interface Item {
   id: string
   label: Localized
+  /** Platform ids whose icons the row shows before its label; empty or absent shows none. */
+  icons?: string[]
   default?: Cell
   values?: Record<string, Cell>
 }
@@ -119,6 +121,31 @@ function isStatus(value: string): value is Status {
   )
 }
 
+/** The platform's effective cell value for one item. */
+function cellValue(item: Item, platformId: string): Cell {
+  return item.values && platformId in item.values
+    ? item.values[platformId]
+    : item.default
+}
+
+/**
+ * The platforms whose icons a row shows, in the order the data names them. A
+ * row names its own icons, so an unknown id is a data error, not a silent gap.
+ *
+ * @param item - matrix row.
+ * @returns the platforms of `item.icons`, in order.
+ */
+function rowIcons(item: Item): Platform[] {
+  return (item.icons ?? []).map((id) => {
+    const platform = data.platforms.find((entry) => entry.id === id)
+    if (platform === undefined)
+      throw new Error(
+        `features.yaml: item "${item.id}" names unknown platform "${id}" in icons`,
+      )
+    return platform
+  })
+}
+
 /**
  * One cell: the mark, then a short note, or literal text for a limit row.
  *
@@ -191,14 +218,17 @@ for (const group of data.groups) {
   )
   y += GROUP_H
   for (const item of group.items) {
+    const icons = rowIcons(item)
+    icons.forEach((platform, index) => {
+      parts.push(
+        `<image href="${iconData(platform.icon)}" x="${PAD + 9 + index * 14}" y="${y + 5}" width="11" height="11"/>`,
+      )
+    })
     parts.push(
-      `<text x="${PAD + 10}" y="${y + 15}" font-size="11.5" fill="${text}">${item.label[locale]}</text>`,
+      `<text x="${PAD + 10 + icons.length * 14}" y="${y + 15}" font-size="11.5" fill="${text}">${item.label[locale]}</text>`,
     )
     data.platforms.forEach((platform, index) => {
-      const value =
-        item.values && platform.id in item.values
-          ? item.values[platform.id]
-          : item.default
+      const value = cellValue(item, platform.id)
       const drawn = cell(value, PAD + NAME_W + COL_W * index, y + ROW_H / 2)
       if (drawn) parts.push(drawn)
     })
