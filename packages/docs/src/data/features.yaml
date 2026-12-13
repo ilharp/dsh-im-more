@@ -3,6 +3,7 @@
 #   warn    ⚠️ 需要注意，`note` 里写一句短语
 #   planned 🚧 规划中
 #   no      ➖ 平台不支持
+#   对象带 note 表示有注意事项：状态标后紧跟 ⚠️ 再跟文案（状态本就是 warn 时不重复）
 
 platforms:
   - id: lark
@@ -313,7 +314,7 @@ groups:
         values:
           telegram:
             {
-              status: warn,
+              status: tested,
               note:
                 {
                   zh: 段落内的图片单独成条,
