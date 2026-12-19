@@ -52,6 +52,7 @@ describe('slack platform registration', () => {
       botToken: BOT_TOKEN,
       token: APP_TOKEN,
       protocol: 'ws',
+      threadScope: 'thread',
     })
   })
 

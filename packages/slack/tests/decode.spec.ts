@@ -385,9 +385,11 @@ describe('message content fallbacks', () => {
         }),
       ),
     )
-    expect(session.message!.thread).toEqual({
-      id: '1750000000.000001',
-      root: '1750000000.000001',
+    expect(session.message!.chat).toEqual({
+      id: 'C1#1750000000.000001',
+      type: 'thread',
+      parent: { id: 'C1', type: 'group' },
+      rootMessageId: '1750000000.000001',
     })
     await ctx.fiber.dispose()
   })
@@ -527,15 +529,17 @@ describe('session fields', () => {
     await ctx.fiber.dispose()
   })
 
-  it('turns thread_ts into the thread, the quote and the referrer', async () => {
+  it('turns thread_ts into a thread chat, the quote and the referrer in thread mode', async () => {
     const { ctx, bot } = await mountSlack()
     const session = sessionOf(
       bot,
       envelope(messageEvent({ thread_ts: '1750000000.000001' })),
     )
-    expect(session.message!.thread).toEqual({
-      id: '1750000000.000001',
-      root: '1750000000.000001',
+    expect(session.message!.chat).toEqual({
+      id: 'C1#1750000000.000001',
+      type: 'thread',
+      parent: { id: 'C1', type: 'group' },
+      rootMessageId: '1750000000.000001',
     })
     expect(session.message!.quote).toEqual({ id: '1750000000.000001' })
     expect(session.message!.referrer).toEqual({
@@ -544,6 +548,36 @@ describe('session fields', () => {
       threadTs: '1750000000.000001',
       team: 'T1',
     })
+    await ctx.fiber.dispose()
+  })
+
+  it('merges thread replies into the channel in chat mode', async () => {
+    const { ctx, bot } = await mountSlack({ threadScope: 'chat' })
+    const session = sessionOf(
+      bot,
+      envelope(messageEvent({ thread_ts: '1750000000.000001' })),
+    )
+    expect(session.message!.chat).toEqual({ id: 'C1', type: 'group' })
+    expect(session.message!.quote).toEqual({ id: '1750000000.000001' })
+    expect(session.message!.referrer).toMatchObject({
+      channel: 'C1',
+      threadTs: '1750000000.000001',
+    })
+    await ctx.fiber.dispose()
+  })
+
+  it('keeps the thread root message itself in the channel', async () => {
+    const { ctx, bot } = await mountSlack()
+    const session = sessionOf(
+      bot,
+      envelope(
+        messageEvent({
+          ts: '1750000000.000001',
+          thread_ts: '1750000000.000001',
+        }),
+      ),
+    )
+    expect(session.message!.chat).toEqual({ id: 'C1', type: 'group' })
     await ctx.fiber.dispose()
   })
 

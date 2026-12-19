@@ -1,9 +1,10 @@
-import { h } from '@deepseek-ai/cordis-plugin-im-core'
+import { createThreadChat, h } from '@deepseek-ai/cordis-plugin-im-core'
 import type { SendContext, Target } from '@deepseek-ai/cordis-plugin-im-core'
 import { describe, expect, it } from 'vitest'
 import { answering, bodyOf, hookApi, jsonAnswer, mountSlack } from './mount.ts'
 
 const target: Target = { chat: { id: 'C1', type: 'group' } }
+const threadRoot = '1750000000.000001'
 const part0: SendContext = { index: 0, options: {}, previous: [] }
 
 /** An accepted `chat.postMessage` answer. */
@@ -34,21 +35,22 @@ describe('text messages', () => {
       id: '1750000000.000100',
       kind: 'message',
       time: 1_750_000_000_000,
-      thread: { id: '1750000000.000100' },
       referrer: { channel: 'C1', ts: '1750000000.000100' },
     })
+    expect(result.handle.parts[0]).not.toHaveProperty('thread')
     await ctx.fiber.dispose()
   })
 
-  it('posts into the thread the target names', async () => {
+  it('posts into the thread a thread-chat target names', async () => {
     const { ctx, bot } = await mountSlack()
     const calls = hookApi(ctx, () => accepted())
     await bot.send(
-      { chat: target.chat, thread: '1750000000.000001' },
+      { chat: createThreadChat(target.chat, threadRoot) },
       h('p', 'in thread'),
     )
     expect(bodyOf(calls[0]!)).toMatchObject({
-      thread_ts: '1750000000.000001',
+      channel: 'C1',
+      thread_ts: threadRoot,
     })
     await ctx.fiber.dispose()
   })
@@ -57,11 +59,12 @@ describe('text messages', () => {
     const { ctx, bot } = await mountSlack({ replyBroadcast: true })
     const calls = hookApi(ctx, () => accepted())
     await bot.send(
-      { chat: target.chat, thread: '1750000000.000001' },
+      { chat: createThreadChat(target.chat, threadRoot) },
       h('p', 'hi'),
     )
     expect(bodyOf(calls[0]!)).toMatchObject({
-      thread_ts: '1750000000.000001',
+      channel: 'C1',
+      thread_ts: threadRoot,
       reply_broadcast: true,
     })
     await ctx.fiber.dispose()
@@ -75,24 +78,13 @@ describe('text messages', () => {
     await ctx.fiber.dispose()
   })
 
-  it('follows the referrer thread when the target asks for it', async () => {
-    const { ctx, bot } = await mountSlack()
+  it('rejects thread-chat targets in chat mode before any request', async () => {
+    const { ctx, bot } = await mountSlack({ threadScope: 'chat' })
     const calls = hookApi(ctx, () => accepted())
-    await bot.send(
-      {
-        chat: target.chat,
-        thread: true,
-        referrer: {
-          channel: 'C1',
-          ts: '1750000000.000100',
-          threadTs: '1750000000.000001',
-        },
-      },
-      h('p', 'reply'),
-    )
-    expect(bodyOf(calls[0]!)).toMatchObject({
-      thread_ts: '1750000000.000001',
-    })
+    await expect(
+      bot.send({ chat: createThreadChat(target.chat, threadRoot) }, h('p', 'hi')),
+    ).rejects.toMatchObject({ kind: 'invalid', published: 'no' })
+    expect(calls).toHaveLength(0)
     await ctx.fiber.dispose()
   })
 
@@ -172,8 +164,8 @@ describe('text messages', () => {
       id: '1750000000.000200',
       kind: 'file',
       time: 1_700_000_000_000,
-      thread: { id: '1750000000.000200' },
     })
+    expect(part).not.toHaveProperty('thread')
     await ctx.fiber.dispose()
   })
 })

@@ -1,4 +1,5 @@
 import z from '@deepseek-ai/schemastery'
+import type { ThreadScope } from 'dsh-im-more/shared'
 
 /** How the adapter carries Slack events: Socket Mode (outbound) or the Events API (inbound HTTP). */
 export type SlackProtocol = 'ws' | 'http'
@@ -7,6 +8,8 @@ export type SlackProtocol = 'ws' | 'http'
 export interface Config {
   /** Bot user id (`U…`), checked against `auth.test` on connect. */
   selfId: string
+  /** Thread replies become their own chats (`thread`) or merge into the channel (`chat`). */
+  threadScope: ThreadScope
   /** Bot token (`xoxb-…`); every Web API call and the file download present it. */
   botToken: string
   /** App-level token (`xapp-…`); only `apps.connections.open` uses it. Required by `protocol: 'ws'`. */
@@ -33,6 +36,7 @@ export interface Config {
 /** Validated Slack adapter configuration. */
 export const Config: z<Config> = z.object({
   selfId: z.string().required(),
+  threadScope: z.union(['chat', 'thread']).default('thread'),
   botToken: z.string().role('secret').required(),
   token: z.string().role('secret').default(''),
   signing: z.string().role('secret').default(''),

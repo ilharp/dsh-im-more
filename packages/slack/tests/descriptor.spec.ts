@@ -52,10 +52,13 @@ describe('slack descriptor', () => {
     const schema = optionsSchemaOf(descriptor)
     const resolved = schema(requiredSeedOf(descriptor))
     expect(resolved.selfId).toBe(TEXT_SEED)
+    expect(resolved.threadScope).toBe('thread')
     expect(() => schema({ selfId: 42 })).toThrow()
     expect(() => schema({})).toThrow()
+    expect(() => schema({ selfId: TEXT_SEED, threadScope: 'topic' })).toThrow()
     expect(optionFieldsOf(descriptor).map((field) => field.key)).toEqual([
       'selfId',
+      'threadScope',
     ])
   })
 })

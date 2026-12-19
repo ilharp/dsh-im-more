@@ -31,6 +31,7 @@ import {
   readinessUnknown,
   requiredSecretValue,
 } from 'dsh-im-more/shared'
+import type { ThreadScope } from 'dsh-im-more/shared'
 import { descriptor } from './descriptor.ts'
 import { SlackBot } from './bot.ts'
 
@@ -48,6 +49,7 @@ export const platform = defineImMorePlatform(descriptor, {
       botToken: requiredSecretValue(secret, descriptor, 'botToken'),
       token: requiredSecretValue(secret, descriptor, 'appToken'),
       protocol: 'ws' as const,
+      threadScope: options.threadScope as ThreadScope,
     }
   },
   async check({ secret, signal }) {

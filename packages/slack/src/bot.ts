@@ -1,5 +1,5 @@
 import type { Context } from '@deepseek-ai/cordis'
-import { Adapter } from '@deepseek-ai/cordis-plugin-im-core'
+import { Adapter, createThreadChat } from '@deepseek-ai/cordis-plugin-im-core'
 import type {
   ChatRef,
   InboundMessage,
@@ -37,6 +37,7 @@ import {
   sendPayload,
 } from './send.ts'
 import type { SlackSendDeps } from './send.ts'
+import { threadTsOfTarget } from './thread.ts'
 import { SlackSocketMode } from './transport/socket.ts'
 import { SlackWebhook } from './transport/webhook.ts'
 // The migrated declarations install every documented method on `Internal` when they are imported.
@@ -176,8 +177,30 @@ export class SlackBot extends Adapter<Config, SlackModes> {
     return { key: ticket.fileId, extra: { name } }
   }
 
-  override resourceScope(_target: Target, _kind: ResourceKind): string {
+  override resourceScope(target: Target, _kind: ResourceKind): string {
+    threadTsOfTarget(this.config.threadScope, target)
     return this.id
+  }
+
+  /**
+   * Derive a thread chat from a parent chat and thread root timestamp. Only
+   * available while `threadScope` is `thread`.
+   *
+   * @param parent - the parent chat (any non-thread chat).
+   * @param rootMessageId - timestamp of the thread root message.
+   * @param name - optional display name for the thread.
+   * @returns the derived thread chat, or `undefined` when unsupported.
+   */
+  override threadChat(
+    parent: ChatRef,
+    rootMessageId: string,
+    name?: string,
+  ): ChatRef | undefined {
+    if (this.config.threadScope !== 'thread') return undefined
+    if (parent.type === 'thread') return undefined
+    if (parent.id.trim() === '') return undefined
+    if (rootMessageId.trim() === '') return undefined
+    return createThreadChat(parent, rootMessageId, name)
   }
 
   override async sendPayload(

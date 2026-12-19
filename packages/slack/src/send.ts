@@ -23,6 +23,7 @@ import type { SlackMessageLike, SlackReferrer } from './decode.ts'
 import { callApi, finishUpload } from './request.ts'
 import type { SlackApi, SlackParams } from './request.ts'
 import type { SlackPayload } from './modes/shared.ts'
+import { chatIdOf } from './thread.ts'
 
 /** Everything the send hooks need from the adapter. */
 export interface SlackSendDeps {
@@ -115,7 +116,6 @@ export async function sendPayload(
       id: ts,
       kind: 'file',
       time: file.created === undefined ? Date.now() : file.created * 1000,
-      thread: { id: payload.threadTs ?? ts },
       referrer: referrer(payload.channel, ts),
     }
   }
@@ -141,7 +141,6 @@ export async function sendPayload(
     id: ts,
     kind: 'message',
     time: millisecondsOf(ts),
-    thread: { id: payload.threadTs ?? ts },
     referrer: referrer(answer.channel ?? payload.channel, ts),
   }
 }
@@ -158,7 +157,7 @@ export async function deletePart(
   handle: MessageHandle,
 ): Promise<void> {
   await callApi(deps.api, 'chatDelete', {
-    channel: handle.target.chat.id,
+    channel: chatIdOf(handle.target.chat),
     ts: Number(part.id),
   })
 }
@@ -241,7 +240,7 @@ export async function getMessage(
   const answer = await callApi<
     { ok?: boolean } & { messages?: readonly SlackMessageLike[] }
   >(deps.api, 'conversationsHistory', {
-    channel: chat.id,
+    channel: chatIdOf(chat),
     oldest: Number(id),
     latest: Number(id),
     inclusive: true,
@@ -275,7 +274,7 @@ export async function createReaction(
   emoji: string,
 ): Promise<void> {
   await callApi(deps.api, 'reactionsAdd', {
-    channel: message.chat.id,
+    channel: chatIdOf(message.chat),
     timestamp: message.id,
     name: reactionName(emoji),
   })
@@ -293,7 +292,7 @@ export async function deleteReaction(
   emoji: string,
 ): Promise<void> {
   await callApi(deps.api, 'reactionsRemove', {
-    channel: message.chat.id,
+    channel: chatIdOf(message.chat),
     timestamp: message.id,
     name: reactionName(emoji),
   })

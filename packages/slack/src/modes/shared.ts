@@ -16,6 +16,8 @@ import type {
 } from '@deepseek-ai/cordis-plugin-im-core'
 import { isPhrasingContainer } from '@deepseek-ai/satori-element'
 import type { Element } from '@deepseek-ai/satori-element'
+import type { SlackBot } from '../bot.ts'
+import { chatIdOf, threadTsOfTarget } from '../thread.ts'
 
 /** Slack's documented `text` bound: longer text is split into messages of about that size. */
 export const SLACK_LIMITS = { text: 4_000 } as const
@@ -455,25 +457,22 @@ function resolvedKey(prepared: Prepared<SlackDraft>, ref: ResourceRef): string {
   return resolved.key
 }
 
-/** `thread_ts` of an inbound referrer, when the target asks to follow it. */
-function referrerThreadTs(referrer: unknown): string | undefined {
-  if (typeof referrer !== 'object' || referrer === null) return undefined
-  const threadTs = (referrer as { threadTs?: unknown }).threadTs
-  return typeof threadTs === 'string' && threadTs !== '' ? threadTs : undefined
-}
-
 /**
- * The thread one part answers: an explicit thread, the referrer's thread, or — for the first part only — the quote.
+ * The thread one part answers: a thread-chat target's root, or — for the first part only — the quote.
  *
  * Slack's "reply to a message" is a thread reply, so a `<quote>` becomes `thread_ts`. Only the first part carries it,
- * because the later parts of a split message would otherwise start threads of their own.
+ * because the later parts of a split message would otherwise start threads of their own. In `chat` mode a thread-chat
+ * target is refused by `threadTsOfTarget`.
  *
  * @param ctx - serialize context.
  * @returns the thread timestamp, when this part goes into a thread.
  */
 export function threadTsOf(ctx: SerializeContext): string | undefined {
-  if (typeof ctx.target.thread === 'string') return ctx.target.thread
-  if (ctx.target.thread === true) return referrerThreadTs(ctx.target.referrer)
+  const threadTs = threadTsOfTarget(
+    (ctx.bot as SlackBot).config.threadScope,
+    ctx.target,
+  )
+  if (threadTs !== undefined) return threadTs
   return ctx.index === 0 ? ctx.quote : undefined
 }
 
@@ -491,7 +490,7 @@ export function serializeDraft(
   replyBroadcast: boolean,
 ): SlackPayload {
   const { draft } = prepared
-  const channel = ctx.target.chat.id
+  const channel = chatIdOf(ctx.target.chat)
   const threadTs = threadTsOf(ctx)
   if (draft.type === 'file') {
     return {

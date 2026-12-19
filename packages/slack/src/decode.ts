@@ -6,7 +6,12 @@
  * message has any, and from the `text` field otherwise, so a plain-text message is not lost.
  */
 
-import { h, normalize } from '@deepseek-ai/cordis-plugin-im-core'
+import {
+  createThreadChat,
+  h,
+  normalize,
+  parentChatOf,
+} from '@deepseek-ai/cordis-plugin-im-core'
 import type {
   ChatRef,
   Element,
@@ -359,7 +364,7 @@ function senderOf(data: SlackMessageLike): UserRef {
 export function decodeMessage(
   bot: SlackBot,
   data: SlackMessageLike,
-  chat: ChatRef = chatRefOf(data),
+  chat?: ChatRef,
 ): InboundMessage {
   const nodes = decodeBlocks(data.blocks ?? [])
   if (nodes.length === 0 && data.text !== undefined && data.text !== '') {
@@ -385,16 +390,22 @@ export function decodeMessage(
   const time = timeOf(data.ts)
   const threadTs = data.thread_ts
   const inThread = threadTs !== undefined && threadTs !== data.ts
+  const baseChat = chat ?? chatRefOf(data)
+  const resolvedChat =
+    chat !== undefined
+      ? chat
+      : inThread && bot.config.threadScope === 'thread'
+        ? createThreadChat(baseChat, threadTs)
+        : baseChat
   const referrer: SlackReferrer = {
-    channel: chat.id,
+    channel: parentChatOf(resolvedChat).id,
     ts: data.ts ?? '',
     ...(inThread ? { threadTs } : {}),
     ...(data.team === undefined ? {} : { team: data.team }),
   }
   return {
     id: data.ts ?? '',
-    chat,
-    ...(inThread ? { thread: { id: threadTs, root: threadTs } } : {}),
+    chat: resolvedChat,
     sender: senderOf(data),
     content,
     ...(inThread ? { quote: { id: threadTs } } : {}),
