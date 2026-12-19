@@ -6,6 +6,7 @@
  */
 
 import z from '@deepseek-ai/schemastery'
+import type { ThreadScope } from 'dsh-im-more/shared'
 
 /** A schema-required field, narrowed from the transform's nullable view of an object schema. */
 function required(value: string | null | undefined, field: string): string {
@@ -35,6 +36,8 @@ export interface Config {
   avatar?: string | null
   /** Join a room the bot is invited to (an AS virtual user has no second login entry). */
   autoJoin: boolean
+  /** Thread replies become their own chats (`thread`) or merge into the room (`chat`). */
+  threadScope: ThreadScope
 }
 
 /** Validated Matrix adapter configuration; `endpoint` is always resolved. */
@@ -49,6 +52,7 @@ export const Config = z.transform(
     name: z.string(),
     avatar: z.string(),
     autoJoin: z.boolean().default(true),
+    threadScope: z.union(['chat', 'thread']).default('thread'),
   }),
   (value): Config => ({
     ...value,
@@ -61,6 +65,7 @@ export const Config = z.transform(
     hsToken: required(value.hsToken, 'hsToken'),
     path: value.path ?? '/matrix',
     autoJoin: value.autoJoin ?? true,
+    threadScope: (value.threadScope ?? 'thread') as ThreadScope,
   }),
 )
 

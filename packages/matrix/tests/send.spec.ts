@@ -186,8 +186,9 @@ describe('send', () => {
     expect(part).toMatchObject({
       id: '$e6',
       kind: 'message',
-      thread: { id: '$root', root: '$root' },
+      referrer: { threadRoot: '$root' },
     })
+    expect(part).not.toHaveProperty('thread')
     expect(typeof part.time).toBe('number')
   })
 

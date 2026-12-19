@@ -12,7 +12,7 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { Adapter } from '@deepseek-ai/cordis-plugin-im-core'
+import { Adapter, createThreadChat } from '@deepseek-ai/cordis-plugin-im-core'
 import type {
   ChatRef,
   InboundMessage,
@@ -47,6 +47,7 @@ import {
   sendPayload,
 } from './send.ts'
 import type { MatrixSendDeps } from './send.ts'
+import { threadRootOfTarget } from './thread.ts'
 import { createHtmlMode } from './modes/html.ts'
 import type { MatrixModeTypes, MatrixPayload } from './modes/shared.ts'
 import { Internal } from './types.ts'
@@ -102,6 +103,11 @@ export class MatrixBot
     return this.config.autoJoin
   }
 
+  /** Whether threaded events become their own thread chats. */
+  get threadScope(): MatrixConfig['threadScope'] {
+    return this.config.threadScope
+  }
+
   constructor(ctx: Context, config: MatrixConfig) {
     const invalid = configError(config)
     if (invalid !== undefined) throw invalid
@@ -151,9 +157,31 @@ export class MatrixBot
     return await this.withApi(() => uploadResource(this.request, ref, ctx))
   }
 
-  override resourceScope(_target: Target, _kind: ResourceKind): string {
+  override resourceScope(target: Target, _kind: ResourceKind): string {
+    threadRootOfTarget(this.config.threadScope, target)
     // An uploaded media item belongs to the bot user and is valid in every room it sends to.
     return this.id
+  }
+
+  /**
+   * Derive a thread chat from a parent chat and thread root event id. Only
+   * available while `threadScope` is `thread`.
+   *
+   * @param parent - the parent chat (any non-thread chat).
+   * @param rootMessageId - event id of the thread root message.
+   * @param name - optional display name for the thread.
+   * @returns the derived thread chat, or `undefined` when unsupported.
+   */
+  override threadChat(
+    parent: ChatRef,
+    rootMessageId: string,
+    name?: string,
+  ): ChatRef | undefined {
+    if (this.config.threadScope !== 'thread') return undefined
+    if (parent.type === 'thread') return undefined
+    if (parent.id.trim() === '') return undefined
+    if (rootMessageId.trim() === '') return undefined
+    return createThreadChat(parent, rootMessageId, name)
   }
 
   override async sendPayload(

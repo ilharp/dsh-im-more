@@ -53,6 +53,18 @@ export const descriptor: PlatformShared = {
       required: false,
       default: true,
     },
+    {
+      key: 'threadScope',
+      label: '对话模式',
+      kind: 'select',
+      required: false,
+      default: 'thread',
+      choices: [
+        { value: 'chat', label: '按聊天合并' },
+        { value: 'thread', label: '每个 thread 独立' },
+      ],
+      help: 'thread 内的消息合并到所属聊天，还是每个 thread 单独成为一个对话。Telegram topic 群固定按 topic 划分，不受此选项影响。',
+    },
   ],
   needsWebServer: true,
   helpUrl:

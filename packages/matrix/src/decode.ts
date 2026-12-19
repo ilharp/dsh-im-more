@@ -8,7 +8,7 @@
  * `m.room.encrypted` is the visible consequence of the no-E2EE decision.
  */
 
-import { h } from '@deepseek-ai/cordis-plugin-im-core'
+import { createThreadChat, h } from '@deepseek-ai/cordis-plugin-im-core'
 import type {
   ChatRef,
   Element,
@@ -17,6 +17,7 @@ import type {
   SessionEvent,
   UserRef,
 } from '@deepseek-ai/cordis-plugin-im-core'
+import type { ThreadScope } from 'dsh-im-more/shared'
 import { htmlToElements, stripPlainFallback } from './html.ts'
 import { internalMediaSource } from './media.ts'
 import { decodeMentions } from './mentions.ts'
@@ -47,6 +48,8 @@ export interface MatrixDecoderHost {
   readonly selfId: string
   readonly rooms: RoomCache
   readonly autoJoin: boolean
+  /** Whether a threaded event becomes a thread chat (`thread`) or stays in its room (`chat`). */
+  readonly threadScope: ThreadScope
   getInternalUrl(path: string, init?: Record<string, string>): string
   session(event: Partial<SessionEvent>): Session
   /** Debug line for an event the adapter drops. */
@@ -222,12 +225,16 @@ export function decodeMessage(
     sender: event.sender,
     ...(threadRoot === undefined ? {} : { threadRoot }),
   }
+  const baseChat = chat ?? chatOf(host, event.room_id)
+  const resolvedChat =
+    chat !== undefined
+      ? chat
+      : threadRoot !== undefined && host.threadScope === 'thread'
+        ? createThreadChat(baseChat, threadRoot)
+        : baseChat
   return {
     id: event.event_id,
-    chat: chat ?? chatOf(host, event.room_id),
-    ...(threadRoot === undefined
-      ? {}
-      : { thread: { id: threadRoot, root: threadRoot } }),
+    chat: resolvedChat,
     sender: senderOf(host, event),
     content: message,
     ...(quoteId === undefined ? {} : { quote: { id: quoteId } }),

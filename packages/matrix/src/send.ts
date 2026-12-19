@@ -28,6 +28,7 @@ import type {
   MatrixThread,
 } from './modes/shared.ts'
 import type { MatrixClient } from './request.ts'
+import { chatIdOf } from './thread.ts'
 import type { ClientEvent, M_ROOM_MEMBER } from './types.ts'
 
 /** Everything the outbound hooks need from the adapter. */
@@ -116,9 +117,6 @@ function partOf(
     id: eventId,
     kind: 'message',
     time: Date.now(),
-    ...(thread === undefined
-      ? {}
-      : { thread: { id: thread.root, root: thread.root } }),
     referrer,
   }
 }
@@ -166,7 +164,7 @@ export async function deletePart(
     )
   }
   await deps.client.put(
-    `/client/v3/rooms/${handle.target.chat.id}/redact/${part.id}/${deps.nextTxn()}`,
+    `/client/v3/rooms/${chatIdOf(handle.target.chat)}/redact/${part.id}/${deps.nextTxn()}`,
     {},
   )
 }
@@ -183,7 +181,7 @@ export async function createReaction(
   emoji: string,
 ): Promise<void> {
   await deps.client.put(
-    `/client/v3/rooms/${message.chat.id}/send/m.reaction/${deps.nextTxn()}`,
+    `/client/v3/rooms/${chatIdOf(message.chat)}/send/m.reaction/${deps.nextTxn()}`,
     {
       'm.relates_to': {
         rel_type: 'm.annotation',
@@ -211,8 +209,9 @@ export async function members(
   _cursor?: string,
   limit?: number,
 ): Promise<MembersPage> {
+  const roomId = chatIdOf(chat)
   const state = await deps.client.get<ClientEvent[]>(
-    `/client/v3/rooms/${chat.id}/state`,
+    `/client/v3/rooms/${roomId}/state`,
   )
   const data: UserRef[] = []
   for (const event of state) {
@@ -222,7 +221,7 @@ export async function members(
     if (content.membership !== 'join') continue
     if (content.displayname !== undefined) {
       deps.rooms.applyMember(
-        chat.id,
+        roomId,
         event.state_key,
         'join',
         content.displayname,
@@ -252,8 +251,9 @@ export async function getMessage(
   chat: ChatRef,
   id: string,
 ): Promise<InboundMessage> {
+  const roomId = chatIdOf(chat)
   const event = await deps.client.get<ClientEvent>(
-    `/client/v3/rooms/${chat.id}/event/${id}`,
+    `/client/v3/rooms/${roomId}/event/${id}`,
   )
   if (event.type !== 'm.room.message') {
     throw new PlatformError(

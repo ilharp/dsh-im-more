@@ -11,6 +11,16 @@ describe('Matrix adapter config', () => {
     })
     expect(config.path).toBe('/matrix')
     expect(config.autoJoin).toBe(true)
+    expect(config.threadScope).toBe('thread')
+    expect(
+      Config({
+        host: 'matrix.test',
+        id: 'dshbot',
+        asToken: 'as',
+        hsToken: 'hs',
+        threadScope: 'chat',
+      }).threadScope,
+    ).toBe('chat')
     expect(config.endpoint).toBe('https://matrix.test')
     expect(
       Config({

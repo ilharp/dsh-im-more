@@ -17,8 +17,10 @@ import type {
 } from '@deepseek-ai/cordis-plugin-im-core'
 import { isPhrasingContainer } from '@deepseek-ai/satori-element'
 import type { Element } from '@deepseek-ai/satori-element'
+import type { MatrixBot } from '../bot.ts'
 import type { MatrixReferrer } from '../decode.ts'
 import { addMention, createMentionSet, mentionWire } from '../mentions.ts'
+import { chatIdOf, threadRootOfTarget } from '../thread.ts'
 import type { MentionNode, MatrixMentionWire } from '../mentions.ts'
 
 /** Media elements Matrix publishes as their own event. */
@@ -373,13 +375,6 @@ function referrerOf(
   return referrer as MatrixReferrer
 }
 
-/** The thread root a target names: an explicit id, else the referrer's root for `thread: true`. */
-function threadRootOf(target: SerializeContext['target']): string | undefined {
-  if (typeof target.thread === 'string') return target.thread
-  if (target.thread !== true) return undefined
-  return referrerOf(target)?.threadRoot
-}
-
 /**
  * Build the `m.relates_to` object of one event.
  *
@@ -389,7 +384,10 @@ function threadRootOf(target: SerializeContext['target']): string | undefined {
  */
 function relationOf(ctx: SerializeContext): MatrixRelation | undefined {
   const referrer = referrerOf(ctx.target)
-  const threadRoot = threadRootOf(ctx.target)
+  const threadRoot = threadRootOfTarget(
+    (ctx.bot as MatrixBot).config.threadScope,
+    ctx.target,
+  )
   const quote = ctx.index === 0 ? ctx.quote : undefined
   if (threadRoot === undefined) {
     return quote === undefined
@@ -447,9 +445,12 @@ export function serializeDraft(
 ): MatrixPayload {
   const draft = prepared.draft
   const relates = relationOf(ctx)
-  const thread = threadRootOf(ctx.target)
+  const thread = threadRootOfTarget(
+    (ctx.bot as MatrixBot).config.threadScope,
+    ctx.target,
+  )
   const common = {
-    roomId: ctx.target.chat.id,
+    roomId: chatIdOf(ctx.target.chat),
     mentions: draft.mentions,
     ...(relates === undefined ? {} : { relates }),
     ...(thread === undefined ? {} : { thread: { root: thread } }),

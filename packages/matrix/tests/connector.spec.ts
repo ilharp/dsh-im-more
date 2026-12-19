@@ -57,6 +57,7 @@ describe('matrix platform registration', () => {
       hsToken: HS_TOKEN,
       path: '/matrix',
       autoJoin: true,
+      threadScope: 'thread',
     })
   })
 

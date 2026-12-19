@@ -25,6 +25,7 @@ import {
   readinessUnknown,
   requiredSecretValue,
 } from 'dsh-im-more/shared'
+import type { ThreadScope } from 'dsh-im-more/shared'
 import { descriptor } from './descriptor.ts'
 import { MatrixBot } from './bot.ts'
 
@@ -73,6 +74,7 @@ export const platform = defineImMorePlatform(descriptor, {
       hsToken: requiredSecretValue(secret, descriptor, 'hsToken'),
       path: String(options.path ?? '/matrix'),
       autoJoin: options.autoJoin !== false,
+      threadScope: options.threadScope as ThreadScope,
     }
   },
   async check() {

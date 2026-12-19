@@ -1,5 +1,5 @@
 import type { Context } from '@deepseek-ai/cordis'
-import { h } from '@deepseek-ai/cordis-plugin-im-core'
+import { createThreadChat, h } from '@deepseek-ai/cordis-plugin-im-core'
 import type { Target } from '@deepseek-ai/cordis-plugin-im-core'
 import { renderContent } from '@deepseek-ai/cordis-plugin-im-core/testing'
 import type { Fragment } from '@deepseek-ai/satori-element'
@@ -20,7 +20,7 @@ async function render(target: Target, content: Fragment) {
 }
 
 describe('threads and replies', () => {
-  it('decodes an m.thread relation into thread id and root', async () => {
+  it('decodes an m.thread relation into a thread chat', async () => {
     const { ctx, bot } = await mountMatrix()
     contexts.push(ctx)
     const session = await bot.decode(
@@ -28,7 +28,12 @@ describe('threads and replies', () => {
         'm.relates_to': { rel_type: 'm.thread', event_id: '$root' },
       }),
     )
-    expect(session!.message!.thread).toEqual({ id: '$root', root: '$root' })
+    expect(session!.message!.chat).toEqual({
+      id: `${ROOM_ID}#$root`,
+      type: 'thread',
+      parent: { id: ROOM_ID, type: 'group' },
+      rootMessageId: '$root',
+    })
     expect(
       (session!.message!.referrer as { threadRoot?: string }).threadRoot,
     ).toBe('$root')
@@ -60,7 +65,8 @@ describe('threads and replies', () => {
         },
       }),
     )
-    expect(session!.message!.thread?.id).toBe('$root')
+    expect(session!.message!.chat.type).toBe('thread')
+    expect(session!.message!.chat.rootMessageId).toBe('$root')
     expect(session!.message!.quote?.id).toBe('$q')
   })
 
@@ -91,8 +97,7 @@ describe('threads and replies', () => {
   it('writes an m.thread relation with the falling-back reply', async () => {
     const rendered = await render(
       {
-        chat: GROUP_TARGET.chat,
-        thread: '$root',
+        chat: createThreadChat(GROUP_TARGET.chat, '$root'),
         referrer: {
           roomId: ROOM_ID,
           eventId: '$trigger',
@@ -102,6 +107,7 @@ describe('threads and replies', () => {
       h('p', 'thread answer'),
     )
     expect(rendered.payloads[0]).toMatchObject({
+      roomId: ROOM_ID,
       relates: {
         rel_type: 'm.thread',
         event_id: '$root',
@@ -111,34 +117,15 @@ describe('threads and replies', () => {
     })
   })
 
-  it('follows the referrer thread root when the target asks for the current thread', async () => {
+  it('omits m.relates_to when there is neither a quote nor a thread target', async () => {
     const rendered = await render(
       {
         chat: GROUP_TARGET.chat,
-        thread: true,
         referrer: {
           roomId: ROOM_ID,
           eventId: '$trigger',
           sender: '@alice:matrix.test',
           threadRoot: '$root',
-        },
-      },
-      h('p', 'thread answer'),
-    )
-    expect(rendered.payloads[0]).toMatchObject({
-      relates: { rel_type: 'm.thread', event_id: '$root' },
-    })
-  })
-
-  it('omits m.relates_to when there is neither a quote nor a known thread root', async () => {
-    const rendered = await render(
-      {
-        chat: GROUP_TARGET.chat,
-        thread: true,
-        referrer: {
-          roomId: ROOM_ID,
-          eventId: '$trigger',
-          sender: '@alice:matrix.test',
         },
       },
       h('p', 'plain answer'),
