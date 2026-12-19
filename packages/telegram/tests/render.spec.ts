@@ -1,3 +1,4 @@
+import { createThreadChat } from '@deepseek-ai/cordis-plugin-im-core'
 import { h } from '@deepseek-ai/satori-element'
 import { describe, expect, it } from 'vitest'
 import { mountTelegram } from './mount.ts'
@@ -134,6 +135,46 @@ describe('rendering', () => {
       h('p', 'short'),
     ])
     expect(unrelated.payloads[0]).not.toHaveProperty('replyTo')
+    await ctx.fiber.dispose()
+  })
+
+  it('addresses a group thread chat by its parent peer and topic id in both modes', async () => {
+    for (const threadScope of ['chat', 'thread'] as const) {
+      const { ctx, bot } = await mountTelegram({ threadScope })
+      const chat = createThreadChat({ id: '-100', type: 'group' }, '9')
+      const rendered = await bot.render({ chat }, [h('p', 'hi')])
+      expect(rendered.payloads[0]).toMatchObject({
+        kind: 'text',
+        chatId: '-100',
+        threadId: 9,
+      })
+      await ctx.fiber.dispose()
+    }
+  })
+
+  it('rejects direct thread chats in chat mode and addresses them in thread mode', async () => {
+    const chat = createThreadChat({ id: '5', type: 'direct' }, '55')
+    const merged = await mountTelegram({ threadScope: 'chat' })
+    await expect(merged.bot.render({ chat }, [h('p', 'hi')])).rejects.toMatchObject({
+      kind: 'invalid',
+      published: 'no',
+    })
+    await merged.ctx.fiber.dispose()
+
+    const threaded = await mountTelegram({ threadScope: 'thread' })
+    const rendered = await threaded.bot.render({ chat }, [h('p', 'hi')])
+    expect(rendered.payloads[0]).toMatchObject({
+      kind: 'text',
+      chatId: '5',
+      threadId: 55,
+    })
+    await threaded.ctx.fiber.dispose()
+  })
+
+  it('keeps non-thread targets free of message_thread_id', async () => {
+    const { ctx, bot } = await mountTelegram()
+    const rendered = await bot.render(target, [h('p', 'hi')])
+    expect(rendered.payloads[0]).not.toHaveProperty('threadId')
     await ctx.fiber.dispose()
   })
 })

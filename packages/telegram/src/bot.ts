@@ -2,6 +2,8 @@ import { type Context } from '@deepseek-ai/cordis'
 import {
   Adapter,
   createEditDriver,
+  createThreadChat,
+  type ChatRef,
   type Mode,
   type PrepareContext,
   type ResolvedResource,
@@ -36,6 +38,7 @@ import {
   sendPayload,
   type TelegramSendDeps,
 } from './send.ts'
+import { parsePeerId, parseTopicId, threadIdOf } from './thread.ts'
 import './types/index.ts'
 import type { Message } from './types/index.ts'
 import { Internal } from './types/internal.ts'
@@ -216,8 +219,33 @@ export class TelegramBot extends Adapter<Config, TelegramModes> {
     })
   }
 
-  override resourceScope(_target: Target, _kind: ResourceKind): string {
+  override resourceScope(target: Target, _kind: ResourceKind): string {
+    threadIdOf(this.config.threadScope, target)
     return this.id
+  }
+
+  /**
+   * Derive a thread chat from a parent chat and topic id.
+   *
+   * A group chat always supports topics (a forum topic is its own chat in both
+   * `threadScope` modes); a direct chat only in `thread` mode.
+   *
+   * @param parent - the parent chat.
+   * @param rootMessageId - positive decimal topic id.
+   * @param name - optional display name for the topic.
+   * @returns the derived thread chat, or `undefined` when unsupported.
+   */
+  override threadChat(
+    parent: ChatRef,
+    rootMessageId: string,
+    name?: string,
+  ): ChatRef | undefined {
+    if (parent.type !== 'group' && parent.type !== 'direct') return undefined
+    if (parent.type === 'direct' && this.config.threadScope !== 'thread')
+      return undefined
+    if (parsePeerId(parent.id) === undefined) return undefined
+    if (parseTopicId(rootMessageId) === undefined) return undefined
+    return createThreadChat(parent, rootMessageId, name)
   }
 
   override async sendPayload(

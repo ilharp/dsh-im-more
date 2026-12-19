@@ -34,6 +34,7 @@ describe('outbound payloads', () => {
     }
     const part = await bot.sendPayload(payload, target, ctx)
     expect(part.id).toBe('21')
+    expect(part).not.toHaveProperty('thread')
     expect(calls[0]).toMatchObject({
       chat_id: '5',
       text: 'hello',

@@ -34,6 +34,7 @@ import {
   readinessUnknown,
   requiredSecretValue,
 } from 'dsh-im-more/shared'
+import type { ThreadScope } from 'dsh-im-more/shared'
 import { descriptor } from './descriptor.ts'
 import { TelegramBot } from './bot.ts'
 import { botIdFromToken } from './identity.ts'
@@ -69,6 +70,7 @@ export const platform = defineImMorePlatform(descriptor, {
     return {
       token: requiredSecretValue(secret, descriptor, 'token'),
       transport: 'polling' as const,
+      threadScope: options.threadScope as ThreadScope,
     }
   },
   async check({ bot, secret, signal }) {

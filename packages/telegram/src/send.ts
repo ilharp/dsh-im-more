@@ -9,6 +9,7 @@ import type { Config } from './config.ts'
 import { classifyTelegramError, isNotModified } from './errors.ts'
 import type { MediaStaging } from './media.ts'
 import type { TelegramPayload } from './modes/shared.ts'
+import { chatIdOf } from './thread.ts'
 import type { InlineKeyboardMarkup, Message } from './types/index.ts'
 import type { Internal } from './types/internal.ts'
 
@@ -125,9 +126,6 @@ function partOf(message: Message, mediaKeys?: readonly string[]): SentPart {
     id: String(id),
     kind: 'message',
     time: message.date === undefined ? Date.now() : message.date * 1000,
-    ...(message.message_thread_id === undefined
-      ? {}
-      : { thread: { id: String(message.message_thread_id) } }),
     ...(mediaKeys === undefined ? {} : { raw: { mediaKeys } }),
   }
 }
@@ -161,40 +159,24 @@ function stagedOf(deps: TelegramSendDeps, key: string) {
   return staged
 }
 
-/** Thread id carried by an adapter referrer, when the target asks to follow it. */
-function referrerThread(referrer: unknown): number | undefined {
-  if (
-    typeof referrer !== 'object' ||
-    referrer === null ||
-    !('threadId' in referrer)
-  )
-    return undefined
-  const value = (referrer as { threadId?: unknown }).threadId
-  return typeof value === 'string' && /^\d+$/.test(value)
-    ? Number(value)
-    : undefined
-}
-
 /**
  * Send one serialized payload.
  *
  * @param deps - adapter services.
  * @param payload - the serialized draft.
- * @param target - the chat (and thread) the payload goes to.
+ * @param _target - the target chat; the serialized payload already carries the resolved chat and topic ids.
  * @param ctx - core send context (signal, part index).
  * @returns the published part.
  */
 export async function sendPayload(
   deps: TelegramSendDeps,
   payload: TelegramPayload,
-  target: Target,
+  _target: Target,
   ctx: SendContext,
 ): Promise<SentPart> {
   const signal = ctx.options.signal
   const markup = markupOf(payload)
-  const threadId =
-    payload.threadId ??
-    (target.thread === true ? referrerThread(target.referrer) : undefined)
+  const threadId = payload.threadId
   if (payload.kind === 'text') {
     const linkPreview = deps.config.linkPreview
       ? {}
@@ -372,7 +354,7 @@ export async function editPayload(
     if (payload.kind === 'text') {
       await deps.internal.editMessageText(
         {
-          chat_id: handle.target.chat.id,
+          chat_id: chatIdOf(handle.target.chat),
           message_id: messageId,
           text: payload.text ?? '',
           ...(payload.parseMode === undefined
@@ -412,7 +394,7 @@ export async function editPayload(
     }
     await deps.internal.editMessageCaption(
       {
-        chat_id: handle.target.chat.id,
+        chat_id: chatIdOf(handle.target.chat),
         message_id: messageId,
         caption,
         ...(payload.parseMode === undefined
@@ -448,7 +430,7 @@ export async function deletePart(
     )
   }
   await deps.internal.deleteMessage({
-    chat_id: handle.target.chat.id,
+    chat_id: chatIdOf(handle.target.chat),
     message_id: messageId,
   })
 }

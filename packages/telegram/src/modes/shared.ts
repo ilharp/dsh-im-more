@@ -8,6 +8,8 @@ import {
   type SerializeContext,
 } from '@deepseek-ai/cordis-plugin-im-core'
 import { type Element, isPhrasingContainer } from '@deepseek-ai/satori-element'
+import type { TelegramBot } from '../bot.ts'
+import { chatIdOf, threadIdOf } from '../thread.ts'
 import type { InlineKeyboardButton } from '../types/index.ts'
 
 /** Media kinds Telegram's send methods distinguish. */
@@ -422,10 +424,11 @@ export function serializeDraft(
   parseMode: 'HTML' | undefined,
 ): TelegramPayload {
   const { draft } = prepared
-  const threadId =
-    typeof ctx.target.thread === 'string' && /^\d+$/.test(ctx.target.thread)
-      ? Number(ctx.target.thread)
-      : undefined
+  const threadId = threadIdOf(
+    (ctx.bot as TelegramBot).config.threadScope,
+    ctx.target,
+  )
+  const chatId = chatIdOf(ctx.target.chat)
   // Only the first platform message answers the quoted one: a split message would otherwise repeat the quote on
   // every part. `SerializeContext.quote` reaches every part, so the adapter picks the one that carries it.
   const replyTo =
@@ -440,7 +443,7 @@ export function serializeDraft(
   if (draft.media.length === 0) {
     return {
       kind: 'text',
-      chatId: ctx.target.chat.id,
+      chatId,
       ...(threadId === undefined ? {} : { threadId }),
       ...(replyTo === undefined ? {} : { replyTo }),
       ...(parseMode === undefined ? {} : { parseMode }),
@@ -456,7 +459,7 @@ export function serializeDraft(
   }))
   return {
     kind: media.length > 1 ? 'album' : 'media',
-    chatId: ctx.target.chat.id,
+    chatId,
     ...(threadId === undefined ? {} : { threadId }),
     ...(replyTo === undefined ? {} : { replyTo }),
     ...(parseMode === undefined ? {} : { parseMode }),

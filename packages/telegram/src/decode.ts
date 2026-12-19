@@ -10,6 +10,7 @@
  */
 
 import {
+  createThreadChat,
   type ChatRef,
   type InboundMessage,
   type Session,
@@ -29,7 +30,6 @@ import type {
 export interface TelegramReferrer {
   chatId: string
   messageId: string
-  threadId?: string
   date: number
 }
 
@@ -55,11 +55,8 @@ function userRef(user: User): UserRef {
   }
 }
 
-/** Chat reference; forum messages are `topic`, everything else is `group`. */
-function chatRef(
-  chat: Chat,
-  message: Pick<Message, 'is_topic_message'>,
-): ChatRef {
+/** Chat reference; a private chat is `direct` and everything else is `group`. */
+function chatRef(chat: Chat): ChatRef {
   const name =
     chat.title ??
     [chat.first_name, chat.last_name]
@@ -74,9 +71,26 @@ function chatRef(
   }
   return {
     id: String(chat.id!),
-    type: message.is_topic_message === true ? 'topic' : 'group',
+    type: 'group',
     ...(name === '' ? {} : { name }),
   }
+}
+
+/**
+ * Chat reference of one message: a forum topic under a group (always its own
+ * thread chat) or a direct-message topic under a private chat (only in
+ * `thread` mode).
+ * @param bot - the receiving adapter.
+ * @param chat - the platform chat.
+ * @param message - the message carrying the topic fields.
+ * @returns the chat the message belongs to.
+ */
+function messageChat(bot: TelegramBot, chat: Chat, message: Message): ChatRef {
+  const base = chatRef(chat)
+  const threadId = message.message_thread_id
+  if (message.is_topic_message !== true || threadId === undefined) return base
+  if (base.type === 'direct' && bot.config.threadScope !== 'thread') return base
+  return createThreadChat(base, String(threadId))
 }
 
 interface TextInput {
@@ -372,22 +386,17 @@ export function decodeMessage(
   const content = normalize(
     messages.flatMap((message) => contentNodes(bot, message)),
   )
-  const threadId = primary.message_thread_id
   const date = primary.date! * 1000
   const referrer: TelegramReferrer = {
     chatId: String(primary.chat!.id!),
     messageId: String(primary.message_id!),
     date,
-    ...(threadId === undefined ? {} : { threadId: String(threadId) }),
   }
   const ids = messages.map((message) => String(message.message_id!))
   return {
     id: String(Math.min(...messages.map((message) => message.message_id!))),
     ...(ids.length < 2 ? {} : { aliases: ids.slice(1) }),
-    chat: chatRef(primary.chat!, primary),
-    ...(threadId === undefined || primary.is_topic_message !== true
-      ? {}
-      : { thread: { id: String(threadId) } }),
+    chat: messageChat(bot, primary.chat!, primary),
     sender,
     content,
     ...(primary.reply_to_message === undefined ||
@@ -434,14 +443,11 @@ function decodeCallback(
 ): Session | undefined {
   if (query === undefined || query.message === undefined) return undefined
   const message = query.message
-  const chat = chatRef(message.chat!, message)
+  const chat = messageChat(bot, message.chat!, message)
   const referrer: TelegramCallbackReferrer = {
     chatId: String(message.chat!.id!),
     messageId: String(message.message_id!),
     date: message.date! * 1000,
-    ...(message.message_thread_id === undefined
-      ? {}
-      : { threadId: String(message.message_thread_id) }),
     callbackQueryId: query.id!,
   }
   const button = {

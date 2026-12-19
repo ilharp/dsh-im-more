@@ -72,8 +72,13 @@ describe('inbound decoding', () => {
         },
       },
     ])
-    expect(message.chat.type).toBe('topic')
-    expect(message.thread).toEqual({ id: '9' })
+    expect(message.chat).toEqual({
+      id: '-100#9',
+      type: 'thread',
+      parent: { id: '-100', type: 'group', name: 'Chat' },
+      rootMessageId: '9',
+    })
+    expect(message).not.toHaveProperty('thread')
     expect(message.quote).toEqual({ id: '3' })
     expect(toText(message.content)).toContain('screenshot')
     const img = message.content.children.find(
@@ -111,5 +116,64 @@ describe('inbound decoding', () => {
       name: 'Ann',
     })
     await ctx.fiber.dispose()
+  })
+
+  it('keeps forum topics as thread chats in chat mode', async () => {
+    const { ctx, bot } = await mountTelegram({ threadScope: 'chat' })
+    const message = decodeMessage(bot, [
+      {
+        message_id: 13,
+        message_thread_id: 9,
+        is_topic_message: true,
+        date: 1_700_000_003,
+        chat: { id: -100, type: 'supergroup', title: 'Chat', is_forum: true },
+        from: { id: 7, is_bot: false, first_name: 'Ann' },
+        text: 'topic message',
+      },
+    ])
+    expect(message.chat).toEqual({
+      id: '-100#9',
+      type: 'thread',
+      parent: { id: '-100', type: 'group', name: 'Chat' },
+      rootMessageId: '9',
+    })
+    await ctx.fiber.dispose()
+  })
+
+  it('splits private-chat topics only in thread mode', async () => {
+    const thread = await mountTelegram({ threadScope: 'thread' })
+    const threaded = decodeMessage(thread.bot, [
+      {
+        message_id: 14,
+        message_thread_id: 55,
+        is_topic_message: true,
+        date: 1_700_000_004,
+        chat: { id: 5, type: 'private', first_name: 'Ann' },
+        from: { id: 5, is_bot: false, first_name: 'Ann' },
+        text: 'private topic',
+      },
+    ])
+    expect(threaded.chat).toEqual({
+      id: '5#55',
+      type: 'thread',
+      parent: { id: '5', type: 'direct', name: 'Ann' },
+      rootMessageId: '55',
+    })
+    await thread.ctx.fiber.dispose()
+
+    const chat = await mountTelegram({ threadScope: 'chat' })
+    const merged = decodeMessage(chat.bot, [
+      {
+        message_id: 15,
+        message_thread_id: 55,
+        is_topic_message: true,
+        date: 1_700_000_005,
+        chat: { id: 5, type: 'private', first_name: 'Ann' },
+        from: { id: 5, is_bot: false, first_name: 'Ann' },
+        text: 'private topic',
+      },
+    ])
+    expect(merged.chat).toEqual({ id: '5', type: 'direct', name: 'Ann' })
+    await chat.ctx.fiber.dispose()
   })
 })

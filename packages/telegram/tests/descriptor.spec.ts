@@ -33,9 +33,12 @@ describe('telegram descriptor', () => {
     const schema = optionsSchemaOf(descriptor)
     const resolved = schema({ botId: '123456789' })
     expect(resolved.botId).toBe('123456789')
+    expect(resolved.threadScope).toBe('thread')
     expect(() => schema({ botId: 'not-a-number' })).toThrow()
+    expect(() => schema({ botId: '123456789', threadScope: 'topic' })).toThrow()
     expect(optionFieldsOf(descriptor).map((field) => field.key)).toEqual([
       'botId',
+      'threadScope',
     ])
   })
 })

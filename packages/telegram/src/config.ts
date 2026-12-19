@@ -1,4 +1,5 @@
 import z from '@deepseek-ai/schemastery'
+import type { ThreadScope } from 'dsh-im-more/shared'
 
 /** How the adapter receives updates. */
 export type TelegramTransport = 'polling' | 'webhook'
@@ -7,6 +8,7 @@ export type TelegramTransport = 'polling' | 'webhook'
 export interface Config {
   token: string
   transport: TelegramTransport
+  threadScope: ThreadScope
   dropPendingUpdates: boolean
   apiBaseUrl: string
   files: {
@@ -36,6 +38,7 @@ export interface Config {
 export const Config: z<Config> = z.object({
   token: z.string().role('secret').required(),
   transport: z.union(['polling', 'webhook']).default('polling'),
+  threadScope: z.union(['chat', 'thread']).default('thread'),
   dropPendingUpdates: z.boolean().default(true),
   apiBaseUrl: z.string().role('url').default('https://api.telegram.org'),
   files: z

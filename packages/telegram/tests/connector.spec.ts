@@ -43,7 +43,11 @@ describe('telegram platform registration', () => {
       options,
       encodeSecretJson(descriptor, { token: TOKEN }),
     )
-    expect(config).toEqual({ token: TOKEN, transport: 'polling' })
+    expect(config).toEqual({
+      token: TOKEN,
+      transport: 'polling',
+      threadScope: 'thread',
+    })
   })
 
   it('refuses a secret JSON the page cannot have written', () => {
