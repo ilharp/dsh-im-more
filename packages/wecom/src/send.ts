@@ -18,7 +18,7 @@ import type {
 } from '@deepseek-ai/cordis-plugin-im-core'
 import type { Config } from './config.ts'
 import type { Internal } from './internal.ts'
-import type { WecomPayload } from './modes/shared.ts'
+import { refuseThreadChat, type WecomPayload } from './modes/shared.ts'
 
 /** Everything `sendPayload`, `deletePart` and `members` need from the adapter. */
 export interface WecomSendDeps {
@@ -68,6 +68,7 @@ export async function sendPayload(
   target: Target,
   ctx: SendContext,
 ): Promise<SentPart> {
+  refuseThreadChat(target)
   const answer = await deps.internal.messageSend(payload)
   const recipient = target.chat.id
   if (listOf(answer.invaliduser).includes(recipient)) {

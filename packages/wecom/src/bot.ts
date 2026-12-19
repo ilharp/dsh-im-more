@@ -20,6 +20,7 @@ import { Internal } from './internal.ts'
 import { serveMedia, uploadMedia } from './media.ts'
 import { createMarkdownMode } from './modes/markdown.ts'
 import type { WecomModeTypes, WecomPayload } from './modes/shared.ts'
+import { refuseThreadChat } from './modes/shared.ts'
 import { deletePart, members, sendPayload } from './send.ts'
 import { AccessTokenCache } from './token.ts'
 import { WecomWebhook } from './transport/webhook.ts'
@@ -144,7 +145,8 @@ export class WecomBot extends Adapter<Config, WecomModes> {
     return await uploadMedia(this, ref, ctx)
   }
 
-  override resourceScope(_target: Target, _kind: ResourceKind): string {
+  override resourceScope(target: Target, _kind: ResourceKind): string {
+    refuseThreadChat(target)
     return this.id
   }
 

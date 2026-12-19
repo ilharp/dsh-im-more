@@ -228,10 +228,28 @@ export function assembleDraft(nodes: MailNode[], quote?: string): MailDraft[] {
  * `In-Reply-To` (the quoted `Message-ID`) and `References` (the answered message's chain plus that id), and its
  * subject is the answered subject with one `Re: ` prefix.
  */
+/**
+ * Refuse a thread-chat target; mail has no thread chats.
+ * @param target - the outbound target.
+ * @throws PlatformError `invalid` with `published: 'no'`.
+ */
+export function refuseThreadChat(target: {
+  readonly chat: { readonly type: string; readonly id: string }
+}): void {
+  if (target.chat.type === 'thread') {
+    throw new PlatformError(
+      'invalid',
+      `mail: thread chats are not enabled (chat "${target.chat.id}")`,
+      { published: 'no' },
+    )
+  }
+}
+
 export function serializeDraft(
   prepared: Prepared<MailDraft>,
   ctx: SerializeContext,
 ): MailPayload {
+  refuseThreadChat(ctx.target)
   const draft = prepared.draft
   const config = ctx.bot.config as Config
   const referrer = referrerOf(ctx.target)

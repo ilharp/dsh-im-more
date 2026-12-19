@@ -16,6 +16,7 @@ import { Internal } from './internal.ts'
 import { downloadUrlOf, uploadMedia } from './media.ts'
 import { createMarkdownMode } from './modes/markdown.ts'
 import type { DingtalkModeTypes } from './modes/shared.ts'
+import { refuseThreadChat } from './modes/shared.ts'
 import { deletePart, sendPayload } from './send.ts'
 import { AccessTokenCache } from './token.ts'
 import { DingtalkStream } from './transport/stream.ts'
@@ -131,7 +132,8 @@ export class DingtalkBot extends Adapter<Config, DingtalkModes> {
     return await uploadMedia(this, ref, ctx)
   }
 
-  override resourceScope(_target: Target, _kind: ResourceKind): string {
+  override resourceScope(target: Target, _kind: ResourceKind): string {
+    refuseThreadChat(target)
     return this.id
   }
 

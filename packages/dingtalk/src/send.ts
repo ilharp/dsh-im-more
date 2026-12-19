@@ -14,7 +14,7 @@ import type {
   Target,
 } from '@deepseek-ai/cordis-plugin-im-core'
 import type { Config } from './config.ts'
-import type { DingtalkPayload } from './modes/shared.ts'
+import { refuseThreadChat, type DingtalkPayload } from './modes/shared.ts'
 import type { Internal } from './internal.ts'
 
 /** Everything `sendPayload` / `deletePart` need from the adapter. */
@@ -102,6 +102,7 @@ export async function sendPayload(
   target: Target,
   ctx: SendContext,
 ): Promise<SentPart> {
+  refuseThreadChat(target)
   const msgParam = JSON.stringify(payload.msgParam)
   const robotCode = deps.config.appkey
   if (target.chat.type === 'direct') {

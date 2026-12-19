@@ -30,12 +30,16 @@ export interface MilkySendDeps {
   readonly internal: Internal
 }
 
-/** Whether the target asked for a thread, which Milky cannot follow. */
-function refuseThread(target: Target): void {
-  if (typeof target.thread === 'string') {
+/**
+ * Refuse a thread-chat target; Milky has no thread chats.
+ * @param target - the outbound target.
+ * @throws PlatformError `invalid` with `published: 'no'`.
+ */
+export function refuseThreadChat(target: Pick<Target, 'chat'>): void {
+  if (target.chat.type === 'thread') {
     throw new PlatformError(
       'invalid',
-      `milky: message threads are not supported (thread "${target.thread}")`,
+      `milky: thread chats are not enabled (chat "${target.chat.id}")`,
       { published: 'no' },
     )
   }
@@ -69,7 +73,7 @@ export async function sendPayload(
   target: Target,
   _ctx: SendContext,
 ): Promise<SentPart> {
-  refuseThread(target)
+  refuseThreadChat(target)
   const chat = chatOf(payload.chatId)
   if (payload.kind === 'file') {
     const response =

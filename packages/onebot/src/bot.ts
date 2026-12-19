@@ -19,6 +19,7 @@ import { Config } from './config.ts'
 import { classifyOneBotError } from './errors.ts'
 import { createSegmentMode } from './modes/segment.ts'
 import type { OneBotModeTypes, OneBotPayload } from './modes/shared.ts'
+import { refuseThreadChat } from './modes/shared.ts'
 import type { OneBotSendDeps } from './send.ts'
 import {
   createReaction,
@@ -126,7 +127,8 @@ export class OneBotBot extends Adapter<Config, OneBotModes> {
     return { key: downloaded }
   }
 
-  override resourceScope(_target: Target, _kind: ResourceKind): string {
+  override resourceScope(target: Target, _kind: ResourceKind): string {
+    refuseThreadChat(target)
     return this.id
   }
 

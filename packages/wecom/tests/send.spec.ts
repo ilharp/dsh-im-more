@@ -252,4 +252,13 @@ describe('a recipient the platform skipped', () => {
       code: 'unlicenseduser',
     })
   })
+
+  it('refuses a thread-chat target before any request', async () => {
+    const { bot, sends } = await mount()
+    await expect(
+      bot.send({ chat: { id: USER_ID, type: 'thread' } }, h('p', 'hello')),
+    ).rejects.toMatchObject({ kind: 'invalid', published: 'no' })
+    expect(sends()).toHaveLength(0)
+    expect(bot.threadChat).toBeUndefined()
+  })
 })

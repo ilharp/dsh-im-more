@@ -46,7 +46,7 @@ import {
   normalizeEndpoint,
   type MilkyRequest,
 } from './request.ts'
-import { deletePart, sendPayload } from './send.ts'
+import { deletePart, refuseThreadChat, sendPayload } from './send.ts'
 import { MilkyWs } from './ws.ts'
 
 /** The modes this adapter always registers. */
@@ -225,7 +225,8 @@ export class MilkyBot extends Adapter<Config, MilkyModes> {
   }
 
   /** No platform-side resource is reused by this adapter; the scope only separates bots in the prepare cache. */
-  override resourceScope(_target: Target, _kind: ResourceKind): string {
+  override resourceScope(target: Target, _kind: ResourceKind): string {
+    refuseThreadChat(target)
     return this.id
   }
 

@@ -263,4 +263,20 @@ describe('the send pipeline', () => {
     })
     await ctx.fiber.dispose()
   })
+
+  it('refuses a thread-chat target before any request', async () => {
+    const { ctx, bot } = await mountDingtalk()
+    const calls = hookApi(
+      ctx,
+      answering({
+        [GROUP_SEND]: () => jsonAnswer({ processQueryKey: 'pq-1' }),
+      }),
+    )
+    await expect(
+      bot.send({ chat: { id: 'cid-1', type: 'thread' } }, h('p', 'hello')),
+    ).rejects.toMatchObject({ kind: 'invalid', published: 'no' })
+    expect(calls).toHaveLength(0)
+    expect(bot.threadChat).toBeUndefined()
+    await ctx.fiber.dispose()
+  })
 })

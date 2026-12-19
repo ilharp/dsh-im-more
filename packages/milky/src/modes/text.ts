@@ -24,6 +24,7 @@ import {
   decodeMessageId,
   idNamesChat,
 } from '../ids.ts'
+import { refuseThreadChat } from '../send.ts'
 import type { OutgoingSegment } from '../types/schema.ts'
 
 /** Media kinds a Milky message segment can carry. */
@@ -346,6 +347,7 @@ function serializeDraft(
   prepared: Prepared<MilkyDraft>,
   ctx: SerializeContext,
 ): MilkyPayload {
+  refuseThreadChat(ctx.target)
   const { draft } = prepared
   const chatId = ctx.target.chat.id
   if (draft.kind === 'file') {

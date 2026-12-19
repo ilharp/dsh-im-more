@@ -17,6 +17,7 @@ import { Config, configError } from './config.ts'
 import { classifyKookError } from './errors.ts'
 import { verifyIdentity } from './identity.ts'
 import { createKmarkdownMode } from './modes/kmarkdown.ts'
+import { refuseThreadChat } from './modes/shared.ts'
 import type { KookModeTypes } from './modes/shared.ts'
 import { createKookRequest, invoke } from './request.ts'
 import type { KookRequest } from './request.ts'
@@ -167,7 +168,8 @@ export class KookBot extends Adapter<Config, KookModes> {
     return { key: url }
   }
 
-  override resourceScope(_target: Target, _kind: ResourceKind): string {
+  override resourceScope(target: Target, _kind: ResourceKind): string {
+    refuseThreadChat(target)
     // An uploaded asset belongs to the bot; the same URL is valid in every channel it posts to.
     return this.id
   }

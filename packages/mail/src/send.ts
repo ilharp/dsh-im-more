@@ -6,7 +6,7 @@ import type {
 } from '@deepseek-ai/cordis-plugin-im-core'
 import type { Config } from './config.ts'
 import type { MediaStaging } from './media.ts'
-import type { MailPayload } from './modes/shared.ts'
+import { refuseThreadChat, type MailPayload } from './modes/shared.ts'
 import type { Attachment, SendOptions, SMTP } from './mail.ts'
 
 /** Everything `sendPayload` needs from the adapter. */
@@ -32,9 +32,10 @@ export interface MailSendDeps {
 export async function sendPayload(
   deps: MailSendDeps,
   payload: MailPayload,
-  _target: Target,
+  target: Target,
   _ctx: SendContext,
 ): Promise<SentPart> {
+  refuseThreadChat(target)
   const attachments: Attachment[] = []
   for (const attachment of payload.attachments) {
     const staged = deps.staging.get(attachment.key)

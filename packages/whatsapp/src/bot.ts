@@ -16,7 +16,7 @@ import { classifyWhatsappError, WhatsappApiError } from './errors.ts'
 import { fetchPhoneNumber, userOf, verifyIdentity } from './identity.ts'
 import { Internal } from './internal.ts'
 import { serveMedia } from './media.ts'
-import { SUPPORTED_MEDIA } from './modes/shared.ts'
+import { refuseThreadChat, SUPPORTED_MEDIA } from './modes/shared.ts'
 import type { WhatsappModeTypes } from './modes/shared.ts'
 import { createTextMode } from './modes/text.ts'
 import { WhatsAppRequest } from './request.ts'
@@ -167,7 +167,8 @@ export class WhatsappBot extends Adapter<Config, WhatsappModes> {
     }
   }
 
-  override resourceScope(_target: Target, _kind: ResourceKind): string {
+  override resourceScope(target: Target, _kind: ResourceKind): string {
+    refuseThreadChat(target)
     // A media id belongs to the number and is reusable from any chat.
     return this.id
   }

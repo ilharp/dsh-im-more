@@ -206,4 +206,15 @@ describe('outbound pushes', () => {
     expect(pushes[0]!.messages[0]).toMatchObject({ type: 'audio' })
     expect(pushes[0]!.messages[0]).not.toHaveProperty('quoteToken')
   })
+
+  it('refuses a thread-chat target before any push', async () => {
+    const { ctx, bot } = await mountLine()
+    contexts.push(ctx)
+    const pushes = stubPush(bot)
+    await expect(
+      bot.send({ chat: { id: 'user:U111', type: 'thread' } }, h('p', 'hi')),
+    ).rejects.toMatchObject({ kind: 'invalid', published: 'no' })
+    expect(pushes).toHaveLength(0)
+    expect(bot.threadChat).toBeUndefined()
+  })
 })

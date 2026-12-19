@@ -28,6 +28,7 @@ import { botIdFromEmail, verifyIdentity } from './identity.ts'
 import { serveMedia, uploadMedia } from './media.ts'
 import type { ZulipMediaDeps } from './media.ts'
 import { createMarkdownMode } from './modes/markdown.ts'
+import { refuseThreadChat } from './modes/shared.ts'
 import type { ZulipModeTypes } from './modes/shared.ts'
 import { ZulipQueue } from './queue.ts'
 import { createZulipRequest } from './request.ts'
@@ -161,7 +162,8 @@ export class ZulipBot extends Adapter<Config, ZulipModes> {
     return await uploadMedia({ request: this.request }, ref, ctx)
   }
 
-  override resourceScope(_target: Target, _kind: ResourceKind): string {
+  override resourceScope(target: Target, _kind: ResourceKind): string {
+    refuseThreadChat(target)
     return this.id
   }
 

@@ -21,7 +21,7 @@ import type {
 } from '@deepseek-ai/cordis-plugin-im-core'
 import type { ZulipBot } from './bot.ts'
 import { decodeMessage } from './decode.ts'
-import { byStreamTopicUrl } from './modes/shared.ts'
+import { byStreamTopicUrl, refuseThreadChat } from './modes/shared.ts'
 import type { ZulipPayload } from './modes/shared.ts'
 import { ZulipApiError } from './request.ts'
 import type { User } from './types/api.ts'
@@ -92,16 +92,17 @@ async function expandQuote(
  *
  * @param bot - the adapter.
  * @param payload - the mode's request data.
- * @param _target - the target chat, already carried by the payload.
+ * @param target - the target chat, already carried by the payload.
  * @param _ctx - part index and quote, already resolved by `serialize`.
  * @returns the published part.
  */
 export async function sendPayload(
   bot: ZulipBot,
   payload: ZulipPayload,
-  _target: Target,
+  target: Target,
   _ctx: SendContext,
 ): Promise<SentPart> {
+  refuseThreadChat(target)
   const content =
     payload.quoteId === undefined
       ? payload.content

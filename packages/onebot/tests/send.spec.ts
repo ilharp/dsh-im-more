@@ -185,4 +185,15 @@ describe('outbound messages', () => {
     ])
     await ctx.fiber.dispose()
   })
+
+  it('refuses a thread-chat target before any action', async () => {
+    const { ctx, bot } = await mountOneBot()
+    const calls = recordActions(bot)
+    await expect(
+      bot.send({ chat: { id: 'group:200', type: 'thread' } }, 'hello'),
+    ).rejects.toMatchObject({ kind: 'invalid', published: 'no' })
+    expect(calls).toHaveLength(0)
+    expect(bot.threadChat).toBeUndefined()
+    await ctx.fiber.dispose()
+  })
 })

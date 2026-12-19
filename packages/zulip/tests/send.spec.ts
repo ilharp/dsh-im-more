@@ -126,16 +126,17 @@ describe('sending messages', () => {
     expect(sent(calls[0]!).content).toBe('')
   })
 
-  it('refuses a thread that names another topic without a request', async () => {
+  it('refuses a thread-chat target without a request', async () => {
     const { bot, calls } = await mountSending()
     const error = await bot
       .send(
-        { chat: { id: 'stream:9/announce', type: 'topic' }, thread: 'other' },
+        { chat: { id: 'stream:9/announce', type: 'thread' } },
         h('p', 'hi'),
       )
       .catch((failure: unknown) => failure)
     expect(error).toMatchObject({ kind: 'invalid', published: 'no' })
     expect(calls.length).toBe(0)
+    expect(bot.threadChat).toBeUndefined()
   })
 
   it('refuses content whose final link pushes it over max_message_length', async () => {

@@ -8,7 +8,10 @@
  */
 
 import { randomBytes } from 'node:crypto'
-import { INTERACTION_DROPPED } from '@deepseek-ai/cordis-plugin-im-core'
+import {
+  INTERACTION_DROPPED,
+  PlatformError,
+} from '@deepseek-ai/cordis-plugin-im-core'
 import type {
   Envelope,
   LimitViolation,
@@ -498,11 +501,29 @@ function resolvedKey(prepared: Prepared<WecomDraft>, ref: ResourceRef): string {
  * @param agentId - the numeric `AgentID` every send carries.
  * @returns the `message/send` body.
  */
+/**
+ * Refuse a thread-chat target; WeCom has no thread chats.
+ * @param target - the outbound target.
+ * @throws PlatformError `invalid` with `published: 'no'`.
+ */
+export function refuseThreadChat(target: {
+  readonly chat: { readonly type: string; readonly id: string }
+}): void {
+  if (target.chat.type === 'thread') {
+    throw new PlatformError(
+      'invalid',
+      `wecom: thread chats are not enabled (chat "${target.chat.id}")`,
+      { published: 'no' },
+    )
+  }
+}
+
 export function serializeDraft(
   prepared: Prepared<WecomDraft>,
   ctx: SerializeContext,
   agentId: number,
 ): WecomPayload {
+  refuseThreadChat(ctx.target)
   const touser = ctx.target.chat.id
   const draft = prepared.draft
   switch (draft.kind) {

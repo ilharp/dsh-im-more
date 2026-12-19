@@ -71,7 +71,7 @@ describe('sendPayload receipts', () => {
 })
 
 describe('sendPayload targets', () => {
-  it('refuses an explicit thread', async () => {
+  it('refuses a thread-chat target before any request', async () => {
     const { bot } = await mounted()
     let called = false
     bot.internal.sendGroupMessage = async () => {
@@ -79,19 +79,13 @@ describe('sendPayload targets', () => {
       return { message_seq: 1, time: 1 }
     }
     await expect(
-      bot.send({ ...group, thread: 'topic-1' }, 'hello'),
+      bot.send({ chat: { id: group.chat.id, type: 'thread' } }, 'hello'),
     ).rejects.toMatchObject({
       kind: 'invalid',
       published: 'no',
     })
     expect(called).toBe(false)
-  })
-
-  it('ignores a request to follow the thread', async () => {
-    const { bot } = await mounted()
-    bot.internal.sendGroupMessage = async () => ({ message_seq: 2, time: 1 })
-    const result = await bot.send({ ...group, thread: true }, 'hello')
-    expect(result.handle.parts[0]?.id).toBe('g:123456:2')
+    expect(bot.threadChat).toBeUndefined()
   })
 
   it('refuses a chat id this adapter did not write', async () => {

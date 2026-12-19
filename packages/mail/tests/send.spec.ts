@@ -314,4 +314,16 @@ describe('outbound sending', () => {
     const { raw } = await publish(run, 'hello', target)
     expect(headerOf(raw, 'Subject')).toBe('Re: Re: hello')
   })
+
+  it('refuses a thread-chat target before producing any mail', async () => {
+    const run = await harness()
+    await expect(
+      run.bot.send(
+        { chat: { id: DIRECT.chat.id, type: 'thread' } },
+        h('p', 'hello'),
+      ),
+    ).rejects.toMatchObject({ kind: 'invalid', published: 'no' })
+    expect(run.raw).toHaveLength(0)
+    expect(run.bot.threadChat).toBeUndefined()
+  })
 })

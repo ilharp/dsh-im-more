@@ -6,6 +6,7 @@
  * last one, because the platform shows only the last message object's quick reply.
  */
 
+import { PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
 import type {
   LimitViolation,
   ModeTypes,
@@ -326,10 +327,28 @@ function quoteTokenOf(ctx: SerializeContext): string | undefined {
  * @returns the request body.
  * @throws PlatformError `invalid` when the target chat id carries no known prefix.
  */
+/**
+ * Refuse a thread-chat target; LINE has no thread chats.
+ * @param target - the outbound target.
+ * @throws PlatformError `invalid` with `published: 'no'`.
+ */
+export function refuseThreadChat(target: {
+  readonly chat: { readonly type: string; readonly id: string }
+}): void {
+  if (target.chat.type === 'thread') {
+    throw new PlatformError(
+      'invalid',
+      `line: thread chats are not enabled (chat "${target.chat.id}")`,
+      { published: 'no' },
+    )
+  }
+}
+
 export function serializeDraft(
   prepared: Prepared<LineDraft>,
   ctx: SerializeContext,
 ): LinePayload {
+  refuseThreadChat(ctx.target)
   const messages = messagesOf(prepared.draft, (ref) =>
     resolvedKey(prepared, ref),
   )

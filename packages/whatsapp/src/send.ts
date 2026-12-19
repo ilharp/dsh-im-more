@@ -14,6 +14,7 @@ import type {
   Target,
 } from '@deepseek-ai/cordis-plugin-im-core'
 import type { Internal } from './internal.ts'
+import { refuseThreadChat } from './modes/shared.ts'
 import type { SendMessage } from './types.ts'
 
 /** Everything `sendPayload` and the reaction hooks need from the adapter. */
@@ -54,9 +55,10 @@ function mediaIdOf(payload: SendMessage): string | undefined {
 export async function sendPayload(
   deps: WhatsappSendDeps,
   payload: SendMessage,
-  _target: Target,
+  target: Target,
   _ctx: SendContext,
 ): Promise<SentPart> {
+  refuseThreadChat(target)
   const answer = await deps.internal.sendMessage(deps.selfId, payload)
   const id = answer?.messages?.[0]?.id
   if (id === undefined || id === '') {

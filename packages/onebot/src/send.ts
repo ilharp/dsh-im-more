@@ -25,6 +25,7 @@ import { decodeMessage, expandForward } from './decode.ts'
 import {
   GROUP_PREFIX,
   PRIVATE_PREFIX,
+  refuseThreadChat,
   type OneBotPayload,
 } from './modes/shared.ts'
 import type { Internal } from './types.ts'
@@ -87,9 +88,10 @@ export function normalizeSource(src: string): string {
 export async function sendPayload(
   deps: OneBotSendDeps,
   payload: OneBotPayload,
-  _target: Target,
+  target: Target,
   _ctx: SendContext,
 ): Promise<SentPart> {
+  refuseThreadChat(target)
   if (payload.kind === 'file') {
     const chat = chatTarget(payload.chat)
     if (chat.kind === 'group') {

@@ -6,6 +6,7 @@
  * out of the markdown).
  */
 
+import { PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
 import type {
   LimitViolation,
   ModeTypes,
@@ -386,10 +387,28 @@ export function fileTypeOf(
  * @param _ctx - serialize context (the adapter needs nothing from it; quotes are not rendered, see the design).
  * @returns the exact `msgKey` + `msgParam` pair of the message.
  */
+/**
+ * Refuse a thread-chat target; DingTalk has no thread chats.
+ * @param target - the outbound target.
+ * @throws PlatformError `invalid` with `published: 'no'`.
+ */
+export function refuseThreadChat(target: {
+  readonly chat: { readonly type: string; readonly id: string }
+}): void {
+  if (target.chat.type === 'thread') {
+    throw new PlatformError(
+      'invalid',
+      `dingtalk: thread chats are not enabled (chat "${target.chat.id}")`,
+      { published: 'no' },
+    )
+  }
+}
+
 export function serializeDraft(
   prepared: Prepared<DingtalkDraft>,
-  _ctx: SerializeContext,
+  ctx: SerializeContext,
 ): DingtalkPayload {
+  refuseThreadChat(ctx.target)
   const draft = prepared.draft
   if (draft.kind === 'text') {
     const text = paragraphBreaks(draft.text)

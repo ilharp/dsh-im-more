@@ -15,7 +15,7 @@ import type {
   Target,
 } from '@deepseek-ai/cordis-plugin-im-core'
 import { parseChatId } from './decode.ts'
-import type { LinePayload } from './modes/shared.ts'
+import { refuseThreadChat, type LinePayload } from './modes/shared.ts'
 import type { Internal } from './types/internal.ts'
 
 /** Everything `sendPayload` and `members` need from the adapter. */
@@ -39,9 +39,10 @@ export interface LineSendDeps {
 export async function sendPayload(
   deps: LineSendDeps,
   payload: LinePayload,
-  _target: Target,
+  target: Target,
   _ctx: SendContext,
 ): Promise<SentPart> {
+  refuseThreadChat(target)
   const answer = await deps.internal.pushMessage({
     to: payload.to,
     messages: payload.messages,

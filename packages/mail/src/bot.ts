@@ -23,6 +23,7 @@ import { classifyMailError } from './errors.ts'
 import { MediaStaging } from './media.ts'
 import { createHtmlMode } from './modes/html.ts'
 import type { MailModeTypes, MailPayload } from './modes/shared.ts'
+import { refuseThreadChat } from './modes/shared.ts'
 import { sendPayload } from './send.ts'
 import { ImapTransport } from './transport/imap.ts'
 import { SMTP } from './mail.ts'
@@ -167,7 +168,8 @@ export class MailBot extends Adapter<MailConfig, MailModes> {
     })
   }
 
-  override resourceScope(_target: Target, _kind: ResourceKind): string {
+  override resourceScope(target: Target, _kind: ResourceKind): string {
+    refuseThreadChat(target)
     return this.id
   }
 

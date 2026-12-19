@@ -19,6 +19,7 @@ import type {
   ResourceMeta,
   ResourceRef,
   SerializeContext,
+  Target,
 } from '@deepseek-ai/cordis-plugin-im-core'
 
 /** Zulip's markdown markers, as data so a cut can close and reopen them. */
@@ -703,6 +704,21 @@ function resolvedKey(prepared: Prepared<ZulipDraft>, ref: ResourceRef): string {
 }
 
 /**
+ * Refuse a thread-chat target; Zulip has no thread chats (a stream topic is part of the chat id).
+ * @param target - the outbound target.
+ * @throws PlatformError `invalid` with `published: 'no'`.
+ */
+export function refuseThreadChat(target: Pick<Target, 'chat'>): void {
+  if (target.chat.type === 'thread') {
+    throw new PlatformError(
+      'invalid',
+      `zulip: thread chats are not enabled (chat "${target.chat.id}")`,
+      { published: 'no' },
+    )
+  }
+}
+
+/**
  * Build the exact request data of one draft.
  *
  * The chat id names the publication: a `stream:<id>/<topic>` chat becomes a stream message and a `dm:<ids>` chat a
@@ -720,6 +736,7 @@ export function serializeDraft(
   ctx: SerializeContext,
   limit: number | undefined,
 ): ZulipPayload {
+  refuseThreadChat(ctx.target)
   const chatId = ctx.target.chat.id
   const stream = parseStreamChatId(chatId)
   const userIds = parseDmChatId(chatId)
@@ -731,17 +748,6 @@ export function serializeDraft(
         published: 'no',
       },
     )
-  }
-  if (typeof ctx.target.thread === 'string') {
-    const topic = stream?.topic
-    if (topic === undefined || ctx.target.thread !== topic) {
-      // The topic already identifies the conversation; a thread naming another one cannot be honoured.
-      throw new PlatformError(
-        'invalid',
-        `zulip: the target names thread "${ctx.target.thread}" but the chat's topic is "${topic ?? ''}"`,
-        { published: 'no' },
-      )
-    }
   }
   const content = renderUnits(
     prepared.draft.units,

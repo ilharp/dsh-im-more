@@ -1,3 +1,4 @@
+import { PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
 import type {
   ChatRef,
   ModeTypes,
@@ -221,10 +222,28 @@ function resolvedKey(
  * @param ctx - serialize context (target chat, part index, quote).
  * @returns the request data of one platform message or file upload.
  */
+/**
+ * Refuse a thread-chat target; OneBot has no thread chats.
+ * @param target - the outbound target.
+ * @throws PlatformError `invalid` with `published: 'no'`.
+ */
+export function refuseThreadChat(target: {
+  readonly chat: { readonly type: string; readonly id: string }
+}): void {
+  if (target.chat.type === 'thread') {
+    throw new PlatformError(
+      'invalid',
+      `onebot: thread chats are not enabled (chat "${target.chat.id}")`,
+      { published: 'no' },
+    )
+  }
+}
+
 export function serializeDraft(
   prepared: Prepared<OneBotDraft>,
   ctx: SerializeContext,
 ): OneBotPayload {
+  refuseThreadChat(ctx.target)
   const { draft } = prepared
   const chat = ctx.target.chat
   if (draft.kind === 'file') {

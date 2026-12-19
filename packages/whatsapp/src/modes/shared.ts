@@ -6,6 +6,7 @@
  * format, each media element becomes a message of its own, and reply buttons become one interactive message.
  */
 
+import { PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
 import type {
   LimitViolation,
   ModeTypes,
@@ -295,11 +296,29 @@ function mediaPayload(
  * @param linkPreview - whether a text body asks the client for a link preview.
  * @returns the request body.
  */
+/**
+ * Refuse a thread-chat target; WhatsApp has no thread chats.
+ * @param target - the outbound target.
+ * @throws PlatformError `invalid` with `published: 'no'`.
+ */
+export function refuseThreadChat(target: {
+  readonly chat: { readonly type: string; readonly id: string }
+}): void {
+  if (target.chat.type === 'thread') {
+    throw new PlatformError(
+      'invalid',
+      `whatsapp: thread chats are not enabled (chat "${target.chat.id}")`,
+      { published: 'no' },
+    )
+  }
+}
+
 export function serializeDraft(
   prepared: Prepared<WhatsappDraft>,
   ctx: SerializeContext,
   linkPreview: boolean,
 ): WhatsappPayload {
+  refuseThreadChat(ctx.target)
   const draft = prepared.draft
   const base = baseOf(ctx.target.chat.id, ctx)
   switch (draft.kind) {

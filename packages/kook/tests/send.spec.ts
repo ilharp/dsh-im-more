@@ -141,7 +141,7 @@ describe('sendPayload', () => {
     })
   })
 
-  it('ignores thread: true and refuses an explicit thread id', async () => {
+  it('refuses a thread-chat target before any request', async () => {
     const { ctx, bot } = await mountKook()
     contexts.push(ctx)
     const calls = hookApi(
@@ -150,14 +150,14 @@ describe('sendPayload', () => {
         '/api/v3/message/create': () => receipt('m6'),
       }),
     )
-    await bot.send({ ...group, thread: true }, h('p', 'hello'))
-    expect(calls).toHaveLength(1)
     await expect(
-      bot.send({ ...group, thread: 't1' }, h('p', 'hello')),
+      bot.send({ chat: { id: '300', type: 'thread' } }, h('p', 'hello')),
     ).rejects.toMatchObject({
       kind: 'invalid',
       published: 'no',
     })
+    expect(calls).toHaveLength(0)
+    expect(bot.threadChat).toBeUndefined()
   })
 
   it('degrades an edit to a recall and a resend', async () => {

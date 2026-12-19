@@ -204,4 +204,15 @@ describe('sending several parts', () => {
     expect(error).toBeInstanceOf(PartialSendError)
     expect((error as PartialSendError).handle.parts).toHaveLength(1)
   })
+
+  it('refuses a thread-chat target before any send', async () => {
+    const { ctx, bot } = await mountWhatsapp()
+    contexts.push(ctx)
+    const sent = stubSend(bot)
+    await expect(
+      bot.send({ chat: { id: WA_ID, type: 'thread' } }, h('p', 'hi')),
+    ).rejects.toMatchObject({ kind: 'invalid', published: 'no' })
+    expect(sent).toHaveLength(0)
+    expect(bot.threadChat).toBeUndefined()
+  })
 })

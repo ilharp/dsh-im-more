@@ -20,7 +20,7 @@ import type {
 import type { KookBot } from './bot.ts'
 import { decodeMessage, userRefOf } from './decode.ts'
 import type { KookReferrer } from './decode.ts'
-import { KOOK_LIMITS } from './modes/shared.ts'
+import { KOOK_LIMITS, refuseThreadChat } from './modes/shared.ts'
 import type { KookPayload } from './modes/shared.ts'
 import { invoke } from './request.ts'
 import type { KookRequest } from './request.ts'
@@ -85,12 +85,7 @@ export async function sendPayload(
   target: Target,
   _ctx: SendContext,
 ): Promise<SentPart> {
-  // KOOK chat messages have no threads: `thread: true` has nothing to follow (ignored), an explicit id is refused.
-  if (typeof target.thread === 'string') {
-    throw new PlatformError('invalid', 'kook has no message threads', {
-      published: 'no',
-    })
-  }
+  refuseThreadChat(target)
   const direct = isDirectChannel(target.chat.id)
   const body: Record<string, unknown> = {
     type: payload.type,

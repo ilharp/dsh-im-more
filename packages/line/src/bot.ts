@@ -17,6 +17,7 @@ import { classifyLineError } from './errors.ts'
 import { verifyIdentity } from './identity.ts'
 import { serveMessageContent } from './media.ts'
 import type { LineModeTypes, LinePayload } from './modes/shared.ts'
+import { refuseThreadChat } from './modes/shared.ts'
 import { createTextMode } from './modes/text.ts'
 import type { LineRequest } from './request.ts'
 import { members, sendPayload } from './send.ts'
@@ -194,7 +195,8 @@ export class LineBot extends Adapter<Config, LineModes> {
     }
   }
 
-  override resourceScope(_target: Target, _kind: ResourceKind): string {
+  override resourceScope(target: Target, _kind: ResourceKind): string {
+    refuseThreadChat(target)
     return this.id
   }
 

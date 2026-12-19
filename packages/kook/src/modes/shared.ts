@@ -7,12 +7,14 @@
  * divider) turns the whole message into a card.
  */
 
+import { PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
 import type {
   ModeTypes,
   Prepared,
   RenderContext,
   ResourceRef,
   SerializeContext,
+  Target,
   Theme,
 } from '@deepseek-ai/cordis-plugin-im-core'
 import { isPhrasingContainer } from '@deepseek-ai/satori-element'
@@ -470,6 +472,21 @@ function modulesOf(
 }
 
 /**
+ * Refuse a thread-chat target; KOOK has no thread chats.
+ * @param target - the outbound target.
+ * @throws PlatformError `invalid` with `published: 'no'`.
+ */
+export function refuseThreadChat(target: Pick<Target, 'chat'>): void {
+  if (target.chat.type === 'thread') {
+    throw new PlatformError(
+      'invalid',
+      `kook: thread chats are not enabled (chat "${target.chat.id}")`,
+      { published: 'no' },
+    )
+  }
+}
+
+/**
  * Build the exact request body of one draft.
  *
  * Only the first platform message answers the quoted one; `SerializeContext.quote` reaches every part, so the adapter
@@ -483,6 +500,7 @@ export function serializeDraft(
   prepared: Prepared<KookDraft>,
   ctx: SerializeContext,
 ): KookPayload {
+  refuseThreadChat(ctx.target)
   const quote = ctx.index === 0 ? ctx.quote : undefined
   const common = quote === undefined ? {} : { quote }
   if (prepared.draft.kind === 'text') {
