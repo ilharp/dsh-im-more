@@ -523,10 +523,28 @@ function fileOf(
  * @param ctx - serialize context (target, part index, quote).
  * @returns the payload `sendPayload`/`editPayload` send.
  */
+/**
+ * Refuse a thread-chat target; a Discord thread is a channel of its own, not a child chat.
+ * @param target - the outbound target.
+ * @throws PlatformError `invalid` with `published: 'no'`.
+ */
+export function refuseThreadChat(target: {
+  readonly chat: { readonly type: string; readonly id: string }
+}): void {
+  if (target.chat.type === 'thread') {
+    throw new PlatformError(
+      'invalid',
+      `discord: thread chats are not enabled (chat "${target.chat.id}")`,
+      { published: 'no' },
+    )
+  }
+}
+
 export function serializeDraft(
   prepared: Prepared<DiscordDraft>,
   ctx: SerializeContext,
 ): DiscordPayload {
+  refuseThreadChat(ctx.target)
   const { draft } = prepared
   const content = draft.content.trim() === '' ? undefined : draft.content
   const files = draft.media === undefined ? [] : [fileOf(prepared, draft.media)]

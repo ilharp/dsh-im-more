@@ -20,7 +20,7 @@ import {
 import type { DiscordBot } from './bot.ts'
 import { decodeMessage } from './decode.ts'
 import { classifyDiscordError } from './errors.ts'
-import type { DiscordPayload } from './modes/shared.ts'
+import { refuseThreadChat, type DiscordPayload } from './modes/shared.ts'
 import { type DiscordRequest, invoke } from './request.ts'
 import type { Internal } from './types/index.ts'
 import { type ActionRow, Message } from './types/index.ts'
@@ -77,31 +77,16 @@ export interface SentReferrer {
 const VOICE_WAVEFORM = ''
 
 /**
- * The channel a payload goes to.
+ * The channel a payload goes to. A Discord thread is a channel of its own,
+ * so it is addressed by its channel chat id; a `thread`-type target is refused.
  *
- * `Target.thread === true` is ignored: an inbound Discord message carries no thread of its own (a thread is a channel),
- * so there is nothing to follow. An explicit thread id has to name a thread of the target chat.
- *
- * @param deps - adapter services.
  * @param target - destination of the payload.
  * @returns the channel id to post to.
- * @throws PlatformError `invalid` when the named thread belongs to another channel.
+ * @throws PlatformError `invalid` with `published: 'no'` for a thread-chat target.
  */
-async function channelOf(
-  deps: DiscordSendDeps,
-  target: Target,
-): Promise<string> {
-  const thread = target.thread
-  if (thread === undefined || thread === true) return target.chat.id
-  const channel = await deps.internal.getChannel(thread)
-  if (channel.parent_id !== target.chat.id) {
-    throw new PlatformError(
-      'invalid',
-      `discord: channel "${thread}" is not a thread of "${target.chat.id}" and cannot be posted to`,
-      { published: 'no' },
-    )
-  }
-  return thread
+function channelOf(target: Target): string {
+  refuseThreadChat(target)
+  return target.chat.id
 }
 
 /**
@@ -187,7 +172,7 @@ export async function sendPayload(
   target: Target,
   ctx: SendContext,
 ): Promise<SentPart> {
-  const channelId = await channelOf(deps, target)
+  const channelId = channelOf(target)
   const message = await invoke<Message>(
     deps.request,
     'POST',

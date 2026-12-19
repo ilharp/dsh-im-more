@@ -172,30 +172,12 @@ describe('sending messages', () => {
     expect(payload.attachments[0]!.waveform).toBe('')
   })
 
-  it('ignores thread: true, which an inbound Discord message cannot name', async () => {
+  it('posts a thread channel by its channel chat id', async () => {
     const mounted = track(await mountOnline())
     await mounted.bot.send(
-      target({ thread: true }),
-      h('p', 'follow the referrer'),
+      { chat: { id: '555', type: 'group' } },
+      h('p', 'in the thread channel'),
     )
-    expect(posts(mounted.calls)[0]!.path).toBe('/channels/200/messages')
-  })
-
-  it('posts into an explicit thread of the chat', async () => {
-    const mounted = track(
-      await mountOnline({
-        answer: async (call) =>
-          call.path === '/channels/555'
-            ? Response.json({
-                id: '555',
-                type: 11,
-                guild_id: '300',
-                parent_id: '200',
-              })
-            : undefined,
-      }),
-    )
-    await mounted.bot.send(target({ thread: '555' }), h('p', 'in the thread'))
     expect(
       mounted.calls.some(
         (call) =>
@@ -204,27 +186,20 @@ describe('sending messages', () => {
     ).toBe(true)
   })
 
-  it('refuses an explicit thread of another channel', async () => {
-    const mounted = track(
-      await mountOnline({
-        answer: async (call) =>
-          call.path === '/channels/555'
-            ? Response.json({
-                id: '555',
-                type: 11,
-                guild_id: '300',
-                parent_id: '999',
-              })
-            : undefined,
-      }),
-    )
+  it('refuses a thread-chat target before any request', async () => {
+    const mounted = track(await mountOnline())
     const error = await mounted.bot
-      .send(target({ thread: '555' }), h('p', 'wrong channel'))
+      .send(
+        { chat: { id: '555', type: 'thread' } },
+        h('p', 'unsupported thread target'),
+      )
       .catch((reason: unknown) => reason)
     expect((error as { kind?: string }).kind).toBe('invalid')
     expect((error as { published?: string }).published).toBe('no')
     expect(
-      mounted.calls.some((call) => call.path === '/channels/555/messages'),
+      mounted.calls.some(
+        (call) => call.method === 'POST' && call.path.includes('/messages'),
+      ),
     ).toBe(false)
   })
 

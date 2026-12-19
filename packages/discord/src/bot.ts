@@ -37,7 +37,7 @@ import {
   createMarkdownMode,
   type MarkdownModeOptions,
 } from './modes/markdown.ts'
-import type { DiscordModeTypes } from './modes/shared.ts'
+import { refuseThreadChat, type DiscordModeTypes } from './modes/shared.ts'
 import {
   createDiscordRequest,
   fetchCdn,
@@ -205,7 +205,8 @@ export class DiscordBot extends Adapter<Config, DiscordModes> {
   }
 
   /** No platform-side resource is reused; the scope only separates bots in the prepare cache. */
-  override resourceScope(_target: Target, _kind: ResourceKind): string {
+  override resourceScope(target: Target, _kind: ResourceKind): string {
+    refuseThreadChat(target)
     return this.id
   }
 

@@ -279,7 +279,6 @@ describe('inbound decoding', () => {
       channel_id: '555',
     })
     expect(message.chat.id).toBe('555')
-    expect(message.thread).toBeUndefined()
   })
 
   it('prefers the guild nickname over the account name', async () => {
