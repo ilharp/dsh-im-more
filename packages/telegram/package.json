@@ -1,6 +1,6 @@
 {
   "name": "@im-more/dsh-telegram",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Telegram adapter for official dsh-im of DeepSeek Harness",
   "homepage": "https://github.com/ilharp/dsh-im-more",
   "repository": {
