@@ -68,7 +68,7 @@ dsh plugin --profile web add @deepseek-ai/dsh-im-bundle dsh-im-more <平台插�
 
 DSH \ im-more|0.1.0|0.1.1|0.1.3
 -|-|-|-
-v0.2.3-alpha.4|:white_check_mark:|:white_check_mark:|:white_check_mark:
+v0.2.3-alpha.4|:white_check_mark:|:white_check_mark:|
 v0.3.0-rc.4|||:white_check_mark:
 
 ## 许可

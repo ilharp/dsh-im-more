@@ -67,7 +67,7 @@ When you are done, select **Add bot** and then **Done** on the success page. If 
 
 DSH \ im-more|0.1.0|0.1.1|0.1.3
 -|-|-|-
-v0.2.3-alpha.4|:white_check_mark:|:white_check_mark:|:white_check_mark:
+v0.2.3-alpha.4|:white_check_mark:|:white_check_mark:|
 v0.3.0-rc.4|||:white_check_mark:
 
 ## LICENSE
